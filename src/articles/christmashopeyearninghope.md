@@ -80,11 +80,15 @@ Christmas is not beautiful because it is sentimental. Nothing about Christmas is
 >
 > *Come, know you are not alone*
 >
+>
+>
 > *O come, barren and waiting ones*
 >
 > *Weary of praying, come*
 >
 > *See what your God has done*
+>
+>
 >
 > *Christ is born, Christ is born*
 >
@@ -105,3 +109,9 @@ Won’t you come and see what your God has done?
 :::scripture Luke 2:8–14
 And in the same region there were shepherds out in the field, keeping watch over their flock by night. And an angel of the Lord appeared to them, and the glory of the Lord shone around them, and they were filled with great fear. And the angel said to them, “Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord. And this will be a sign for you: you will find a baby wrapped in swaddling cloths and lying in a manger.” And suddenly there was with the angel a multitude of the heavenly host praising God and saying, “Glory to God in the highest, and on earth peace among those with whom he is pleased!
 :::
+
+Lyrics referenced:
+
+1. <https://sovereigngracemusic.com/music/songs/silent-night-lonely-night/>
+2. <https://sovereigngracemusic.com/music/songs/how-low-was-our-redeemer-brought/>
+3. <https://sovereigngracemusic.com/music/songs/o-come-all-you-unfaithful/>
