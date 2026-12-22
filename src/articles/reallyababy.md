@@ -38,6 +38,6 @@ The infancy of God is an eternal fact. You can’t circumvent the fact that God�
 
 Today, your Jesus is a baby. You are encouraged to love him as one.
 
-So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and feel your heart swell as you draw near to him. You don’t need to be reverent, if reverence to you means something solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks. Watch him squirm. Smile, take heart, have joy: today, God became a baby.
+So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and feel your heart swell as you draw near to him. You don’t need to be reverent, if reverence to you means something solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks. Watch him squirm. Smile, take heart, you have good tidings of comfort and joy: today, God became a baby.
 
 Come, let us adore him.
