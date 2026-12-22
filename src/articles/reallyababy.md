@@ -36,6 +36,8 @@ It would be wrong not to.
 
 The infancy of God is an eternal fact. You can’t circumvent the fact that God’s plan of salvation begins in utter weakness, total helplessness, and infant beauty. He didn’t have to do it this way. Jesus the man could have walked out of the desert, fully formed and articulate, strong and capable, already a man. Yet he chose to become a baby, to squeak and squall, to nurse, to grow, to wiggle, to cry, to hunger and thirst, to be helpless, to learn, to live a full human life through every stage, unaided by the divinity he held. Nothing but his own will and desire required him to do this. He chose it for love.
 
-So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and adore him. You don’t need to be reverent, if reverence to you means solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks, lay his head upon your breast.
+Today, your Jesus is a baby. You are encouraged to love him as one.
+
+So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and feel your heart swell as you draw near to him. You don’t need to be reverent, if reverence to you means something solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks. Watch him squirm. Smile, take heart, have joy: God became a baby today.
 
 Come, let us adore him.
