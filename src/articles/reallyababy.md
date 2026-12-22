@@ -16,7 +16,7 @@ Have you ever tried to feel reverent around a baby? It’s almost impossible.
 
 Okay, maybe I spoke too soon. You could have a very reasonable grudge against this baby. Maybe it owes you money, or it’s involved in a generational blood feud. Maybe the baby will grow up to steal your wallet, or become a bloodthirsty dictator in a third world country. I guess I shouldn’t assume. I don’t know what kind of babies you’re around.
 
-But the babies I’m around tend to make reverence a difficult thing. Babies *smile*. They *coo*. They *wiggle*. They’re always *exploring* and *looking* and *babbling* as if what they have to say is of the utmost importance (and they’re absolutely right). They haven’t quite figured out their fingers and toes yet. Their little clothes never quite fit. Every new experience is a revelation, and almost everything is a new experience. They’re easily delighted by noises and lights. They burble and drool. Not exactly the picture of reverence. Babies are actually quite ridiculous.
+But the babies I’m around tend to make reverence a difficult thing. Babies *smile*. They *coo*. They *wiggle*. They’re always *exploring* and *looking* and *babbling* as if what they have to say is of the utmost importance (and they’re absolutely right). They haven’t quite figured out their fingers and toes yet. Their little clothes never quite fit. Every new experience is a revelation, and almost every experience is new. They’re easily delighted by noises and lights. They burble and drool. Not exactly the picture of reverence. Babies are actually quite ridiculous.
 
 And yet Christmas is the story of a baby.
 
@@ -38,6 +38,6 @@ The infancy of God is an eternal fact. You can’t circumvent the fact that God�
 
 Today, your Jesus is a baby. You are encouraged to love him as one.
 
-So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and feel your heart swell as you draw near to him. You don’t need to be reverent, if reverence to you means something solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks. Watch him squirm. Smile, take heart, have joy: God became a baby today.
+So join heaven in adoring the Christ child today. Gaze upon his beauty, dwell at his tiny little feet, and feel your heart swell as you draw near to him. You don’t need to be reverent, if reverence to you means something solemn and serious, joyless and cold. For unto you is born this day a Savior, who is Christ the Lord. Count his fingers, wiggle his toes, stroke his cheeks. Watch him squirm. Smile, take heart, have joy: today, God became a baby.
 
 Come, let us adore him.
