@@ -22,7 +22,7 @@ And yet Christmas is the story of a baby.
 
 Merry Christmas, Christ is born! Yes, he is born to carry your sins and bear your suffering, to trample the legions of hell and crush the serpent’s head beneath his feet. Born to suffer and die, to rise in victory, and to reign in glory at the right hand of the Father; He is the eternal radiance of the Father, the Word made flesh, the Hope of the Ages and the Lion of Judah. And this Root of Jesse, this Son of David, the promised Messiah and King, will one day reign in victory forever.
 
-But today he is a baby, and he is beautiful, precious, helpless, and wiggly.
+But today he is a baby, and he is beautiful, precious, helpless, and kinda wiggly.
 
 *So what do you do with this baby?* The same thing you do with any baby. You coo at him, tease him, play with him, love him, hold him. You feel his warmth, stroke his wrinkled face. Marvel at his little fingers and toes, listen for the squeaking sounds he makes, feel his tiny thumping heartbeat, and ask yourself: how can anything so living and so real have such huge and beautiful eyes?
 
