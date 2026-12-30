@@ -1173,3 +1173,60 @@ button:focus-visible {
   .footer-toolbar { grid-template-columns: 1fr; }
   .sidebar { flex-direction: column; }
 }
+
+
+/* ============================================
+   Games page
+   ============================================ */
+.games-main { padding-top: 48px; padding-bottom: 80px; text-align: center; }
+.games-intro { color: var(--text-muted); font-family: var(--font-body); margin: 8px 0 40px; }
+.games-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.game-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 300px;
+  padding: 32px 24px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.game-btn:hover, .game-btn:focus-visible {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.game-icon {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.game-label {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.games-aside {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  font-family: var(--font-body);
+}
+.games-aside a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.games-aside a:hover { color: var(--accent-bright); }
+
+@media (max-width: 720px) {
+  .games-grid { flex-direction: column; align-items: center; gap: 24px; }
+  .game-btn { width: 50vw; min-width: 160px; padding: 20px 12px 18px; gap: 14px; }
+  .game-label { font-size: 1.7rem; }
+}

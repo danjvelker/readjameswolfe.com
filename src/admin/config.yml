@@ -188,3 +188,15 @@ collections:
               - { label: "Facebook", name: "facebook", widget: "string" }
               - { label: "X", name: "x", widget: "string" }
               - { label: "Instagram", name: "instagram", widget: "string" }
+
+  - name: "games"
+    label: "Games Page"
+    files:
+      - file: "src/_data/games.json"
+        label: "Games Page"
+        name: "gamesFile"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Intro Line", name: "intro", widget: "string", required: false }
+          - { label: "Fantasy Game URL", name: "fantasyUrl", widget: "string", hint: "Where the Fantasy button goes, e.g. /games/fantasy/ or a full https:// link." }
+          - { label: "Sci-Fi Game URL", name: "scifiUrl", widget: "string", hint: "Where the Sci-Fi button goes, e.g. /games/scifi/ or a full https:// link." }

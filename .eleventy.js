@@ -78,6 +78,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/track-click.php");
   eleventyConfig.addPassthroughCopy("src/.htaccess");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
+  // Games: any folder you drop into /games (e.g. games/fantasy/index.html)
+  // is copied to the live site exactly as-is, never processed.
+  eleventyConfig.addPassthroughCopy("games");
 
   // Swap in our extended markdown-it (custom blocks + normal markdown).
   const md = markdownIt({ html: true, breaks: false, linkify: true }).use(customBlocksPlugin);

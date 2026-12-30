@@ -1,5 +1,6 @@
 {
   "layout": "article.njk",
   "tags": ["articles"],
-  "permalink": "/{{ slug }}/"
+  "permalink": "/{{ slug }}/",
+  "ogType": "article"
 }

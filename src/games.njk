@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pageTitle: "Games — Read James Wolfe"
+pageDescription: "Small games by James Wolfe."
+---
+
+<main class="wrap games-main">
+  <h1 class="archive-title">{{ games.title }}</h1>
+  {% if games.intro %}<p class="games-intro">{{ games.intro }}</p>{% endif %}
+
+  <div class="games-grid">
+    <a class="game-btn" href="{{ games.fantasyUrl }}">
+      <img class="game-icon" src="/assets/games/castle.svg" alt="" width="256" height="272">
+      <span class="game-label">Fantasy</span>
+    </a>
+    <a class="game-btn" href="{{ games.scifiUrl }}">
+      <img class="game-icon" src="/assets/games/starship.svg" alt="" width="256" height="256">
+      <span class="game-label">Sci-Fi</span>
+    </a>
+  </div>
+</main>
