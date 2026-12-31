@@ -1,0 +1,40 @@
+// Personality traits nudge a shared set of "drives" (0..1). Every decision in the
+// simulation reads drives, never trait names, so new traits need only a row here.
+export const DRIVES = {
+  diligence: 'works when nobody is looking',
+  curiosity: 'chases novelty',
+  sociability: 'seeks company',
+  caution: 'avoids danger',
+  obedience: 'follows orders and rules',
+  ambition: 'wants recognition',
+  greed: 'takes more than their share',
+  kindness: 'helps others',
+  impulse: 'acts before thinking',
+  credulity: 'finds meaning in things',
+  suspicion: 'doubts people',
+  stoicism: 'shrugs off hardship',
+  obsession: 'fixates',
+};
+
+export const TRAITS = {
+  Industrious: { d: { diligence: 0.35 }, not: ['Lazy'] },
+  Lazy: { d: { diligence: -0.4, ambition: -0.1 }, not: ['Industrious', 'Ambitious', 'Perfectionist'] },
+  Curious: { d: { curiosity: 0.4, caution: -0.1 }, not: [] },
+  Cautious: { d: { caution: 0.35, impulse: -0.2 }, not: ['Reckless', 'Impulsive'] },
+  Reckless: { d: { caution: -0.4, impulse: 0.2, obedience: -0.1 }, not: ['Cautious', 'Cowardly'] },
+  Gregarious: { d: { sociability: 0.4 }, not: ['Introverted'] },
+  Introverted: { d: { sociability: -0.35 }, not: ['Gregarious'] },
+  Loyal: { d: { obedience: 0.35 }, not: [] },
+  Ambitious: { d: { ambition: 0.4, diligence: 0.1 }, not: ['Lazy'] },
+  Greedy: { d: { greed: 0.45, kindness: -0.1 }, not: ['Compassionate'] },
+  Compassionate: { d: { kindness: 0.4 }, not: ['Greedy'] },
+  Stoic: { d: { stoicism: 0.4, credulity: -0.15 }, not: ['Impulsive'] },
+  Cowardly: { d: { caution: 0.4, stoicism: -0.15 }, not: ['Brave', 'Reckless'] },
+  Brave: { d: { caution: -0.25, stoicism: 0.15 }, not: ['Cowardly'] },
+  Suspicious: { d: { suspicion: 0.4, sociability: -0.1, credulity: -0.05 }, not: ['Trusting'] },
+  Trusting: { d: { suspicion: -0.35, credulity: 0.25 }, not: ['Suspicious'] },
+  Perfectionist: { d: { diligence: 0.2, obsession: 0.15 }, not: ['Lazy'] },
+  Impulsive: { d: { impulse: 0.4, obedience: -0.15 }, not: ['Cautious', 'Stoic'] },
+  Eccentric: { d: { credulity: 0.35, curiosity: 0.15, obedience: -0.15, obsession: 0.1 }, not: [] },
+  Obsessive: { d: { obsession: 0.45 }, not: [] },
+};

@@ -1,0 +1,85 @@
+// decay: condition points lost per day. machine:false = furniture, never breaks.
+// w and h are the footprint in tiles. The picture for each type is in ui/art.js.
+const m = (name, decay, skills, extra = {}) => ({ name, decay: decay * 1.35, skills, machine: true, w: 1, h: 1, ...extra });
+const f = (name, extra = {}) => ({ name, machine: false, w: 1, h: 1, ...extra });
+const MECH = ['Mechanical Engineering', 'Welding'], ELEC = ['Electrical Engineering', 'Electronics'];
+
+export const EQUIPMENT = {
+  helm: m('Helm Console', 4, ELEC, { w: 2 }),
+  console: m('Console', 4, ELEC),
+  sensor: m('Sensor Array', 6, ELEC),
+  transmitter: m('Transmitter', 6, ELEC),
+  core: m('Reactor Core', 7, ['Nuclear Engineering', 'Thermodynamics'], { w: 4, h: 4 }),
+  coolant: m('Coolant Pump', 11, ['Thermodynamics', 'Mechanical Engineering']),
+  drive: m('Drive Coil', 5, ['Aerospace Engineering', 'Mechanical Engineering'], { w: 5, h: 3 }),
+  ramscoop: m('Ramscoop Compressor', 8, MECH, { w: 2, h: 2 }),
+  lathe: m('Fabricator', 8, MECH, { w: 2 }),
+  bench: f('Workbench', { w: 2 }),
+  shelf: f('Shelving', { w: 2 }),
+  crate: f('Cargo Pods', { w: 2 }),
+  tray: m('Hydroponics Tray', 6, ['Botany', 'Life Support Engineering'], { w: 2 }),
+  press: m('Protein Press', 9, MECH, { w: 2 }),
+  stove: m('Galley Range', 7, ELEC, { w: 2 }),
+  counter: f('Counter', { w: 2 }),
+  purifier: m('Water Purifier', 10, ['Life Support Engineering', 'Mechanical Engineering'], { w: 2, h: 2 }),
+  atmos: m('Atmosphere Processor', 10, ['Life Support Engineering', 'Gaseous Chemistry'], { w: 2, h: 2 }),
+  reclaimer: m('Reclamation Vat', 10, ['Chemical Engineering', 'Mechanical Engineering'], { w: 3, h: 2 }),
+  medbed: f('Medical Bed', { seat: true }),
+  scanner: m('Diagnostic Scanner', 5, ELEC),
+  synth: m('Drug Synthesiser', 7, ['Chemical Engineering', 'Electronics'], { w: 2 }),
+  analyser: m('Analyser', 5, ELEC),
+  containment: m('Containment Vessel', 8, ['Electronics', 'Barrier Weaving'], { w: 2, h: 2 }),
+  books: f('Archive Stacks', { w: 2 }),
+  pedestal: f('Artifact Pedestal'),
+  locker: f('Weapons Locker'),
+  cell: f('Cell Bunk', { seat: true }),
+  bed: f('Bunk', { seat: true }),
+  table: f('Table', { w: 2 }),
+  seat: f('Seat', { seat: true }),
+  sofa: f('Couch', { seat: true }),
+  game: f('Game Table', { w: 2 }),
+  shower: m('Shower Stall', 5, MECH),
+  loader: m('Cargo Loader', 6, MECH, { w: 2, h: 2 }),
+  airlock: m('Airlock Pump', 6, MECH),
+  telescope: m('Refractor Telescope', 3, ELEC, { w: 2, h: 2 }),
+  wardstone: m('Wardstone', 9, ['Warding', 'Arcanotechnology']),
+  circle: f('Ritual Circle', { w: 4, h: 4, seat: true }),
+  planter: f('Potted Fern'),
+  smelter: m('Ore Smelter', 6, MECH, { w: 2, h: 2 }),
+  fuelpump: m('Fuel Pump', 6, MECH),
+  // Only the larger ship has these.
+  habitat: m('Habitat Tank', 6, ['Zoology', 'Life Support Engineering'], { w: 3, h: 2 }),
+  ring: m('Stellar Ring', 6, ['Astrophysics', 'Physics', 'Electrical Engineering'], { w: 4, h: 4 }),
+  scrypool: m('Scrying Pool', 6, ['Divination', 'Arcanotechnology'], { w: 3, h: 2 }),
+  lattice: m('Crystal Lattice', 5, ['Arcanotechnology', 'Thaumic Detection'], { w: 2 }),
+  runeforge: m('Rune Anvil', 6, ['Arcanotechnology', 'Metallurgy'], { w: 2 }),
+  stamper: m('Hydraulic Press', 7, MECH, { w: 2, h: 2 }),
+  nanoforge: m('Nanoforge', 6, ['Fabrication', 'Electronics'], { w: 3, h: 2 }),
+  cradle: m('Android Cradle', 4, ['Robotics', 'Electronics']),
+  arm: m('Assembly Arm', 6, ['Robotics', 'Mechanical Engineering'], { w: 2, h: 2 }),
+  chargepoint: m('Charging Point', 4, ELEC),
+  greatcore: m('Great Core', 7, ['Nuclear Engineering', 'Thermodynamics'], { w: 10, h: 10 }),
+  assayer: m('Composition Assayer', 5, ['Metallurgy', 'Electronics'], { w: 2 }),
+  crucible: m('Alloy Crucible', 6, ['Metallurgy', 'Thermodynamics'], { w: 2, h: 2 }),
+  sifter: m('Sifting Table', 4, ['Xenoarchaeology', 'Mechanical Engineering'], { w: 3, h: 2 }),
+  // These are on the outside. Somebody has to put a suit on and go out to them.
+  solar: m('Solar Array', 2.6, ['EVA', 'Electrical Engineering'], { w: 4, h: 4, outside: true }),
+  radiator: m('Radiator', 2.8, ['EVA', 'Thermodynamics'], { w: 4, h: 3, outside: true }),
+  dish: m('Long Dish', 2.6, ['EVA', 'Electronics'], { w: 3, h: 3, outside: true }),
+  mast: m('Sensor Mast', 2.6, ['EVA', 'Electronics'], { w: 1, h: 3, outside: true }),
+  thruster: m('Manoeuvring Thruster', 2.4, ['EVA', 'Aerospace Engineering'], { w: 2, h: 2, outside: true }),
+  mainengine: m('Main Engine', 1.6, ['EVA', 'Aerospace Engineering'], { w: 5, h: 5, outside: true }), // as wide as its bell: see map.js
+  plating: m('Hull Plating', 3, ['EVA', 'Welding'], { w: 3, h: 1, outside: true }),
+};
+
+// Scenery: sizes only. Solid unless listed in WALK_OVER.
+export const PROPS = {
+  holotable: [2, 2], captain: [2, 1], server: [1, 1], fern: [1, 1], cabinet: [1, 1], desk: [2, 1], orrery: [2, 2], weaponrack: [1, 1], partition: [1, 3], forcefield: [1, 1], ammo: [1, 1],
+  globe: [1, 1], rug: [4, 2], jar: [1, 1], flasks: [2, 1], oddplant: [1, 1], coil: [1, 1], candles: [1, 1], cauldron: [1, 1], crystals: [1, 1],
+  ivstand: [1, 1], medcab: [1, 1], surgery: [2, 1], bigtree: [2, 2], bush: [1, 1], lamp: [1, 1], serving: [4, 1], vending: [1, 1], fridge: [1, 1], microwave: [1, 1], sink: [1, 1], sacks: [1, 1],
+  arcade: [1, 1], pool: [3, 2], jukebox: [1, 1], nightstand: [1, 1], towels: [1, 1], stall: [1, 1], creeper: [1, 1], tree: [2, 2], pond: [2, 2], conveyor: [3, 1], gascyl: [1, 1],
+  compactor: [2, 1], scrap: [1, 1], barrel: [1, 1], boxes: [1, 1], robot: [1, 1], engineblock: [2, 1], toolcart: [1, 1], container: [3, 2], forklift: [2, 1], spacesuit: [1, 1], rods: [1, 1], turbine: [4, 3], piston: [1, 1],
+  blackboard: [4, 1], toybox: [1, 1], android: [1, 1], loadsuit: [2, 2], ore: [2, 1],
+  bigpad: [6, 7], pad: [4, 4], baydoor: [8, 1], baydoorE: [1, 8], relic: [1, 1], dig: [3, 2],
+};
+export const WALK_OVER = new Set(['rug', 'forcefield', 'creeper', 'captain']);
