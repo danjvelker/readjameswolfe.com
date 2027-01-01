@@ -1,11 +1,12 @@
 // What is behind the ship when it is in orbit: stars, a few of them brighter than the rest and in patterns that somebody will have named,
 // a lit cloud or two, and whatever it is going round, large, slow, and partly off the edge of the screen.
-import { STAR_SYSTEM as SYS, SYSTEMS, placeById } from '../data/starsystem.js?v=da99e6ce42';
-import { painters, noise, TAU } from './orbs.js?v=da99e6ce42';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeById } from '../data/starsystem.js?v=e953a77607';
+import { painters, noise, TAU } from './orbs.js?v=e953a77607';
+import { createTraffic } from './traffic.js?v=e953a77607';
 
 const TINTS = ['#ffffff', '#cfe0ff', '#ffe9c8', '#e3d4f2', '#ffd2b8'];
 export function createBackdrop(g, light, wonder) {
-  const { planet, moon: paintMoon, suns } = painters(g, light); let sky = null;
+  const { planet, moon: paintMoon, suns } = painters(g, light), busy = createTraffic(g, light); let sky = null;
   // Every star is somewhere of its own: nothing about its place follows from its number. Bright ones are rare.
   function chart(seed) {
     let n = seed % 9973 + 1; const r = () => { n = (n * 48271) % 2147483647; return n / 2147483647; }; r(); r();
@@ -43,7 +44,7 @@ export function createBackdrop(g, light, wonder) {
     const moon = (q) => paintMoon(q.m, q.x, q.y, q.r, now, sun, light ? 24 : 40);
     for (const m of moons) if (!m.near) moon(m);
     const c = b.look.c[2], air = g.createRadialGradient(x, y, R * 0.9, x, y, R * 1.22); air.addColorStop(0, c + '50'); air.addColorStop(1, c + '00'); g.fillStyle = air; g.fillRect(x - R * 1.3, y - R * 1.3, R * 2.6, R * 2.6);
-    planet(b, x, y, R, now * 0.55, sun, n); for (const m of moons) if (m.near) moon(m);
+    const o = { x, y }; busy.ships(b, o, R, now, dpr, true); busy.ports(b, o, R, now, dpr, true); planet(b, x, y, R, now * 0.55, sun, n); busy.lamps(b, o, R, now, dpr, sun, now * 0.55); busy.ships(b, o, R, now, dpr, false); busy.ports(b, o, R, now, dpr, false); for (const m of moons) if (m.near) moon(m);
   }
   // How a journey goes, by how much of it is done: it gathers slowly, is a long time under way, and slows down again. What is left behind
   // sinks away and dwindles a little, and what is ahead comes down from above, growing a little, and stops where it belongs.

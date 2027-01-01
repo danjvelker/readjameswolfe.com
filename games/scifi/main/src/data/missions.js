@@ -187,4 +187,16 @@ export const NEW_CREATURES = [
   { name: 'Hopeful', desc: 'a warm grey animal with a hand at each end', temper: 0.3 }, { name: 'The Lodger', desc: 'something flat, that is always under whichever crate you lifted last', temper: 0.5 },
   { name: 'Aunt Pin', desc: 'a hedgehog, broadly, with a voice like a cello', temper: 0.45 }, { name: 'Number Two', desc: 'a glass eel that lives in the air, and is afraid of doors', temper: 0.65 }, { name: 'Tuesday', desc: 'a large soft moth, which brings rain', temper: 0.35 },
 ];
+// Whoever hears a distress signal and goes to look. {who} is what they were in, {c} the craft that was stranded. `fee`: how
+// much of the hold they want for it. Most of them want nothing at all.
+export const SAMARITANS = [
+  { who: 'an old ice hauler', say: 'They had the right belt in a drawer. They always have, and nobody has ever needed it before.' },
+  { who: 'a family in a houseboat', say: 'They towed it half of the way, and would not hear of leaving before everybody had eaten.' },
+  { who: 'a travelling dentist', say: 'The engine had an abscess. It has been seen to, and is to avoid sugar.' },
+  { who: 'two warships on opposite sides', say: 'They stopped fighting for an hour to hold the torch. Then they apologised, and went on.' },
+  { who: 'a salvage crew', say: 'They were a little disappointed to find anybody aboard, but they have mended it. They have kept something for their trouble.', fee: 0.4 },
+  { who: 'a school trip', say: 'Forty children have now seen the inside of an engine. One of them fixed it.' },
+  { who: 'somebody who would not give a name', say: 'They hit it once, in the right place. They would like it known that they were never there.' },
+  { who: 'a tax collector', say: 'The engine has been mended, and the hold has been assessed.', fee: 0.3 },
+];
 export const RETURNS = ['{a} is home, and smells of somewhere else.', '{a} came in too fast, stopped exactly on the line, and has asked whether anybody saw.', 'The bay door let {a} in, thought about it, and closed.', '{a} is back. The craft is ticking, and so, very slightly, is {a}.'];

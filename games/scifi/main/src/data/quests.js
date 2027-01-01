@@ -1,10 +1,12 @@
 // Quests: things that take about a week, a step at a time. See sim/quests.js for how they run.
 //
 // A quest is a small map of steps. It starts at `start`, and each step says where to go next.
-//   kind     voyage (somewhere to go), project (work to do aboard), barter (another ship is asking), and the
+//   kind     voyage (somewhere to go), project (work to do aboard), barter (another ship is asking), envoy (one of
+//            the peoples who live out there is asking), and the
 //            three in data/story.js: story, urgent and anomaly
 //   from     a department, whose member brings the idea, or the name of another ship
 //   days     how long there is once it has begun. Left out, there is no hurry.
+//   at       only offered round that star. `far`: it leads to that star, from wherever the ship is
 //   again    it may come round again, some weeks later
 //   reward   what might come of it, in a line
 // A step has a `name`, a line to `say`, a `done` line, perhaps a `gain`, and `to`: the next step or an ending.
@@ -18,16 +20,25 @@
 //   choose   `options`, each with a `label`, a `hint` and where it leads `to`. With `skills` it can go
 //            wrong, and then leads to `or`. `least`: what somebody has to know before it can be tried. `ok` and `no` are what is said, and what is gained.
 // Gains are listed in `grant` in sim/quests.js. {who} is the person who brought it up.
-import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=da99e6ce42';
-import { SAGA_QUESTS } from './sagas.js?v=da99e6ce42';
+import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=e953a77607';
+import { SAGA_QUESTS } from './sagas.js?v=e953a77607';
+import { ERRANDS } from './errands.js?v=e953a77607';
 
-export const QUEST_KINDS = { story: 'Main story', urgent: 'Emergency', anomaly: 'Anomaly', voyage: 'Expedition', project: 'Project', barter: 'Hail', saga: 'Old friend' };
+export const QUEST_KINDS = { story: 'Main story', urgent: 'Emergency', anomaly: 'Anomaly', voyage: 'Expedition', project: 'Project', barter: 'Hail', envoy: 'Between peoples', saga: 'Old friend' };
 
 // Benefits that last. `on` is what they act on, and `by` is how much is left of it, or how much more.
 export const BOONS = {
   sphere: { name: 'A new beryllium sphere', text: 'The reactor burns 12% less star fuel.', on: 'fuel', by: 0.88 },
   secondheart: { name: 'The second engine', text: 'The reactor and the engines burn 10% less star fuel.', on: 'fuel', by: 0.9 },
   marrowseed: { name: 'Marrow seed', text: 'Crops grow 15% faster.', on: 'crops', by: 1.15 },
+  starseed: { name: 'A pinch of new star', text: 'The reactor gives 5% more power.', on: 'output', by: 1.05 },
+  cup: { name: 'It says “cup”', text: 'Studying is 8% quicker.', on: 'study', by: 1.08 },
+  oldhands: { name: 'The old way of doing it', text: 'Machines wear 8% more slowly.', on: 'wear', by: 0.92 },
+  punctual: { name: 'The right time', text: 'Every clock aboard agrees. Studying is 10% quicker.', on: 'study', by: 1.1 },
+  finecoil: { name: 'Lined jump coils', text: 'A jump to another star costs 20% less star fuel.', on: 'jump', by: 0.8 },
+  tiptoe: { name: 'A way of walking', text: 'People have learned to be quiet in corridors. Everybody is a little calmer.', hour: { stress: -0.08 } },
+  roses: { name: 'A cutting from Twinbough', text: 'It climbs over anything. Crops grow 8% faster.', on: 'crops', by: 1.08 },
+  passage: { name: 'A letter of passage', text: 'It is sealed in blue, and most gunboats can read. Flights are 12% less dangerous.', on: 'risk', by: 0.88 },
   atlas: { name: 'A proper chart', text: 'Every flight uses 12% less star fuel.', on: 'flights', by: 0.88 },
   spring: { name: 'Spring, in a jar', text: 'Crops grow 12% faster.', on: 'crops', by: 1.12 },
   tuned: { name: 'In tune', text: 'The reactor gives 6% more power.', on: 'output', by: 1.06 },
@@ -62,7 +73,7 @@ export const BOONS = {
 };
 
 export const QUESTS = [
-  ...STORY, ...EMERGENCIES, ...ANOMALIES,
+  ...STORY, ...EMERGENCIES, ...ANOMALIES, ...ERRANDS,
   // --- urgent. They begin by themselves, and there is never more than one. -------------------------
   { id: 'sphere', kind: 'urgent', title: 'The beryllium sphere', from: 'engineering', room: 'reactor', days: 5,
     text: 'At the centre of the reactor there is a sphere of beryllium the size of a grapefruit. {who} has found a crack in it. It will last about five days, and after that it will not be a sphere, and that will not be a reactor.',
@@ -229,6 +240,21 @@ export const QUESTS = [
       look: { t: 'survey', n: 3, name: 'Send probes to three places', say: 'Any three will do. Tap a world on the star map and throw something at it.', done: 'Three sets of pictures have come in. Somebody has already drawn a moustache on one.', to: 'draw' },
       draw: { t: 'work', room: 'observation', dept: 'science', skills: ['Astronomy', 'Navigation', 'Astrogation'], n: 7, name: 'Draw it up properly', say: 'With currents, and shallows, and a sea serpent in the corner.', label: 'Drawing the chart', to: 'end:drawn' } },
     ends: { drawn: { good: true, text: 'It is a very fine chart. The pilots have found nine short cuts on it, and one place that they have agreed to go round.', gain: { boon: 'atlas', authority: 3, think: ['We know where we are', 6, 60] } } } },
+  { id: 'shards', kind: 'project', title: 'A drawer of broken cups', from: 'science', room: 'archive', early: true,
+    text: 'There is a drawer in the archive with a cup in it. It is in nine pieces, it is forty thousand years old, and it has a word on the bottom. {who} has looked at the word every day since coming aboard, and would like to know what it is. One word is no use. There would have to be others.',
+    reward: 'Everybody studies a little quicker.', takes: 'Three steps, in your own time. It needs the Xenoarchaeology wing.', start: 'wing',
+    steps: {
+      wing: { t: 'until', what: 'digs', name: 'Fit out the Xenoarchaeology wing', say: 'It has a door, and behind the door there is a good deal of nothing. It wants shelves, a sink and somebody who minds.', done: 'The wing is open. The cup was the first thing to be put in it, in the middle of the longest shelf.', to: 'dig' },
+      dig: { t: 'until', what: 'relics', name: 'Bring four old things aboard', say: 'Find a world where somebody used to live, scan the ground, and send people down with spades.', done: 'There are four things beside the cup. It looks less embarrassed.', to: 'read' },
+      read: { t: 'until', what: 'words', name: 'Learn what anything is called', say: 'Three names, out of the same people’s mouths, and somebody to sit with them. Any of the peoples will do.', to: 'end:read' } },
+    ends: { read: { good: true, text: 'It says “cup”. {who} laughed for some time, and then had to go and sit down.', gain: { boon: 'cup', authority: 3, think: ['It says “cup”', 9, 90] } } } },
+  { id: 'theirs', kind: 'project', when: 'words', title: 'As they would have done it', from: 'engineering', room: 'workshop',
+    text: '{who} has been reading the labels in the Xenoarchaeology wing, and has come back with a question. If those people were so clever, why are we still doing it our way? It was not meant as a rude question. There was a drawing with it.',
+    reward: 'Machines that wear more slowly.', takes: 'Two steps. It needs a good deal of digging first.', start: 'build',
+    steps: {
+      build: { t: 'until', what: 'oldwork', name: 'Build something of theirs', say: 'Understand how they worked metal, or what their machines were for, and then build it into the ship.', done: 'It works. Nobody is entirely sure how it knows when to stop, but it stops.', to: 'teach' },
+      teach: { t: 'work', room: 'workshop', dept: 'engineering', skills: ['Mechanical Engineering', 'Metallurgy', 'Xenoarchaeology'], n: 8, name: 'Teach everybody else', say: 'With the thing itself on the bench, and a rule that nobody is to lick it.', label: 'Explaining how the ancients did it', to: 'end:taught' } },
+    ends: { taught: { good: true, text: 'The mechanics have begun to hold their spanners differently. It looks wrong, and things stay mended.', gain: { boon: 'oldhands', authority: 4, think: ['We are doing it the old way', 7, 72] } } } },
   { id: 'springjar', kind: 'voyage', far: 'hearth', title: 'Spring, in a jar', from: 'provisions', room: 'hydroponics',
     text: 'Three light years off there is a red giant called the Hearth, and round it a world that was ice until last week, by its own reckoning. Everything there grows as though it were late. {who} has looked at our lettuce, which grows as though it were Sunday, and has asked whether the ship could go and fetch some of that.',
     reward: 'Crops that grow faster.', takes: 'Three steps, round another star. It takes a jump there, and star fuel for it.', start: 'thaw',

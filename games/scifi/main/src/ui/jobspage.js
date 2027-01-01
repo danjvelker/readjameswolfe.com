@@ -1,20 +1,20 @@
 // Everything that the commander has asked for, in one list: see sim/jobs.js. The small button at the top of
 // the screen says how many are done; this is what it opens. HTML only; no state lives here.
-import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=da99e6ce42';
-import { tallyOf, openJobs } from '../sim/jobs.js?v=da99e6ce42';
-import { canCallOff } from '../sim/commands.js?v=da99e6ce42';
-import { clock, dayOf } from '../sim/util.js?v=da99e6ce42';
-import { esc, tip } from './tips.js?v=da99e6ce42';
-import { linked } from './links.js?v=da99e6ce42';
-import { icon, mark } from './icons.js?v=da99e6ce42';
-import { faceURL } from './sprites.js?v=da99e6ce42';
-import { cmd } from './tradepage.js?v=da99e6ce42';
+import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=e953a77607';
+import { tallyOf, openJobs } from '../sim/jobs.js?v=e953a77607';
+import { canCallOff } from '../sim/commands.js?v=e953a77607';
+import { clock, dayOf } from '../sim/util.js?v=e953a77607';
+import { esc, tip } from './tips.js?v=e953a77607';
+import { linked } from './links.js?v=e953a77607';
+import { icon, mark } from './icons.js?v=e953a77607';
+import { faceURL } from './sprites.js?v=e953a77607';
+import { cmd } from './tradepage.js?v=e953a77607';
 
-const PIC = (j) => (j.item && j.kind !== 'gear' ? icon(j.item) : j.kind === 'gear' ? icon('gear') : mark({ attend: j.sort === 'fix' ? 'wrench' : 'eye', flight: 'nav-ship', orbit: 'orbit', jump: 'ship', restore: 'pin' }[j.kind] || 'once'));
+const PIC = (j) => (j.item && j.kind !== 'gear' ? icon(j.item) : j.kind === 'gear' ? icon('gear') : mark({ attend: j.sort === 'fix' ? 'wrench' : 'eye', flight: 'nav-ship', orbit: 'orbit', jump: 'ship', restore: 'pin', trace: 'signal', dig: 'spade' }[j.kind] || 'once'));
 export const taskButton = (w) => { const t = tallyOf(w); return `${mark(t.all && t.done === t.all ? 'tick' : 'list')}${t.all ? `<b>${t.done}/${t.all}</b>` : ''}`; };
 export const taskLabel = (w) => { const t = tallyOf(w); return t.all ? `Your tasks: ${t.done} of ${t.all} done` : 'Your tasks: none'; };
 // Where a task is, as something that a button can do.
-export const goTo = ({ at }) => (at.equip != null ? `equip:${at.equip}` : at.craft != null ? `craft:${at.craft}` : at.flying != null ? `body:craft:${at.flying}` : at.star ? `star:${at.star}` : at.site ? `body:${at.site}` : at.wing ? `wing:${at.wing}` : `room:${at.room}`);
+export const goTo = ({ at }) => (at.equip != null ? `equip:${at.equip}` : at.craft != null ? `craft:${at.craft}` : at.flying != null ? `body:craft:${at.flying}` : at.star ? `star:${at.star}` : at.site ? `${at.ruins ? 'ruins' : 'body'}:${at.site}` : at.wing ? `wing:${at.wing}` : `room:${at.room}`);
 
 // What a task is made up of. Any line can be crossed out, with the button or by sliding it off the side, and put back.
 const opened = new Set(); export const fold = (id) => (opened.has(id) ? opened.delete(id) : opened.add(id)); // they start out folded up

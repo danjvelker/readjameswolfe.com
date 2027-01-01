@@ -2,13 +2,13 @@
 // An ailment is a plain object on a person: { id, sev, t }. It gets worse for a while, then better,
 // passes to others in the same room if it is that sort, and gives way to treatment. Nothing in here
 // kills anybody. Data in data/ailments.js.
-import { AILMENTS } from '../data/ailments.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, lit, stead } from './map.js?v=da99e6ce42';
-import { bestSkill } from './crew.js?v=da99e6ce42';
-import { factor } from './boons.js?v=da99e6ce42';
-import { alive, chance, clamp, int, log, pick, range, think, weighted, DAY } from './util.js?v=da99e6ce42';
-import { ROOMS } from '../data/ship.js?v=da99e6ce42';
-import { woe } from './settings.js?v=da99e6ce42';
+import { AILMENTS } from '../data/ailments.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, lit, stead } from './map.js?v=e953a77607';
+import { bestSkill } from './crew.js?v=e953a77607';
+import { factor } from './boons.js?v=e953a77607';
+import { alive, chance, clamp, int, log, pick, range, think, weighted, DAY } from './util.js?v=e953a77607';
+import { ROOMS } from '../data/ship.js?v=e953a77607';
+import { woe } from './settings.js?v=e953a77607';
 
 export const healthState = () => ({ cures: {}, sickNext: 360 + 4.5 * DAY, seenIll: {} });
 export const illsOf = (c) => c.ills || [];

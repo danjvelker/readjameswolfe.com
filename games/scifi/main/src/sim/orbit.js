@@ -3,12 +3,14 @@
 // near by is quick to get to, and so is the star if the planet is one of the inner ones.
 //   w.orbit = { at: null or a planet, going: null or { to, from, t, until }, wait: null or { to, t } }
 // Nobody is left behind: with a craft out, it waits until they are all home, and nothing else leaves.
-import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=da99e6ce42';
-import { SCALE } from '../data/ship.js?v=da99e6ce42';
-import { use } from './systems.js?v=da99e6ce42';
-import { slower, thirstier } from './capacity.js?v=da99e6ce42';
-import { note, finish } from './jobs.js?v=da99e6ce42';
-import { alive, clamp, log, think } from './util.js?v=da99e6ce42';
+import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=e953a77607';
+import { SCALE } from '../data/ship.js?v=e953a77607';
+import { use } from './systems.js?v=e953a77607';
+import { hailed } from './news.js?v=e953a77607';
+import { winch } from './missions.js?v=e953a77607';
+import { slower, thirstier } from './capacity.js?v=e953a77607';
+import { note, finish } from './jobs.js?v=e953a77607';
+import { alive, clamp, log, think } from './util.js?v=e953a77607';
 
 const HOUR = 60, HOME = 'star'; // the usual orbit, round the star
 export const orbitState = () => ({ orbit: { at: null, going: null, wait: null } });
@@ -31,7 +33,7 @@ export const orbitFuel = (w, to) => Math.round(thirstier(w, fuelTo(w, to))), orb
 export const orbitBest = (w, to) => ({ fuel: Math.round(fuelTo(w, to)), hours: Math.round(hoursTo(w, to)) });
 export const inOrbit = (w, id) => !w.jump && !w.orbit.going && (w.orbit.at || HOME) === id;
 export const holding = (w) => (w.spool ? 'The ship is getting ready to jump.' : w.orbit.going ? 'The ship is changing orbit.' : w.orbit.wait ? 'The ship is about to change orbit.' : null);
-const out = (w) => w.craft.filter((c) => c.flight).length;
+const out = (w) => w.craft.filter((c) => c.flight && c.flight.phase !== 'lost').length + (w.digs?.party ? 1 : 0); // a digging party has a boat of its own
 // What has to be true first: [{ key, ok, text }]. A craft that is out only makes it wait.
 export function orbitChecks(w, to) {
   const cost = orbitFuel(w, to), n = out(w);
@@ -54,7 +56,8 @@ function leave(w, to) {
 export function orbitStep(w) { // every 5 minutes or so
   const o = w.orbit; if (w.jump) return;
   if (o.wait && !out(w)) { if (canMove(w, o.wait.to)) leave(w, o.wait.to); else { log(w, 'command', `The ship has not moved to ${orbitName(o.wait.to)}.`, { room: 'bridge', sev: 2, why: orbitChecks(w, o.wait.to).find((c) => !c.ok)?.text || 'It is there already.' }); finish(w, 'orbit', 0, 'failed', orbitChecks(w, o.wait.to).find((c) => !c.ok)?.text || 'It is there already.'); o.wait = null; } return; }
-  if (!o.going || w.t < o.going.until) return; const { to } = o.going; o.at = to === HOME ? null : to; o.going = null; finish(w, 'orbit', 0);
+  if (!o.going || w.t < o.going.until) return; const { to, fetch = null } = o.going; o.at = to === HOME ? null : to; o.going = null; finish(w, 'orbit', 0); winch(w, to, fetch); if (fetch != null && o.at !== w.craft[fetch]?.last?.site) return;
   log(w, 'command', `The ship is in orbit round ${orbitName(to)}.`, { room: 'bridge', sev: 2, why: o.at ? 'Anything near here is close by now, and the station here is always open to us.' : 'This is the usual orbit, a good way out.' });
   if (o.at) for (const c of alive(w)) think(w, c, `${orbitName(to).replace(/^t/, 'T')} fills the window`, 3 + c.drives.curiosity * 4, 36);
+  if (o.at) hailed(w, o.at);
 }

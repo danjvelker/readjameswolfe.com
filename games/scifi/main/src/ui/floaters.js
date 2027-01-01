@@ -1,7 +1,7 @@
 // “+27 food”, over the room that it was made in, for a moment. What the commander asked for is always shown.
 // What the loops make is added up, and shown once every few seconds at most for each room.
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, shut } from '../sim/map.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, shut } from '../sim/map.js?v=e953a77607';
 
 const LIFE = 2100, REST = 6000, NEAR = 11; // ms on the screen, ms between two from the loops, and how far in the map has to be
 export function createFloaters(g, padOf) {

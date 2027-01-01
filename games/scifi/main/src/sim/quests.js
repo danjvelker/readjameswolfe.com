@@ -1,22 +1,26 @@
 // Quests: long jobs with steps, choices and an ending. The rows are in data/quests.js, and nothing
 // in here knows about any one of them. A quest leans on what is there already: flights home from a
 // place, work that people pick up like any other, stores handed over, and the state of the ship.
-import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=da99e6ce42';
-import { SCALE, ROOMS } from '../data/ship.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { skill, bestSkill } from './crew.js?v=da99e6ce42';
-import { add, use, hurt, setHazard, CAPS } from './systems.js?v=da99e6ce42';
-import { find, chartName } from './missions.js?v=da99e6ce42';
-import { hasBoon } from './boons.js?v=da99e6ce42';
-import { slacken } from './troubles.js?v=da99e6ce42';
-import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
-import { woe } from './settings.js?v=da99e6ce42';
-import { GEAR } from '../data/gear.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { stow } from './stores.js?v=da99e6ce42';
-import { outbreak, afflict, patients, illsOf } from './health.js?v=da99e6ce42';
-import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=da99e6ce42';
+import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=e953a77607';
+import { SCALE, ROOMS } from '../data/ship.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { skill, bestSkill } from './crew.js?v=e953a77607';
+import { add, use, hurt, setHazard, CAPS } from './systems.js?v=e953a77607';
+import { find, chartName } from './missions.js?v=e953a77607';
+import { hasBoon } from './boons.js?v=e953a77607';
+import { slacken } from './troubles.js?v=e953a77607';
+import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
+import { woe } from './settings.js?v=e953a77607';
+import { GEAR } from '../data/gear.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { stow } from './stores.js?v=e953a77607';
+import { outbreak, afflict, patients, illsOf } from './health.js?v=e953a77607';
+import { inOrbit } from './orbit.js?v=e953a77607';
+import { scanned } from './scans.js?v=e953a77607';
+import { met, knows } from './digs.js?v=e953a77607';
+import { ANCIENT_IDS, OLD_WORKS } from '../data/ancients.js?v=e953a77607';
+import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=e953a77607';
 
 const HOUR = 60;
 export const MOST = 4; // under way at once, not counting anything urgent
@@ -40,7 +44,8 @@ export const waiting = (w) => w.quests.filter((q) => (q.state === 'offered' && !
 const plain = (s) => s.replace(/\*/g, ''); // *a ship’s name* is set in italics on the page, and nowhere else
 export const words = (w, q, s) => s.replace(/\{who\}/g, q.name || byId(w, q.who).name);
 const say = (w, q, s) => plain(words(w, q, s));
-export const giver = (w, q) => (['barter', 'saga'].includes(dataOf(q).kind) ? null : byId(w, q.who)); // null when it is another ship that is asking
+const CALLS = ['barter', 'envoy', 'saga']; // these are asked for by somebody who is not aboard
+export const giver = (w, q) => (CALLS.includes(dataOf(q).kind) ? null : byId(w, q.who)); // null when it is another ship that is asking
 
 // Amounts are written for the small ship. The large one has more, and is asked for more.
 const scaled = (n) => (SCALE > 1 ? (n < 20 ? Math.round(n * 1.4) : Math.round(n * 1.4 / 5) * 5) : n);
@@ -51,6 +56,16 @@ export const need = (s) => (s.t === 'work' ? Math.round(s.n * (SCALE > 1 ? 2.3 :
 const mean = (l, f) => l.reduce((s, x) => s + f(x), 0) / Math.max(1, l.length);
 const broken = (w) => w.equip.filter((e) => e.broken).length;
 const gravely = (w) => patients(w).filter((c) => illsOf(c).some((x) => x.sev > 35)).length;
+// What only has to come about, however it does: [whether it has, how far along it is and how to say so, where to go].
+const readAny = (w) => ANCIENT_IDS.some((of) => knows(w, of, 'words')), old = (w) => w.digs.built.filter((id) => OLD_WORKS[id]).length;
+export const UNTIL = {
+  digs: { ok: (w) => !w.unfit.length, now: () => [null, 'It has not been fitted out yet'], go: () => ['wing:digs', 'Show the wing'] },
+  relics: { ok: (w) => w.digs.relics.length >= 4, now: (w) => [w.digs.relics.length / 4, `${w.digs.relics.length} of 4 on the shelves`], go: (w) => (w.digs.party ? [`ruins:${w.digs.party.at}`, 'See how the dig is going'] : ['tab:space', 'Open the star map']) },
+  words: { ok: readAny, now: (w) => [null, met(w).length ? 'Nobody can read a word of it yet' : 'There is nothing to read yet'], go: () => ['finds:', 'See what has been found'] },
+  oldwork: { ok: (w) => old(w) > 0, now: () => [null, 'Nothing of theirs has been built yet'], go: () => ['finds:', 'See what is understood'] },
+};
+// A quest that only makes sense once something else has happened.
+const WHEN = { words: readAny };
 export const HOLDS = {
   clean: { ok: (w) => mean(lit(), (r) => w.rooms[r.id].dirt) <= 32, now: (w) => `The rooms average ${Math.round(mean(lit(), (r) => w.rooms[r.id].dirt))}% dirt. It has to be 32% or less.` },
   sound: { ok: (w) => broken(w) <= Math.round(4 * SCALE), now: (w) => `${broken(w) || 'No'} ${broken(w) === 1 ? 'machine is' : 'machines are'} broken. No more than ${Math.round(4 * SCALE)} may be.` },
@@ -136,10 +151,10 @@ export function open(w, d) {
 }
 const free = (w, d) => { const l = w.quests.filter((q) => q.kind === d.id); if (l.some((q) => q.state !== 'done')) return false; return l.length ? !!d.again && w.t - w.questSeen[d.id] > AGAIN : !(w.questSeen[d.id] && w.t - w.questSeen[d.id] < REST); };
 // Nobody asks for something that is round another star, unless going there is the point of it (`far`).
-const near = (w, d) => (d.far ? w.t > 7 * DAY : false) || !d.far && Object.values(d.steps).every((s) => !s.site || systemOf(s.site) === STAR_SYSTEM);
+const near = (w, d) => (d.far ? w.t > 7 * DAY : false) || !d.far && Object.values(d.steps).every((s) => !(s.site || s.at) || systemOf(s.site || s.at) === STAR_SYSTEM);
 // Nor for anything in a room that nobody can get into.
-const reachable = (d) => !shut(d.room) && Object.values(d.steps).every((s) => !shut(s.room)), here = (w, d) => reachable(d) && near(w, d);
-export function offer(w, kinds = ['voyage', 'project', 'barter'], quiet = false) {
+const reachable = (d) => !shut(d.room) && Object.values(d.steps).every((s) => !shut(s.room)), here = (w, d) => reachable(d) && near(w, d) && (!d.when || WHEN[d.when](w));
+export function offer(w, kinds = ['voyage', 'project', 'barter', 'envoy'], quiet = false) {
   const on = w.quests.filter((q) => q.state !== 'done').map((q) => dataOf(q).kind), l = QUESTS.filter((d) => kinds.includes(d.kind) && free(w, d) && (w.settings.timers || !d.days) && here(w, d) && (!d.at || d.at === w.system) && (w.t > 360 + 2.5 * DAY || d.early || LAYERS.includes(d.kind))); if (!l.length) return null;
   const d = weighted(w, l, (x) => (w.questSeen[x.id] ? 0.3 : 1) * (on.includes(x.kind) ? 1 : 3)), q = open(w, d); if (!q) return null;
   if (d.kind === 'anomaly') { begin(w, q); q.seen = false; log(w, 'odd', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: 'There is no hurry, and no harm in it that anybody can see. It is under Command, in Quests.' }); } else if (d.kind === 'urgent') { begin(w, q); if (d.open) grant(w, q, d.open); log(w, 'command', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: `${plain(d.stakes)} There are ${d.days} days. It is under Command, in Quests.` }); } else if (!quiet) log(w, 'command', d.kind === 'barter' ? `A hail from ${plain(d.from)}. ${say(w, q, d.text)}` : `${byId(w, q.who).name} has an idea. ${say(w, q, d.text)}`, { chars: d.kind === 'barter' ? [] : [q.who], room: d.kind === 'barter' ? 'comms' : d.room, sev: 2, why: 'It is under Command, in Quests.' });
@@ -173,7 +188,7 @@ export function act(w, { id, act: what, i, level }) {
   const q = w.quests.find((x) => x.id === +id); if (!q || q.state === 'done') return; const d = dataOf(q), s = stepOf(q);
   if (what === 'seen') q.seen = true;
   else if (what === 'accept' && q.state === 'offered' && room(w) > 0) { begin(w, q); log(w, 'command', `You have taken on ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { sev: 2, room: d.room, why: `First: ${plain(s.name)}.` }); }
-  else if (what === 'decline' && q.state === 'offered') { w.questSeen[q.kind] = w.t; w.quests = w.quests.filter((x) => x !== q); log(w, 'command', `You have turned down ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { why: ['barter', 'saga'].includes(d.kind) ? 'They have taken it well enough.' : 'It may come up again.' }); }
+  else if (what === 'decline' && q.state === 'offered') { w.questSeen[q.kind] = w.t; w.quests = w.quests.filter((x) => x !== q); log(w, 'command', `You have turned down ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { why: CALLS.includes(d.kind) ? 'They have taken it well enough.' : 'It may come up again.' }); }
   else if (q.state !== 'on') return;
   else if (what === 'drop' && canDrop(q)) { if (d.kind === 'anomaly') w.anomalyNext = w.t + 3 * DAY; q.state = 'done'; q.closed = w.t; q.end = 'dropped'; q.good = null; q.gained = []; q.step = null; w.questSeen[q.kind] = w.t; log(w, 'command', `You have given up on ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { sev: 2, why: 'What has been handed over is not coming back.' }); }
   else if (what === 'push') q.push = clamp(Math.round(+level) || 0, 0, 2);
@@ -229,11 +244,14 @@ export const sceneFor = (w, site) => { for (const q of underway(w)) { const s = 
 // Places that a quest is waiting to hear from.
 export const wanted = (w, site) => underway(w).filter((q) => { const s = stepOf(q); return s.t === 'fly' && s.site === site; });
 
+// Where the ship itself has to be, or what has to have been looked at.
+export const reached = (w, s) => (s.t === 'look' ? scanned(w, s.star) : s.at ? inOrbit(w, s.at) : !w.jump && w.system === s.star);
 const WARN = [3 * DAY, DAY];
 export function questsStep(w) {
   for (const q of w.quests.slice()) {
     if (q.state === 'offered') { if (w.t >= q.until) { w.questSeen[q.kind] = w.t; w.quests = w.quests.filter((x) => x !== q); log(w, 'command', `Nobody has said anything more about ${plain(dataOf(q).title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { why: 'It was left on the board for five days. It may come up again.' }); } continue; }
     if (q.state !== 'on') continue; const s = stepOf(q);
+    if (((s.t === 'look' || s.t === 'be') && reached(w, s)) || (s.t === 'until' && UNTIL[s.what].ok(w))) { advance(w, q); continue; }
     if (s.t === 'wait' && (q.n = Math.min(s.hours, (w.t - q.at) / HOUR)) >= s.hours) { advance(w, q); continue; }
     if (s.t === 'give' && q.auto && w.t >= q.next && spare(w, load(w, q, s))) { hand(w, q, s); if (q.state !== 'on' || stepOf(q) !== s) continue; }
     // Whoever is already on the way home with it is waited for.

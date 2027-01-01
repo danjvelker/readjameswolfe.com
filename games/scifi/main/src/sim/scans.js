@@ -3,13 +3,13 @@
 // what sorts, and what can be had there, though not on which of them: that is what probes are for. Nobody
 // can steer for a star that has not been looked at.
 //   w.scan = { on: which star, or null, part: { star: hours of looking so far }, need: { star: hours }, known: [stars], why: what it is waiting for }
-import { SYSTEMS, lightYears, placesIn } from '../data/starsystem.js?v=da99e6ce42';
-import { LOADS } from '../data/signals.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=da99e6ce42';
-import { note, finish } from './jobs.js?v=da99e6ce42';
-import { riches } from './probes.js?v=da99e6ce42';
-import { soundness } from './outside.js?v=da99e6ce42';
-import { alive, clamp, log, think } from './util.js?v=da99e6ce42';
+import { SYSTEMS, lightYears, placesIn } from '../data/starsystem.js?v=e953a77607';
+import { LOADS } from '../data/signals.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=e953a77607';
+import { note, finish } from './jobs.js?v=e953a77607';
+import { riches } from './probes.js?v=e953a77607';
+import { soundness } from './outside.js?v=e953a77607';
+import { alive, clamp, log, think } from './util.js?v=e953a77607';
 
 const HOUR = 60;
 export const scanState = () => ({ scan: { on: null, part: {}, need: {}, known: ['theta'], why: null } });

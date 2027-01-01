@@ -237,6 +237,13 @@ Precision parts: Servos, nerve thread, muscle gel, power cells and logic cores, 
 Control line: How little of something is too little. A store that falls is nothing to worry about while it is above its line. You can move the line, under Data. On a graph it is the blue one.
 Jump coils: What takes the ship from one star to another. The ship keeps still for some hours while the course is plotted and the coils are charged. The hangar, the probes and the telescope are locked until it goes, and nobody goes outside.
 Long-range scan: A telescope is turned to another star, and left for a day or two. Then we know what sort of star it is, how many planets it has, and what can be had there, though not on which of them.
+Signs of habitation: Somebody used to live here. A probe sees the corners: nothing in nature has that many.
+Ruin scan: A long look at the ground, to find somewhere worth digging. Each kind goes deeper and takes longer than the one before, and any of them can be done again.
+Dig site: A place where there are old things under the ground. It has a few layers, and is finished when they have all been dug.
+Key stone: The same thing said in several ways, one of which can be guessed at. With a few names and doings beside it, it opens up a whole language.
+Breakthrough: What comes of having enough different things by the same people, and somebody to sit with them.
+Ancients: Peoples who were here before anybody. Four are known of. A very few of them are still about, and nobody can talk to them.
+Distress signal: A stranded craft can call for help on every channel. Whoever is passing may hear it, and may come. A few of them want something for it.
 Probe: A small machine that goes to look at one place, and stays there. Scouts see what is on top, survey probes find the good seams, and deep probes find everything. Each goes a little further down than the last.
 Resources: What a place is made of, and the first few deposits. Any probe will find this out.
 Dangers: How bad it gets, and what others have run into there. Flights to a place where nobody has looked for these are more dangerous.

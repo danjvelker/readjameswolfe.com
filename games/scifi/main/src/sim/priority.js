@@ -1,11 +1,11 @@
 // What comes first. The commander's list (`w.jobs`) is in order, and everything that takes work from it keeps to
 // that order: the rooms people have been asked to see to, orders for the workshops, the bench, single flights, and
 // the stores that are put aside for a long job. The top few are also done sooner than ordinary work: see tasks.js.
-import { openJobs } from './jobs.js?v=da99e6ce42';
-import { itemOf } from './queue.js?v=da99e6ce42';
-import { sees, refOf, send, spare } from './attention.js?v=da99e6ce42';
-import { log } from './util.js?v=da99e6ce42';
-import { jobTitle } from './jobstate.js?v=da99e6ce42';
+import { openJobs } from './jobs.js?v=e953a77607';
+import { itemOf } from './queue.js?v=e953a77607';
+import { sees, refOf, send, spare } from './attention.js?v=e953a77607';
+import { log } from './util.js?v=e953a77607';
+import { jobTitle } from './jobstate.js?v=e953a77607';
 
 export const NEXT = 3, PULL = [24, 14, 7]; // how many at the top get more hands, and how much more urgent each is
 const place = (w) => { const at = new Map(openJobs(w).map((j, i) => [j.kind + ':' + j.ref, i])); return (kind, ref) => at.get(`${kind}:${ref}`) ?? 999; };
@@ -13,7 +13,7 @@ const by = (l, f) => l.map((x, i) => [x, f(x), i]).sort((a, b) => a[1] - b[1] ||
 export function inOrder(w) {
   const p = place(w); w.eyes = by(w.eyes, (e) => p('attend', refOf(e))); w.bench = by(w.bench, (b) => p('gear', b.n)); w.sorties = by(w.sorties, (s) => p('flight', 's' + s.id));
   const mine = by(w.extra.filter((x) => !x.self), (x) => p('make', x.id)); let i = 0; w.extra = w.extra.map((x) => (x.self ? x : mine[i++])); // what they asked for themselves stays where it was
-  if (w.restore) w.restore.active = by(w.restore.active, (a) => p('restore', a.id));
+  if (w.restore) w.restore.active = by(w.restore.active, (a) => p('restore', a.id)); w.digs.works = by(w.digs.works, (a) => p('restore', a.id));
 }
 // Moves one of them to a place in the list, counting from the top.
 export function reorder(w, id, to) {

@@ -1,11 +1,11 @@
 // How much something matters, so that a list can be read from the top. 3: people die if it is left. 2: the ship
 // does something with it, and will miss it. 1: it makes things easier, or nicer, and can wait.
 // It is worked out from what is really at stake at the moment: a broken pump is only urgent if the reactor needs it.
-import { MATTERS } from '../data/compendium.js?v=da99e6ce42';
-import { SCALE } from '../data/ship.js?v=da99e6ce42';
-import { EQUIP_SPOTS } from './map.js?v=da99e6ce42';
-import { capacity } from './capacity.js?v=da99e6ce42';
-import { unwell, drain, BLIND } from './reactor.js?v=da99e6ce42';
+import { MATTERS } from '../data/compendium.js?v=e953a77607';
+import { SCALE } from '../data/ship.js?v=e953a77607';
+import { EQUIP_SPOTS } from './map.js?v=e953a77607';
+import { capacity } from './capacity.js?v=e953a77607';
+import { unwell, drain, BLIND } from './reactor.js?v=e953a77607';
 
 export const RANKS = { 3: 'urgent', 2: 'important', 1: 'can wait' };
 export const weightOf = (type) => MATTERS[type] || 1;

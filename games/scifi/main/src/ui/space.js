@@ -1,20 +1,23 @@
 // Space, drawn on the same canvas as the ship. Three distances: the few stars nearest, one whole system seen
 // from above or from one side, and one place in it: a planet with its moons, a belt, a comet or a star. Distances are squeezed (a fractional power for orbits,
 // logarithm for moons) so that everything fits; sizes are too. Reads the data; changes nothing.
-import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=da99e6ce42';
-import { flights } from '../sim/missions.js?v=da99e6ce42';
-import { cap } from '../sim/util.js?v=da99e6ce42';
-import { craftData } from '../sim/missions.js?v=da99e6ce42';
-import { underway, stepOf } from '../sim/quests.js?v=da99e6ce42';
-import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=da99e6ce42';
-import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=da99e6ce42';
-import { scanned, scanPart } from '../sim/scans.js?v=da99e6ce42';
-import { hueOf, fromSpace, nameFor } from './icons.js?v=da99e6ce42';
-import { shade } from './sprites.js?v=da99e6ce42';
-import { called, moonCalled, starCalled } from './names.js?v=da99e6ce42';
-import { course } from './arcs.js?v=da99e6ce42';
-import { shipPos } from '../sim/orbit.js?v=da99e6ce42';
-import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=da99e6ce42';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=e953a77607';
+import { flights } from '../sim/missions.js?v=e953a77607';
+import { cap } from '../sim/util.js?v=e953a77607';
+import { craftData } from '../sim/missions.js?v=e953a77607';
+import { underway, stepOf } from '../sim/quests.js?v=e953a77607';
+import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=e953a77607';
+import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=e953a77607';
+import { scanned, scanPart } from '../sim/scans.js?v=e953a77607';
+import { sitesAt } from '../sim/digs.js?v=e953a77607';
+import { hueOf, fromSpace, nameFor } from './icons.js?v=e953a77607';
+import { shade } from './sprites.js?v=e953a77607';
+import { called, moonCalled, starCalled } from './names.js?v=e953a77607';
+import { course } from './arcs.js?v=e953a77607';
+import { shipPos } from '../sim/orbit.js?v=e953a77607';
+import { coloniesAt, peopleAt, soulsAt, LAMPS } from '../data/colonies.js?v=e953a77607';
+import { createTraffic } from './traffic.js?v=e953a77607';
+import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=e953a77607';
 
 const squeeze = (au) => au ** 0.4 * 15.2; // AU to map units
 const bodyR = (b) => 0.55 + Math.sqrt(b.radius) * 0.62; // map units
@@ -45,7 +48,7 @@ export function createSpace(canvas, light = false) {
   const lap = (r, back = false) => { for (let i = 0; i <= 90; i++) { const a = (back ? 90 - i : i) / 90 * TAU, p = scr(Math.cos(a) * r, Math.sin(a) * r); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); } };
   const scr = (X, Y, Z = 0) => { const c = cam(), { x, y } = proj(X, Y, Z); return { x: (W / 2 + (x - c.x) * c.z) * dpr, y: (H / 2 + (y - c.y) * c.z) * dpr }; };
 
-  const { paint, planet: orb, suns } = painters(g, light, art);
+  const { paint, planet: orb, suns } = painters(g, light, art), busy = createTraffic(g, light);
   function planet(b, x, y, R, now, sun, chosen, n = 44) { orb(b, x, y, R, now, sun, n); if (chosen) mark(x, y, R * (ringed(b) ? 2.3 : 1) + 7 * dpr, now); }
   // Small signs beside a place: not looked at yet, something to work, something that nobody can explain.
   function sign(x, y, kind, now, n = 1) {
@@ -87,16 +90,16 @@ export function createSpace(canvas, light = false) {
     const z = cam().z, o = scr(0, 0), [h0, h1] = habitable().map(squeeze);
     g.beginPath(); lap(h1); lap(h0, true); g.fillStyle = '#5fb08a1c'; g.fill();
     for (const b of roaming()) orbit(b, day, sel === b.id); for (const b of SYS.belts) belt(b, day, sel === b.id);
-    const R = Math.max(9, z * 1.9) * dpr * (SYS.star.radius > 10 ? 1.8 : SYS.star.pair ? 1.25 : 1); const body = (b) => { const p = scr(b.p.x, b.p.y, b.p.z); planet(b, p.x, p.y, sizeOf(b), now, Math.atan2(o.y - p.y, o.x - p.x), sel === b.id); signsAt(w, b.id, p.x, p.y, sizeOf(b), now); };
+    const R = Math.max(9, z * 1.9) * dpr * (SYS.star.radius > 10 ? 1.8 : SYS.star.pair ? 1.25 : 1); const body = (b) => { const p = scr(b.p.x, b.p.y, b.p.z); planet(b, p.x, p.y, sizeOf(b), now, Math.atan2(o.y - p.y, o.x - p.x), sel === b.id); busy.specks(b, p.x, p.y, sizeOf(b) * (b.rings ? 1.4 : 1), now, dpr); signsAt(w, b.id, p.x, p.y, sizeOf(b), now); };
     const deep = roaming().map((b) => ({ b, y: K ? proj(b.p.x, b.p.y).y : 1 })); if (K) deep.sort((p, q) => p.y - q.y); for (const q of deep) if (q.y < 0) body(q.b); // from the side, some of them are behind the star
-    suns(SYS.star, o.x, o.y, R, now, SYS.star.radius > 10 ? 3.4 : 4.5);
+    trade(now); suns(SYS.star, o.x, o.y, R, now, SYS.star.radius > 10 ? 3.4 : 4.5);
     if (sel === SYS.star.id) mark(o.x, o.y, R + 7 * dpr, now);
     const sp = shipMark(w, now), move = w.orbit.going; g.strokeStyle = '#7be0d070'; g.lineWidth = dpr; g.setLineDash([4 * dpr, 5 * dpr]); if (move) moving(w).draw(); else { g.beginPath(); sp.b ? g.arc(sp.cx, sp.cy, sp.r, 0, TAU) : lap(squeeze(SYS.ship)); g.stroke(); } g.setLineDash([]);
     for (const q of deep) if (q.y >= 0) body(q.b);
     signsAt(w, SYS.star.id, o.x, o.y, R, now); for (const b of SYS.belts) { const q = beltSpot(b), p = scr(q.x, q.y); signsAt(w, b.id, p.x, p.y, 16 * dpr, now); }
     const k = (Math.sin(now / 420) + 1) / 2; diamond(sp.x, sp.y, 4.5 * dpr); g.strokeStyle = `rgba(123,224,208,${0.7 - k * 0.6})`; g.beginPath(); g.arc(sp.x, sp.y, (8 + k * 9) * dpr, 0, TAU); g.stroke(); if (sel === 'ship') mark(sp.x, sp.y, 17 * dpr, now);
     const co = SYS.companion, c = co && clerkAt(); if (c) { g.fillStyle = '#e0563f'; g.beginPath(); g.arc(c.x, c.y, 5 * dpr, 0, TAU); g.fill(); g.fillStyle = '#ffb09a'; g.fillRect(c.x - dpr, c.y - dpr, 2 * dpr, 2 * dpr); if (sel === co.id) mark(c.x, c.y, 13 * dpr, now); }
-    for (const site of new Set(underway(w).map(stepOf).filter((s) => s.t === 'fly').map((s) => s.site)).values()) { if (!here(site)) continue; const q = siteAt(site), p = scr(q.x, q.y, q.z), b = SYS.bodies.find((x) => x.id === site), up = (b ? sizeOf(b) * (b.rings ? 1.3 : 1) : site === SYS.star.id ? R : 0) + (9 + 2 * Math.sin(now / 330)) * dpr, u = 4 * dpr; g.fillStyle = '#ffd24a'; g.beginPath(); g.moveTo(p.x, p.y - up); g.lineTo(p.x + u, p.y - up - u * 1.5); g.lineTo(p.x, p.y - up - u * 3); g.lineTo(p.x - u, p.y - up - u * 1.5); g.fill(); } // a quest wants somebody to go there
+    for (const site of new Set(underway(w).map(stepOf).filter((s) => s.t === 'fly' || s.at).map((s) => s.site || s.at)).values()) { if (!here(site)) continue; const q = siteAt(site), p = scr(q.x, q.y, q.z), b = SYS.bodies.find((x) => x.id === site), up = (b ? sizeOf(b) * (b.rings ? 1.3 : 1) : site === SYS.star.id ? R : 0) + (9 + 2 * Math.sin(now / 330)) * dpr, u = 4 * dpr; g.fillStyle = '#ffd24a'; g.beginPath(); g.moveTo(p.x, p.y - up); g.lineTo(p.x + u, p.y - up - u * 1.5); g.lineTo(p.x, p.y - up - u * 3); g.lineTo(p.x - u, p.y - up - u * 1.5); g.fill(); } // a quest wants somebody to go there
     sp.b ? label('The ship', sp.cx, sp.cy - sp.r - 13 * dpr, '#7be0d0', 15, true) : label('The ship', sp.x, sp.y + 21 * dpr, '#7be0d0', 15, true); fleet(w, sel, now); label(called(SYS.star), o.x, o.y + R * (SYS.star.pair ? 1.3 : 1) + 13 * dpr, SYS.star.tint[0], 15);
     for (const b of roaming().sort((p, q) => q.mass - p.mass)) { const p = scr(b.p.x, b.p.y, b.p.z); label(called(b), p.x, p.y + sizeOf(b) + 13 * dpr, sel === b.id ? '#ffe08a' : '#f3e9da', 15, sel === b.id); }
     for (const b of SYS.belts) { const q = beltSpot(b), p = scr(q.x, q.y); label(called(b), p.x, p.y, sel === b.id ? '#ffe08a' : '#a99bb0', 14); } if (c) label(called(co), c.x, c.y + 14 * dpr, '#e58a78', 14);
@@ -128,6 +131,11 @@ export function createSpace(canvas, light = false) {
     const f = c.flight, began = f.began ?? f.t, bow = 0.12 + c.id * 0.035, k = ease(part(w, f)); if (f.phase === 'out') return follow(shipSpot(w, f.t / 1440), meet(w, f.site, f.until, began), k, bow); if (f.phase === 'back') return follow(meet(w, f.site, f.t, began), shipSpot(w, f.until / 1440), k, bow);
     const at = meet(w, f.site, w.t + late, began), p = scr(at.x, at.y, at.z); return { ...p, at, turn: -Math.PI / 2, draw() {} };
   }
+  // Ships between the places where people live, a few at a time. Each keeps to the side of the star that it began on.
+  function trade(now) {
+    const l = SYS.bodies.filter((b) => b.p && soulsAt(b.id)).sort((a, b) => soulsAt(b.id) - soulsAt(a.id)).slice(0, 5); for (let i = 1; i < l.length; i++) { const a = l[Math.floor(noise(i, 1, 3) * i)], b = l[i], m = { x: (a.p.x + b.p.x) / 2, y: (a.p.y + b.p.y) / 2 }, d = Math.hypot(m.x, m.y) || 1, out = Math.max(0, 9 - d), n = light ? 2 : 4;
+      for (let j = 0; j < n; j++) { const f = (now / 90000 + j / n + noise(i, j, 5) * 0.2) % 1, t = j % 2 ? 1 - f : f, e = 4 * t * (1 - t), p = scr(a.p.x + (b.p.x - a.p.x) * t + m.x / d * out * e, a.p.y + (b.p.y - a.p.y) * t + m.y / d * out * e, a.p.z + (b.p.z - a.p.z) * t); g.globalAlpha = Math.min(1, e * 1.6) * 0.8; g.fillStyle = LAMPS[peopleAt(j % 2 ? b.id : a.id)[0]]; g.fillRect(p.x - dpr, p.y - dpr, 2 * dpr, 2 * dpr); } } g.globalAlpha = 1;
+  }
   const goal = (p, col) => { g.strokeStyle = col; g.lineWidth = dpr; g.beginPath(); g.arc(p.x, p.y, 4.5 * dpr, 0, TAU); g.stroke(); }; // where they will meet
   function fleet(w, sel, now) {
     for (const q of w.probes) { const { x, y, end, draw } = follow(shipSpot(w, q.t / 1440, q.from ?? null), meet(w, q.site, q.until, q.t), part(w, q), 0.08); g.strokeStyle = '#ffb07060'; g.lineWidth = dpr; g.setLineDash([dpr, 4 * dpr]); draw(); g.setLineDash([]); goal(end, '#ffb07080'); g.fillStyle = '#ffb070'; g.beginPath(); g.arc(x, y, 3 * dpr, 0, TAU); g.fill(); if (now % 900 < 450) { g.fillStyle = '#fff'; g.fillRect(x - dpr, y - dpr, 2 * dpr, 2 * dpr); } label('Probe', x, y - 12 * dpr, '#ffb070', 13); }
@@ -149,10 +157,13 @@ export function createSpace(canvas, light = false) {
   }
   const moonLook = (m) => ({ type: 'rock', c: m.albedo > 0.6 ? ['#a8b4c4', '#ccd6e0', '#e8eef4', '#ffffff'] : m.albedo > 0.3 ? ['#7a6a62', '#a08c7c', '#c8b49c', '#e6d8c2'] : m.air ? ['#a8602c', '#c87f3a', '#dc9a50', '#eab878'] : ['#3c3438', '#564c50', '#756a6a', '#958888'] });
   // --- close to: what there is to be worked, and who is there ----------------
+  let moored = []; // and where each station is
   let found = []; // where each deposit is on the screen, for tapping
   // A spot on a turning ball. On the far side it waits at the edge, faintly, so that it can still be tapped.
   function onGlobe(o, R, d, now) { let a = (d.lon / 360 * 24 - (now / 9000) % 24) / 24 * TAU; a = ((a + Math.PI) % TAU + TAU) % TAU - Math.PI; const hid = Math.abs(a) > Math.PI / 2, la = d.lat / 180 * Math.PI; return { x: o.x + R * Math.cos(la) * (hid ? Math.sign(a) * 1.04 : Math.sin(a)), y: o.y + R * Math.sin(la), hid }; }
   function pinned(w, b, now, where) {
+    // Places to dig, as small heaps with a stake in them. Each stays where it is as the world turns.
+    for (const s of sitesAt(w, b.id)) { const p = where({ lon: (s.id * 137) % 360 - 180, lat: (s.id * 53) % 90 - 45 }), u = 5 * dpr, out = w.digs.party?.site === s.id; g.globalAlpha = p.hid ? 0.35 : 1; g.strokeStyle = '#120b15'; g.lineWidth = 2 * dpr; g.fillStyle = out ? '#fff3c0' : '#d8b98a'; g.beginPath(); g.moveTo(p.x - u * 1.5, p.y + u); g.lineTo(p.x, p.y - u); g.lineTo(p.x + u * 1.5, p.y + u); g.closePath(); g.stroke(); g.fill(); if (out) mark(p.x, p.y, 13 * dpr, now); g.globalAlpha = 1; }
     for (const d of depositsAt(w, b.id)) { const p = where(d), on = w.mark[b.id] === d.id, u = (on ? 7.5 : 6) * dpr, res = fromSpace(d.res); found.push({ id: d.id, x: p.x, y: p.y }); g.globalAlpha = p.hid ? 0.45 : 1; g.save(); g.translate(p.x, p.y); g.rotate(Math.PI / 4); g.fillStyle = on ? '#fff3c0' : '#120b15'; g.fillRect(-u, -u, u * 2, u * 2); g.fillStyle = hueOf(res); g.fillRect(-u + 2 * dpr, -u + 2 * dpr, u * 2 - 4 * dpr, u * 2 - 4 * dpr); g.restore(); if (on) mark(p.x, p.y, 15 * dpr, now); if (!p.hid) label(nameFor(res), p.x, p.y - 17 * dpr, on ? '#ffe08a' : hueOf(res), 14); g.globalAlpha = 1; }
   }
   // Craft that are working here, and the probe that has stayed behind.
@@ -199,7 +210,7 @@ export function createSpace(canvas, light = false) {
   }
   function stars(w, sel, now) {
     const z = cam().z, at = Object.fromEntries(IDS.map((id) => { const q = starAt(id); return [id, scr(q.x, q.y)]; })), foot = Object.fromEntries(IDS.map((id) => { const q = footOf(id); return [id, scr(q.x, q.y)]; })), from = w.jump?.from || w.system, home = at[from];
-    plane(from);
+    plane(from); const calls = underway(w).map(stepOf).filter((s) => s.star && s.star !== w.system).map((s) => s.star);
     const lanes = LANES.map(([a, b]) => [a, b, false]), goal = w.jump ? w.jump.to : w.spool ? w.spool.to : SYSTEMS[sel] && sel !== from ? sel : null; if (goal) { const i = lanes.findIndex(([a, b]) => [a, b].includes(goal) && [a, b].includes(from)); if (i >= 0) lanes.splice(i, 1); lanes.push([from, goal, true]); }
     for (const [a, b, hot] of lanes) { g.strokeStyle = hot ? '#e6c86a' : '#8d7aa048'; g.lineWidth = (hot ? 2 : 1) * dpr; g.setLineDash([4 * dpr, 6 * dpr]); g.beginPath(); g.moveTo(foot[a].x, foot[a].y); g.lineTo(foot[b].x, foot[b].y); g.stroke(); g.setLineDash([]); }
     for (const id of IDS.slice().sort((a, b) => foot[a].y - foot[b].y)) {
@@ -212,6 +223,7 @@ export function createSpace(canvas, light = false) {
         g.globalAlpha = 0.62 + part * 0.3; suns(s.star, p.x, p.y, R, now, 3.4); g.globalAlpha = 1; mist(id, p.x, p.y, wide * 1.1, part, now + IDS.indexOf(id) * 7e4);
         if (w.scan.on === id) { const r = wide * 0.86; g.lineWidth = 2 * dpr; g.strokeStyle = '#7be0d030'; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.stroke(); g.strokeStyle = '#7be0d0'; g.beginPath(); g.arc(p.x, p.y, r, -Math.PI / 2, -Math.PI / 2 + part * TAU); g.stroke(); if (!w.scan.why) { const a = now / 1700; g.strokeStyle = '#c8fff4'; g.lineWidth = 3 * dpr; g.beginPath(); g.arc(p.x, p.y, r, a, a + 0.16); g.stroke(); } } else { g.font = `${30 * dpr}px "Jersey 15", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#120b15a0'; g.fillText('?', p.x + dpr * 1.5, p.y + dpr * 1.5); g.fillStyle = '#f3e9da'; g.fillText('?', p.x, p.y); }
       }
+      if (calls.includes(id)) { const u = 5 * dpr, y = p.y - Math.max(R, wide * 0.36) - (9 + 2 * Math.sin(now / 330)) * dpr; g.fillStyle = '#ffd24a'; g.beginPath(); g.moveTo(p.x, y); g.lineTo(p.x + u, y - u * 1.5); g.lineTo(p.x, y - u * 3); g.lineTo(p.x - u, y - u * 1.5); g.fill(); } // a quest leads there
       const low = p.y + Math.max(R, wide * 0.36) + 15 * dpr; if (sel === id) mark(p.x, p.y, wide + 5 * dpr, now); label(starCalled(s), p.x, low, sel === id ? '#ffe08a' : seen ? s.star.tint[0] : '#cdbcd4', 18, true); label(seen ? s.sort : w.scan.on === id ? `${Math.round(part * 100)}% seen` : 'Unknown', p.x, low + 18 * dpr, w.scan.on === id ? '#7be0d0' : '#b8a6bc', 14);
     }
     // How far apart they are, for the one that is chosen, and wherever there is room for the rest.
@@ -224,13 +236,13 @@ export function createSpace(canvas, light = false) {
   }
 
   function local(w, sel, now) {
-    const b = view, z = cam().z, o = scr(0, 0), sun = Math.PI * 1.18, R = z * dpr * (isStar(b) ? 1.9 : isComet(b) ? 0.7 : 1.7), n = light ? 44 : 84, [, mid] = SYS.star.tint; found = [];
+    const b = view, z = cam().z, o = scr(0, 0), sun = Math.PI * 1.18, R = z * dpr * (isStar(b) ? 1.9 : isComet(b) ? 0.7 : 1.7), n = light ? 44 : 84, [, mid] = SYS.star.tint; found = []; moored = [];
     if (isStar(b)) return closeStar(w, b, o, R, sel, now, n); if (isBelt(b)) return closeBelt(w, b, sel, now);
     const gl = g.createRadialGradient(0, canvas.height * 0.2, 0, 0, canvas.height * 0.2, canvas.width * 0.9); gl.addColorStop(0, mid + '40'); gl.addColorStop(1, mid + '00'); g.fillStyle = gl; g.fillRect(0, 0, canvas.width, canvas.height);
-    const all = b.moons.map((m) => ({ m, at: moonAt(b, m, day) }));
+    const all = b.moons.map((m) => ({ m, at: moonAt(b, m, day) })), lived = coloniesAt(b.id);
     for (const { m, at } of all) { const hot = sel === m.name; g.save(); g.translate(o.x, o.y); g.rotate(at.tw); g.strokeStyle = hot ? '#ffe08a' : m.group === 'irregular' ? (m.retro ? '#a8607048' : '#6b80a848') : '#8d7aa070'; g.lineWidth = (hot ? 1.6 : 1) * dpr; g.beginPath(); g.ellipse(-at.r * at.e * z * dpr, 0, at.r * z * dpr, at.r * Math.sqrt(1 - at.e ** 2) * at.sq * z * dpr, 0, 0, TAU); g.stroke(); g.restore(); }
-    const moon = ({ m, at }) => { const p = scr(at.x, at.y), r = Math.max(m.group === 'major' ? 4.5 : 2, mR(m) * z) * dpr; if (m.group === 'major' && r > 4 * dpr) { g.imageSmoothingEnabled = false; g.drawImage(paint(b.id + m.name, moonLook(m), now, sun, 40000), p.x - r, p.y - r, r * 2, r * 2); } else { g.fillStyle = m.group === 'inner' ? '#cdbfae' : m.retro ? '#c98a8a' : '#8fa6cc'; g.fillRect(Math.round(p.x - r * 0.7), Math.round(p.y - r * 0.7), r * 1.4, r * 1.4); } if (sel === m.name) mark(p.x, p.y, r + 7 * dpr, now); };
-    for (const q of all) if (q.at.back) moon(q); planet(b, o.x, o.y, R, now, sun, sel === b.id && !depositsAt(w, b.id).length, n); visitors(w, b, o, R, now); for (const q of all) if (!q.at.back) moon(q);
+    const moon = ({ m, at }) => { const p = scr(at.x, at.y), r = Math.max(m.group === 'major' ? 4.5 : 2, mR(m) * z) * dpr; if (m.group === 'major' && r > 4 * dpr) { g.imageSmoothingEnabled = false; g.drawImage(paint(b.id + m.name, moonLook(m), now, sun, 40000), p.x - r, p.y - r, r * 2, r * 2); } else { g.fillStyle = m.group === 'inner' ? '#cdbfae' : m.retro ? '#c98a8a' : '#8fa6cc'; g.fillRect(Math.round(p.x - r * 0.7), Math.round(p.y - r * 0.7), r * 1.4, r * 1.4); } const home = lived.find((c) => c.moon === m.name); if (home) { g.fillStyle = LAMPS[home.people]; for (let i = 0; i < 6; i++) { const u = Math.max(1, r * 0.11); g.fillRect(p.x + r * (0.08 + noise(i, 1, 4) * 0.5), p.y + r * (0.62 * noise(i, 2, 4) - 0.05), u, u); } } if (sel === m.name) mark(p.x, p.y, r + 7 * dpr, now); };
+    const port = (p) => { moored.push(p); label(cap(p.name), p.x, p.y + p.h + 9 * dpr, p.people ? LAMPS[p.people] : '#e6dcc8', 13); }; for (const q of all) if (q.at.back) moon(q); busy.ships(b, o, R, now, dpr, true); busy.ports(b, o, R, now, dpr, true, (p) => moored.push(p)); planet(b, o.x, o.y, R, now, sun, sel === b.id && !depositsAt(w, b.id).length, n); busy.lamps(b, o, R, now, dpr, sun); busy.ships(b, o, R, now, dpr, false); busy.ports(b, o, R, now, dpr, false, port); visitors(w, b, o, R, now); for (const q of all) if (!q.at.back) moon(q);
     pinned(w, b, now, (d) => { const m = d.moon && all.find((q) => q.m.name === d.moon); if (m) { const p = scr(m.at.x, m.at.y); return { x: p.x + 9 * dpr, y: p.y - 9 * dpr }; } return onGlobe(o, R, d, now); }); if (signalAt(w, b.id)) sign(o.x - R * 0.95 - 8 * dpr, o.y - R * 0.95, 'signal', now);
     label(b.name, o.x, o.y + R * 1.05 + 13 * dpr, '#ffd68a', 18, true, b.code); for (const { m, at } of all.slice().sort((p, q) => q.m.radius - p.m.radius)) if (sel === m.name || m.group === 'major' || z > fitZ() * 1.9) { const p = scr(at.x, at.y); label(moonCalled(b, m), p.x, p.y + (Math.max(4.5, mR(m) * z) + 11) * dpr, sel === m.name ? '#ffe08a' : m.group === 'major' ? '#f3e9da' : '#a99bb0', m.group === 'major' ? 15 : 13, sel === m.name); }
   }
@@ -244,7 +256,7 @@ export function createSpace(canvas, light = false) {
   // What is under a finger: returns { id } of a body, or null.
   function pick(w, px, py) {
     const near = (x, y) => Math.hypot(x / dpr - px, y / dpr - py), hits = [];
-    if (cluster) { for (const id of IDS) { const q = starAt(id), p = scr(q.x, q.y); hits.push([near(p.x, p.y) - Math.max(34, wideR(id) * cam().z * 0.8), id]); } for (const q of beyond) hits.push([near(q.x, q.y) - 6, q.id]); } else if (view) { for (const d of found) hits.push([near(d.x, d.y) - 14, `deposit:${d.id}`]); const o = scr(0, 0); hits.push([near(o.x, o.y) - cam().z * 1.35, view.id]); for (const m of view.moons) { const at = moonAt(view, m, day), p = scr(at.x, at.y); hits.push([near(p.x, p.y) - 4 - (m.group === 'major' ? 6 : 0), m.name]); } } else {
+    if (cluster) { for (const id of IDS) { const q = starAt(id), p = scr(q.x, q.y); hits.push([near(p.x, p.y) - Math.max(34, wideR(id) * cam().z * 0.8), id]); } for (const q of beyond) hits.push([near(q.x, q.y) - 6, q.id]); } else if (view) { for (const d of found) hits.push([near(d.x, d.y) - 14, `deposit:${d.id}`]); for (const p of moored) hits.push([near(p.x, p.y) - 10, 'people:']); const o = scr(0, 0); hits.push([near(o.x, o.y) - cam().z * 1.35, view.id]); for (const m of view.moons) { const at = moonAt(view, m, day), p = scr(at.x, at.y); hits.push([near(p.x, p.y) - 4 - (m.group === 'major' ? 6 : 0), m.name]); } } else {
       const o = scr(0, 0), sp = shipMark(w, performance.now()), c = clerkAt(); for (const c of flights(w)) { const p = craftAt(w, c); hits.push([near(p.x, p.y) - 12, `craft:${c.id}`]); } hits.push([near(o.x, o.y) - 10, SYS.star.id], [near(sp.x, sp.y) - (sp.b ? 2 : 6), 'ship']); if (SYS.companion) hits.push([near(c.x, c.y), SYS.companion.id]);
       for (const b of roaming()) { if (!b.p) continue; const p = scr(b.p.x, b.p.y, b.p.z); hits.push([near(p.x, p.y) - sizeOf(b) / dpr, b.id]); }
       const c0 = cam(), u = unproj((px - W / 2) / c0.z + c0.x, (py - H / 2) / c0.z + c0.y), d = Math.hypot(u.x, u.y); for (const b of SYS.belts) if (d > squeeze(b.innerAU) && d < squeeze(b.outerAU)) hits.push([19, b.id]);

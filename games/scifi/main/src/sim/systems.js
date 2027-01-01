@@ -1,23 +1,23 @@
 // Ship systems. Runs every STEP minutes. Everything here is a consequence of
 // equipment condition, power, stock levels and whether anyone turned up to work.
-import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=da99e6ce42';
-import { factor } from './boons.js?v=da99e6ce42';
-import { usage, woe } from './settings.js?v=da99e6ce42';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
-import { ROOMS, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=da99e6ce42';
-import { dark } from './dark.js?v=da99e6ce42';
-import { soundness } from './outside.js?v=da99e6ce42';
-import { strain } from './capacity.js?v=da99e6ce42';
-import { fester, quelled, ruin } from './alarms.js?v=da99e6ce42';
-import { duty, dutiesStep, foreseen } from './duties.js?v=da99e6ce42';
-import { show, clamp, chance, range, log, alive, think } from './util.js?v=da99e6ce42';
-import { notice } from './phenomena.js?v=da99e6ce42';
-import { STARTING, wornPart, faultText } from './stores.js?v=da99e6ce42';
-import { supply as draw } from './queue.js?v=da99e6ce42';
-import { afflict, shock } from './health.js?v=da99e6ce42';
-import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=e953a77607';
+import { factor } from './boons.js?v=e953a77607';
+import { usage, woe } from './settings.js?v=e953a77607';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
+import { ROOMS, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=e953a77607';
+import { dark } from './dark.js?v=e953a77607';
+import { soundness } from './outside.js?v=e953a77607';
+import { strain } from './capacity.js?v=e953a77607';
+import { fester, quelled, ruin } from './alarms.js?v=e953a77607';
+import { duty, dutiesStep, foreseen } from './duties.js?v=e953a77607';
+import { show, clamp, chance, range, log, alive, think } from './util.js?v=e953a77607';
+import { notice } from './phenomena.js?v=e953a77607';
+import { STARTING, wornPart, faultText } from './stores.js?v=e953a77607';
+import { supply as draw } from './queue.js?v=e953a77607';
+import { afflict, shock } from './health.js?v=e953a77607';
+import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=e953a77607';
 
 const PUSH = new Set(['mainengine', 'drive']); // these wear on a journey, and hardly at all in between
 export const STEP = 5;

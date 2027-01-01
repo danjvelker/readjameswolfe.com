@@ -1,6 +1,6 @@
 // The geometry of the ship in use, built from its data. Nothing in here is saved.
-import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=da99e6ce42';
+import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=e953a77607';
 
 export const T = { VOID: 0, WALL: 1, CORRIDOR: 2, FLOOR: 3, DOOR: 4, HATCH: 5 };
 export const idx = (x, y) => y * MAP_W + x;
@@ -40,7 +40,9 @@ export function seal(areas, ice = NOTHING_ICY) {
   lock = new Uint8Array(area()); for (const [i, wing] of wingAt) if (shutHalls.has(wing)) lock[i] = 1; for (const id of shutRooms) { for (const t of ROOM[id].tiles) lock[idx(t.x, t.y)] = 1; for (const d of ROOM[id].doors) lock[idx(d.x, d.y)] = 1; }
 }
 const NONE = NOTHING_ICY, NOTHING = new Set();
-export function board(w) { useShip(w.ship); seal(w.sealed || NONE, w.frozen || NONE); if ((w.locked || null) !== heldFor) { heldFor = w.locked || null; held = heldFor ? new Set(heldFor) : NOTHING; } }
+// `w.unfit`: a wing that was built and never fitted out. It is shut in the same way, on any ship (see digs.js).
+export const closed = (w) => (w.unfit?.length ? [...(w.sealed || NONE), ...w.unfit] : w.sealed || NONE);
+export function board(w) { useShip(w.ship); seal(closed(w), w.frozen || NONE); if ((w.locked || null) !== heldFor) { heldFor = w.locked || null; held = heldFor ? new Set(heldFor) : NOTHING; } }
 export function useShip(id) { if (id === using) return; if (id !== SHIP.id) choose(id); build(); using = id; }
 
 const parse = (list) => !list ? [] : list.split(', ').map((s) => { const [type, x, y, side] = s.split(' '); return { type, x: +x, y: +y, side }; });
@@ -61,19 +63,20 @@ function build() {
   else for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) { const d = Math.hypot(x + 0.5 - HUB.x, y + 0.5 - HUB.y); if (d > HUB.inner && d < HUB.outer) corridor(x, y, 'hub'); }
   // A long ring. `parts` are where, going round, it becomes somebody else's.
   if (SHIP.ring) { const q = SHIP.ring; for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) { const dx = x + 0.5 - q.x, dy = y + 0.5 - q.y, d = Math.hypot(dx, dy); let a = Math.atan2(dy, dx) * 180 / Math.PI; while (a < q.from) a += 360; if (d > q.inner && d < q.outer && a <= q.to && grid[idx(x, y)] === T.VOID) corridor(x, y, q.parts.filter((p) => a >= p[0]).at(-1)?.[1] || q.wing); } }
+  const fit = (room, r) => { for (const p of parse(r.fit)) {
+    const e = EQUIPMENT[p.type], x = r.x + p.x, y = r.y + p.y, mx = x + Math.floor(e.w / 2);
+    const use = e.seat ? { x: mx, y: y + Math.floor(e.h / 2) } : { x: mx, y: p.side === 'n' ? y - 1 : y + e.h };
+    const spot = { id: EQUIP_SPOTS.length, type: p.type, room: r.id, x, y, w: e.w, h: e.h, use, seat: !!e.seat };
+    EQUIP_SPOTS.push(spot); room.equip.push(spot); if (!e.seat) block(spot);
+  } };
   ROOMS.forEach((r, index) => {
     const room = { ...r, index, doors: [], equip: [], free: [], tiles: [] };
     ROOM[r.id] = room;
     for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) if (inside(r, x, y)) { const t = { x: r.x + x, y: r.y + y }; room.tiles.push(t); grid[idx(t.x, t.y)] = T.FLOOR; roomGrid[idx(t.x, t.y)] = index; }
     for (const [x, y, way] of r.doors) for (let i = 0; i < 2; i++) { const d = { x: x + (way === 'h' ? i : 0), y: y + (way === 'v' ? i : 0), way }; room.doors.push(d); grid[idx(d.x, d.y)] = T.DOOR; doorAt.set(idx(d.x, d.y), r.id); }
-    for (const p of parse(r.fit)) {
-      const e = EQUIPMENT[p.type], x = r.x + p.x, y = r.y + p.y, mx = x + Math.floor(e.w / 2);
-      const use = e.seat ? { x: mx, y: y + Math.floor(e.h / 2) } : { x: mx, y: p.side === 'n' ? y - 1 : y + e.h };
-      const spot = { id: EQUIP_SPOTS.length, type: p.type, room: r.id, x, y, w: e.w, h: e.h, use, seat: !!e.seat };
-      EQUIP_SPOTS.push(spot); room.equip.push(spot); if (!e.seat) block(spot);
-    }
+    if (!r.late) fit(room, r);
     for (const p of parse(r.props)) { const [w, h] = PROPS[p.type], s = { type: p.type, room: r.id, x: r.x + p.x, y: r.y + p.y, w, h }; PROP_SPOTS.push(s); if (!WALK_OVER.has(p.type)) block(s); }
-    room.free = room.tiles.filter((t) => !blocked[idx(t.x, t.y)]);
+    if (!r.late) room.free = room.tiles.filter((t) => !blocked[idx(t.x, t.y)]);
   });
   for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {
     if (grid[idx(x, y)] !== T.VOID) continue;
@@ -87,6 +90,8 @@ function build() {
   for (const p of parse(outside)) { const e = EQUIPMENT[p.type], use = { x: p.x + Math.floor(e.w / 2), y: p.side === 'n' ? p.y - 1 : p.y + e.h }, spot = { id: EQUIP_SPOTS.length, type: p.type, room: 'hangar', outside: true, x: p.x, y: p.y, w: e.w, h: e.h, use }; EQUIP_SPOTS.push(spot); block(spot); }
   // The engine bells are part of the hull, and machines like any other. They come last, so that nothing else changes its number.
   for (const [x, wide, y] of SHIP.bells) { const h = EQUIPMENT.mainengine.h, spot = { id: EQUIP_SPOTS.length, type: 'mainengine', room: 'hangar', outside: true, x, y, w: wide, h, use: { x: x + Math.floor(wide / 2), y: y + h } }; EQUIP_SPOTS.push(spot); block(spot); }
+  // Except for the rooms that were added later still.
+  for (const r of ROOMS) if (r.late) { const room = ROOM[r.id]; fit(room, r); room.free = room.tiles.filter((t) => !blocked[idx(t.x, t.y)]); }
 }
 useShip(SHIP.id);
 

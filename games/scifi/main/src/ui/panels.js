@@ -1,78 +1,79 @@
 // Every screen as a function from the world to HTML. No state lives here.
-import { DEPARTMENTS, OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { INTERESTS } from '../data/interests.js?v=da99e6ce42';
-import { SKILL_CATALOGUE, SUPPLEMENTARY_SKILLS, ATTRIBUTES } from '../data/skills.js?v=da99e6ce42';
-import { DRIVES } from '../data/traits.js?v=da99e6ce42';
-import { ROOMS, POWER_GROUPS, AREAS, wingName, SCALE } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { POLICIES, POLICY_KINDS, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ORDERS, ANNOUNCEMENTS } from '../data/policies.js?v=da99e6ce42';
-import { WING, CURBS } from '../data/wings.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, OUTSIDE, baseOf, shut, lit } from '../sim/map.js?v=da99e6ce42';
-import { keeperOf, hullOcc } from '../sim/tasks.js?v=da99e6ce42';
-import { trend, full, outlook } from '../sim/forecast.js?v=da99e6ce42';
-import { NEEDS, SHIFTS, moodWord } from '../sim/crew.js?v=da99e6ce42';
-import { CAPS, TRAYS, equipName, REACTOR_MAX, SOLAR } from '../sim/systems.js?v=da99e6ce42';
-import { onShift, explain, shiftLength, activeOrders, phase, PHASES, planOf } from '../sim/decide.js?v=da99e6ce42';
-import { members, active, tenetText, standing } from '../sim/beliefs.js?v=da99e6ce42';
-import { summary, outNow, isOut } from '../sim/outside.js?v=da99e6ce42';
-import { alive, clock, dayOf, cap } from '../sim/util.js?v=da99e6ce42';
-import { openIncident } from '../sim/incidents.js?v=da99e6ce42';
-import { badge, crest, growBox, callingBox, hopeful } from './growpage.js?v=da99e6ce42';
-import { RARITIES } from '../data/ranks.js?v=da99e6ce42';
-import { pressures, limit, band, reason, commonest, breakDays } from '../sim/strain.js?v=da99e6ce42';
-import { coreStatus, minorAlerts, staffOf } from '../sim/status.js?v=da99e6ce42';
-import { KINDS, whyNot } from '../sim/relief.js?v=da99e6ce42';
-import { holding, ROUNDS, ADVISED, BLIND, trend as steadying } from '../sim/reactor.js?v=da99e6ce42';
-import { calls, stranded, askOf, placeName } from '../sim/missions.js?v=da99e6ce42';
-import { hangarBox, craftSheet as craftPage } from './spacepage.js?v=da99e6ce42';
-import { sceneIn, sceneOf, sceneData, sceneStep, sceneTitle, sceneOptions } from '../sim/scenes.js?v=da99e6ce42';
-import { omensPerDay, stirring, stage, leader, wingMembers, slacking, curbReady } from '../sim/wings.js?v=da99e6ce42';
-import { troubles, reach, areaOf, troubleOptions } from '../sim/troubles.js?v=da99e6ce42';
-import { hasQueue, queueTabs, productionView, rebalanceButton, hasBalance } from './queuepage.js?v=da99e6ce42';
-import { tabbed, picks, worst, toned, spoken } from './tabs.js?v=da99e6ce42';
-import { projectTab, projectTone, partsTab, androidsTab, androidTone, androidBox, dropBox, handRow } from './androidpage.js?v=da99e6ce42';
-import { larder } from '../sim/table.js?v=da99e6ce42';
-import { DIETS, DISHES, OWN_DISH } from '../data/products.js?v=da99e6ce42';
-import { esc, tip, maybe, pressureTip, link } from './tips.js?v=da99e6ce42';
-import { faceURL } from './sprites.js?v=da99e6ce42';
-import { eyeOn, left, helpers, linesOf, refOf, single, wants, askFor, kinOf, LINE, HULL, SOUND } from '../sim/attention.js?v=da99e6ce42';
-import { rankTask, rankMachine, RANKS } from '../sim/triage.js?v=da99e6ce42';
-import { majors } from '../sim/alarms.js?v=da99e6ce42';
-import { capacityOf, POWERS } from '../sim/capacity.js?v=da99e6ce42';
-import { foldRows } from './jobspage.js?v=da99e6ce42';
-import { jobOf } from '../sim/jobs.js?v=da99e6ce42';
-import { questsView, questTone, urgentRows, pressing, chances } from './questpage.js?v=da99e6ce42';
-import { isUrgent } from '../sim/quests.js?v=da99e6ce42';
-import { bookView, machineNote } from './compendium.js?v=da99e6ce42';
-import { tradeView, tradeCount, healthView, illBox, illCount, kitBox } from './tradepage.js?v=da99e6ce42';
-import { stuck } from '../sim/trade.js?v=da99e6ce42';
-import { illsOf } from '../sim/health.js?v=da99e6ce42';
-import { building } from '../sim/androids.js?v=da99e6ce42';
-import { faultText } from '../sim/stores.js?v=da99e6ce42';
+import { DEPARTMENTS, OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { INTERESTS } from '../data/interests.js?v=e953a77607';
+import { SKILL_CATALOGUE, SUPPLEMENTARY_SKILLS, ATTRIBUTES } from '../data/skills.js?v=e953a77607';
+import { DRIVES } from '../data/traits.js?v=e953a77607';
+import { ROOMS, POWER_GROUPS, AREAS, wingName, SCALE } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { POLICIES, POLICY_KINDS, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ORDERS, ANNOUNCEMENTS } from '../data/policies.js?v=e953a77607';
+import { WING, CURBS } from '../data/wings.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, OUTSIDE, baseOf, shut, lit, closed as closedOf } from '../sim/map.js?v=e953a77607';
+import { keeperOf, hullOcc } from '../sim/tasks.js?v=e953a77607';
+import { trend, full, outlook } from '../sim/forecast.js?v=e953a77607';
+import { NEEDS, SHIFTS, moodWord } from '../sim/crew.js?v=e953a77607';
+import { CAPS, TRAYS, equipName, REACTOR_MAX, SOLAR } from '../sim/systems.js?v=e953a77607';
+import { onShift, explain, shiftLength, activeOrders, phase, PHASES, planOf } from '../sim/decide.js?v=e953a77607';
+import { members, active, tenetText, standing } from '../sim/beliefs.js?v=e953a77607';
+import { summary, outNow, isOut } from '../sim/outside.js?v=e953a77607';
+import { alive, clock, dayOf, cap } from '../sim/util.js?v=e953a77607';
+import { openIncident } from '../sim/incidents.js?v=e953a77607';
+import { badge, crest, growBox, callingBox, hopeful } from './growpage.js?v=e953a77607';
+import { RARITIES } from '../data/ranks.js?v=e953a77607';
+import { pressures, limit, band, reason, commonest, breakDays } from '../sim/strain.js?v=e953a77607';
+import { coreStatus, minorAlerts, staffOf } from '../sim/status.js?v=e953a77607';
+import { KINDS, whyNot } from '../sim/relief.js?v=e953a77607';
+import { holding, ROUNDS, ADVISED, BLIND, trend as steadying } from '../sim/reactor.js?v=e953a77607';
+import { calls, stranded, askOf, placeName } from '../sim/missions.js?v=e953a77607';
+import { hangarBox, craftSheet as craftPage } from './spacepage.js?v=e953a77607';
+import { sceneIn, sceneOf, sceneData, sceneStep, sceneTitle, sceneOptions } from '../sim/scenes.js?v=e953a77607';
+import { omensPerDay, stirring, stage, leader, wingMembers, slacking, curbReady } from '../sim/wings.js?v=e953a77607';
+import { troubles, reach, areaOf, troubleOptions } from '../sim/troubles.js?v=e953a77607';
+import { hasQueue, queueTabs, productionView, rebalanceButton, hasBalance } from './queuepage.js?v=e953a77607';
+import { tabbed, picks, worst, toned, spoken } from './tabs.js?v=e953a77607';
+import { projectTab, projectTone, partsTab, androidsTab, androidTone, androidBox, dropBox, handRow } from './androidpage.js?v=e953a77607';
+import { larder } from '../sim/table.js?v=e953a77607';
+import { DIETS, DISHES, OWN_DISH } from '../data/products.js?v=e953a77607';
+import { esc, tip, maybe, pressureTip, link } from './tips.js?v=e953a77607';
+import { faceURL } from './sprites.js?v=e953a77607';
+import { eyeOn, left, helpers, linesOf, refOf, single, wants, askFor, kinOf, LINE, HULL, SOUND } from '../sim/attention.js?v=e953a77607';
+import { rankTask, rankMachine, RANKS } from '../sim/triage.js?v=e953a77607';
+import { majors } from '../sim/alarms.js?v=e953a77607';
+import { capacityOf, POWERS } from '../sim/capacity.js?v=e953a77607';
+import { foldRows } from './jobspage.js?v=e953a77607';
+import { jobOf } from '../sim/jobs.js?v=e953a77607';
+import { questsView, questTone, urgentRows, pressing, chances } from './questpage.js?v=e953a77607';
+import { isUrgent } from '../sim/quests.js?v=e953a77607';
+import { bookView, machineNote } from './compendium.js?v=e953a77607';
+import { tradeView, tradeCount, healthView, illBox, illCount, kitBox } from './tradepage.js?v=e953a77607';
+import { stuck } from '../sim/trade.js?v=e953a77607';
+import { illsOf } from '../sim/health.js?v=e953a77607';
+import { building } from '../sim/androids.js?v=e953a77607';
+import { faultText } from '../sim/stores.js?v=e953a77607';
 export { tradeView, productionView, healthView };
-export { landingView, landingOf, landed, tint } from './landingpage.js?v=da99e6ce42';
-import { DUTIES } from '../data/duties.js?v=da99e6ce42';
-import { HANDS } from '../data/hands.js?v=da99e6ce42';
-import { dutiesIn } from '../sim/duties.js?v=da99e6ce42';
-import { handsOf, roomFor, wanted, doingNow } from '../sim/hands.js?v=da99e6ce42';
-import { STUDIES, company } from '../sim/study.js?v=da99e6ce42';
-import { settingsBox } from './menupage.js?v=da99e6ce42';
-import { icon, mark } from './icons.js?v=da99e6ce42';
-export { homeView } from './menupage.js?v=da99e6ce42';
-import { stationView, stationTone, projectBox, improvesIn, improveTab, practiceBox } from './stationpage.js?v=da99e6ce42';
-import { WINGS_SHUT } from '../data/restore.js?v=da99e6ce42';
-import { active as underWay } from '../sim/restore.js?v=da99e6ce42';
-import { VERSION, CHANGES } from '../data/version.js?v=da99e6ce42';
-import { HELP } from '../data/help.js?v=da99e6ce42';
-import { need } from './links.js?v=da99e6ce42';
-import { totalOf, lowIn } from './inventory.js?v=da99e6ce42';
-export { inventoryView } from './inventory.js?v=da99e6ce42';
-export { jobsView, taskButton, taskLabel, asked, ended, goTo } from './jobspage.js?v=da99e6ce42';
-import { partsFor } from '../sim/stores.js?v=da99e6ce42';
+export { landingView, landingOf, landed, tint } from './landingpage.js?v=e953a77607';
+import { DUTIES } from '../data/duties.js?v=e953a77607';
+import { HANDS } from '../data/hands.js?v=e953a77607';
+import { dutiesIn } from '../sim/duties.js?v=e953a77607';
+import { handsOf, roomFor, wanted, doingNow } from '../sim/hands.js?v=e953a77607';
+import { STUDIES, company } from '../sim/study.js?v=e953a77607';
+import { settingsBox } from './menupage.js?v=e953a77607';
+import { icon, mark } from './icons.js?v=e953a77607';
+export { homeView } from './menupage.js?v=e953a77607';
+import { stationView, stationTone, projectBox, improvesIn, improveTab, practiceBox } from './stationpage.js?v=e953a77607';
+import { PROJECTS } from '../sim/restore.js?v=e953a77607';
+import { findsTab, findsTone, devoteBox, meetRow } from './digspage.js?v=e953a77607';
+import { active as underWay } from '../sim/restore.js?v=e953a77607';
+import { VERSION, CHANGES } from '../data/version.js?v=e953a77607';
+import { HELP } from '../data/help.js?v=e953a77607';
+import { need } from './links.js?v=e953a77607';
+import { totalOf, lowIn } from './inventory.js?v=e953a77607';
+export { inventoryView } from './inventory.js?v=e953a77607';
+export { jobsView, taskButton, taskLabel, asked, ended, goTo } from './jobspage.js?v=e953a77607';
+import { partsFor } from '../sim/stores.js?v=e953a77607';
 
 export { esc, stationView };
-export { bookHits } from './compendium.js?v=da99e6ce42';
+export { bookHits } from './compendium.js?v=e953a77607';
 // A bar label is looked up in the glossary, so most of them explain themselves when tapped.
 const inThe = (id) => `in ${/^(Water|Waste|Food P|Maint|Crew Q)/.test(ROOM[id].name) ? '' : 'the '}${tip('room:' + id, ROOM[id].name)}`;
 const named = (l) => { for (const k of ['need', 'mood', 'drive', 'attribute', 'skill', 'term']) { const s = maybe(k, l); if (s[0] === '<') return s; } return esc(l); };
@@ -111,14 +112,15 @@ function strainBox(w, c) {
 }
 
 // --- inspector ----------------------------------------------------------
+const digging = (w, c) => c.status === 'away' && !!w.digs.party?.who.includes(c.id);
 export function crewSheet(w, c, following) {
   const o = OCCUPATIONS[c.occ], sp = SPECIES[c.species];
   const head = `<div class="head">${face(c)}<div><h2>${esc(c.name)}</h2><span class="sub">${tip('job:' + c.occ, o.name)}${c.dept !== o.dept ? `, now in ${DEPARTMENTS[c.dept].name}` : ''}</span></div><button data-a="follow" aria-pressed="${following}" aria-label="Follow on map">◎</button><button data-a="close" aria-label="Close">✕</button></div>${crest(c)}`;
   const out = c.status === 'away' && w.craft.find((x) => x.flight?.who.includes(c.id)), dead = c.status === 'dead';
   const ord = activeOrders(w).filter((x) => c.orders[x.id]).map((x) => `<p class="why">${esc(x.name)}: ${{ comply: 'complying', reluctant: 'complying, with visible reluctance', ignored: 'ignoring it' }[c.orders[x.id]]}.</p>`).join('');
-  const nowTab = () => `${dead ? `<p class="now">Died on day ${dayOf(c.diedAt)}, ${esc(c.lastHarm || 'of causes unknown')}.</p>` : `<div class="now"><b class="l2">${esc(doing(c))}</b><p class="why l3">${c.status === 'detained' ? `In the brig until ${clock(c.detainedUntil)}.` : esc((c.mind?.note ? c.mind.note + '. ' : '') + explain(c))}</p><p class="l1">${c.talk ? `Talking to ${link(w, w.crew[c.talk.with].name)} (${esc(c.talk.topic)}).` : ''}</p></div>`}${c.act?.kind === 'study' && c.act.phase === 'do' ? `<p class="sub">${named(c.act.subject)}: ${c.skills[c.act.subject].toFixed(1)} of 20, learning at ${(c.act.speed || 1).toFixed(1)}×${c.act.teacher != null ? ` beside ${link(w, w.crew[c.act.teacher].name)}` : ''}.</p>` : ''}
-    ${sceneOf(w, c) ? (sceneOf(w, c).hot ? troubleCard(w, sceneOf(w, c)) : sceneCard(w, sceneOf(w, c), c.room)) : ''}${out ? `<button class="wide" data-a="body:craft:${out.id}">See how ${esc(out.name)} is getting on</button>` : ''}
-    <p class="sub l3">${tip('term:On shift', PHASES[phase(w, c)])}${phase(w, c) === 'free' ? `: ${planOf(w, c).toLowerCase()}` : ''}${slacking(w, c) ? `, ${tip('term:Working to rule', 'working to rule')}` : ''}. ${SHIFTS[c.shift]} shift, from ${clock(c.shift)} for ${shiftLength(w) / 60} hours. ${out ? `Aboard ${esc(out.name)}` : c.room ? 'I' + inThe(c.room).slice(1) : isOut(c) ? tip('term:Outside', 'Outside') : 'In the corridor'}. Feeling ${moodWord(c.psych.morale)}.</p>
+  const nowTab = () => `${dead ? `<p class="now">Died on day ${dayOf(c.diedAt)}, ${esc(c.lastHarm || 'of causes unknown')}.</p>` : `<div class="now"><b class="l2">${esc(doing(c))}</b><p class="why l3">${c.status === 'detained' ? `In the brig until ${clock(c.detainedUntil)}.` : c.status === 'away' ? 'Because you sent them.' : esc((c.mind?.note ? c.mind.note + '. ' : '') + explain(c))}</p><p class="l1">${c.talk ? `Talking to ${link(w, w.crew[c.talk.with].name)} (${esc(c.talk.topic)}).` : ''}</p></div>`}${c.act?.kind === 'study' && c.act.phase === 'do' ? `<p class="sub">${named(c.act.subject)}: ${c.skills[c.act.subject].toFixed(1)} of 20, learning at ${(c.act.speed || 1).toFixed(1)}×${c.act.teacher != null ? ` beside ${link(w, w.crew[c.act.teacher].name)}` : ''}.</p>` : ''}
+    ${sceneOf(w, c) ? (sceneOf(w, c).hot ? troubleCard(w, sceneOf(w, c)) : sceneCard(w, sceneOf(w, c), c.room)) : ''}${out ? `<button class="wide" data-a="body:craft:${out.id}">See how ${esc(out.name)} is getting on</button>` : digging(w, c) ? `<button class="wide" data-a="ruins:${w.digs.party.at}">See how the dig is getting on</button>` : ''}
+    <p class="sub l3">${tip('term:On shift', PHASES[phase(w, c)])}${phase(w, c) === 'free' ? `: ${planOf(w, c).toLowerCase()}` : ''}${slacking(w, c) ? `, ${tip('term:Working to rule', 'working to rule')}` : ''}. ${SHIFTS[c.shift]} shift, from ${clock(c.shift)} for ${shiftLength(w) / 60} hours. ${out ? `Aboard ${esc(out.name)}` : digging(w, c) ? `On ${esc(placeName(w.digs.party.at))}` : c.room ? 'I' + inThe(c.room).slice(1) : isOut(c) ? tip('term:Outside', 'Outside') : 'In the corridor'}. Feeling ${moodWord(c.psych.morale)}.</p>
     ${dead ? '' : illBox(w, c)}`;
   const needsTab = () => `${Object.entries(NEEDS).map(([k, n]) => bar(n.label, c.needs[k])).join('')}<h3>State of mind</h3>${bar('Morale', c.psych.morale)}${bar('Motivation', c.psych.motivation)}${bar('Loyalty', c.psych.loyalty)}${badBar('Stress', c.psych.stress)}${badBar('Fatigue', c.psych.fatigue)}${badBar('Boredom', c.psych.boredom)}`;
   const mood = () => (c.thoughts.length ? `<h3>On their mind</h3>${c.thoughts.slice().sort((x, y) => Math.abs(y.value) - Math.abs(x.value)).slice(0, 6).map((t) => `<div class="parts" style="padding:0"><div><span>${esc(t.label)}</span><span class="${t.value < 0 ? 'neg' : 'pos'}">${t.value > 0 ? '+' : ''}${Math.round(t.value)}</span></div></div>`).join('')}` : '');
@@ -247,13 +249,13 @@ const partOf = (id) => Object.keys(AREAS).find((k) => AREAS[k].rooms.includes(id
 const wingHas = (id) => Object.keys(AREAS).find((k) => AREAS[k].rooms.includes(id) && AREAS[k].rooms.length > 1);
 // A wing that nobody has got into yet: what is known about it, and what it would take.
 function shutSheet(w, id) {
-  const p = WINGS_SHUT[id];
-  return `<div class="head"><div><h2>${esc(p.name)}</h2><span class="sub">${underWay(w, id) ? 'Being opened' : 'Shut'}. <span class="warn">No air</span>. ${AREAS[id].rooms.length} ${AREAS[id].rooms.length === 1 ? 'room' : 'rooms'}</span></div><button data-a="close" aria-label="Close">✕</button></div>${projectBox(w, id, false, 'Open it up')}<h3>Behind the door</h3><div class="tags">${AREAS[id].rooms.map((r) => `<span>${esc(ROOM[r].name)}</span>`).join('')}</div>`;
+  const p = PROJECTS[id];
+  return `<div class="head"><div><h2>${esc(p.name)}</h2><span class="sub">${underWay(w, id) ? (p.kind === 'annex' ? 'Being fitted out' : 'Being opened') : p.kind === 'annex' ? 'Never fitted out' : 'Shut'}. ${p.kind === 'annex' ? '' : '<span class="warn">No air</span>. '} ${AREAS[id].rooms.length} ${AREAS[id].rooms.length === 1 ? 'room' : 'rooms'}</span></div><button data-a="close" aria-label="Close">✕</button></div>${projectBox(w, id, false, p.kind === 'annex' ? 'Fit it out' : 'Open it up')}<h3>Behind the door</h3><div class="tags">${AREAS[id].rooms.map((r) => `<span>${esc(ROOM[r].name)}</span>`).join('')}</div>`;
 }
 // One room of an open wing, found frozen.
 const iceSheet = (w, id) => `<div class="head"><div><h2>${esc(ROOM[id].name)}</h2><span class="sub">${underWay(w, 'thaw-' + id) ? 'Being thawed' : 'Sealed'}. <span class="cold">Frozen solid</span></span></div><button data-a="close" aria-label="Close">✕</button></div>${projectBox(w, 'thaw-' + id, false, 'Thaw it out')}${wingHas(id) ? `<button class="wide" data-a="wing:${wingHas(id)}">Show ${esc(AREAS[wingHas(id)].name)}</button>` : ''}`;
 export function wingSheet(w, id) {
-  if (w.sealed?.includes(id)) return shutSheet(w, id);
+  if (closedOf(w).includes(id)) return shutSheet(w, id);
   const l = AREAS[id].rooms, own = new Set(l), hot = hotWing(w, id), here = alive(w).filter((c) => own.has(c.room)), mean = (f) => l.reduce((s, r) => s + f(w.rooms[r]), 0) / l.length, broken = (r) => ROOM[r].equip.filter((e) => w.equip[e.id].broken).length, bad = l.filter((r) => !shut(r)).filter((r) => w.rooms[r].hazard || w.rooms[r].power < 0.4 || broken(r)).length;
   const state = (r) => { const q = w.rooms[r], n = broken(r); return shut(r) ? `<span class="cold">${underWay(w, 'thaw-' + r) ? 'Being thawed' : 'Frozen. Thaw it ›'}</span>` : q.hazard ? `<span class="warn">${HAZARD[q.hazard.type]}</span>` : q.power < 0.4 ? '<span class="warn">Dark</span>' : n ? `<span class="warn">${n} broken</span>` : q.dirt > 45 ? 'Dirty' : '<span class="ok">Fine</span>'; };
   return `<div class="head"><div><h2>${esc(wingName(id))}</h2><span class="sub">${l.length} ${l.length === 1 ? 'room' : 'rooms'}. ${bad ? `<span class="warn">${bad} with something wrong</span>` : '<span class="ok">Operational</span>'}</span></div><button data-a="close" aria-label="Close">✕</button></div>${hot ? troubleCard(w, hot) : ''}${bar('Power', mean((q) => q.power) * 100)}${bar('Cleanliness', 100 - mean((q) => q.dirt))}
@@ -277,7 +279,7 @@ export function roomSheet(w, id, chosen) {
   <h3>Assigned</h3>${staff.map((c) => person(c, OCCUPATIONS[c.occ].name, onShift(w, c) ? 'on shift' : '')).join('') || '<p class="sub">Nobody is assigned here.</p>'}`;
   const machines = () => `${r.equip.filter((e) => EQUIPMENT[e.type].machine).map((e) => { const x = w.equip[e.id]; return `<button class="row live" data-a="equip:${e.id}"><div>${esc(equipName(w, e.id))}${eyeOn(w, { equip: e.id }) ? '<em>Being seen to</em>' : ''}</div><span class="${x.broken || x.cond < 40 ? 'warn' : ''}">${x.broken ? 'broken' : Math.round(x.cond) + '%'}</span></button>`; }).join('') || '<p class="sub">Furniture only.</p>'}`;
   const hot = hotIn(w, id), broken = r.equip.some((e) => w.equip[e.id].broken), lab = id === 'androids', kinds = Object.keys(HANDS).filter((k) => HANDS[k].home === id && k !== 'android');
-  return `${head}${hot ? troubleCard(w, hot) : ''}${tabbed('room', [['room', 'Room', about], id === 'hangar' && ['craft', 'Craft', () => hangarBox(w)], improvesIn(w, id).length && ['improve', 'Improve', () => improveTab(w, id)], lab && ['project', 'Project', () => projectTab(w) + dropBox(w, picks.drop === 'yes'), projectTone(w)], lab && building(w) && ['parts', 'Parts', () => partsTab(w)], lab && ['androids', 'Androids', () => androidsTab(w), androidTone(w)], ...kinds.map((k) => [k, 'Lifters', () => handsBox(w, k)]),
+  return `${head}${hot ? troubleCard(w, hot) : ''}${tabbed('room', [id === 'xenoarch' && ['finds', 'Finds', () => findsTab(w), findsTone(w)], id === 'xenoarch' && ['devoted', 'Devoted', () => devoteBox(w)], ['room', 'Room', about], id === 'hangar' && ['craft', 'Craft', () => hangarBox(w)], improvesIn(w, id).length && ['improve', 'Improve', () => improveTab(w, id)], lab && ['project', 'Project', () => projectTab(w) + dropBox(w, picks.drop === 'yes'), projectTone(w)], lab && building(w) && ['parts', 'Parts', () => partsTab(w)], lab && ['androids', 'Androids', () => androidsTab(w), androidTone(w)], ...kinds.map((k) => [k, 'Lifters', () => handsBox(w, k)]),
     ...queueTabs(w, id, chosen), hasQueue(id) && ['graph', 'Graph', () => roomGraph(w, id, chosen.graph, 2)], id === 'hangar' && ['outside', 'Outside', () => outsideBox(w)], STUDIES().includes(id) && ['study', 'Study', () => studyBox(w, id)], ['people', 'People', who], ['machines', 'Machines', machines, broken ? 'yellow' : ''], ['todo', 'To do', () => todoTab(w, id), '', true], ['repairs', 'Repairs', () => repairsTab(w, id), '', true]])}`;
 }
 
@@ -326,9 +328,9 @@ export function crewView(w, sort, order, sift = {}, open = false) {
 // The outside of the ship, one line for each kind of thing.
 const OUT_DOES = { solar: 'Power', radiator: 'Reactor cooling', dish: 'Listening', mast: 'Seeing debris', thruster: 'Holding the orbit', mainengine: 'Speed on a journey', plating: 'Hull wear' };
 const outsideBox = (w) => { const out = outNow(w); return `<h3>${tip('term:Outside', 'Outside')}</h3>${out.map((c) => person(c, esc(doing(c)), 'outside')).join('') || '<p class="sub">Nobody is outside at the moment.</p>'}${summary(w).map((k) => `<button class="row live" data-a="equip:${k.worst.id}"><div>${esc(k.name)}${k.n > 1 ? ` × ${k.n}` : ''}<em>${OUT_DOES[k.type]}${k.broken ? `. ${k.broken} broken` : ''}</em></div><span class="${k.level < 60 ? 'warn' : k.level > 85 ? 'ok' : ''}">${k.level}%</span></button>`).join('')}`; };
-import { standing as chartStanding, roomGraph } from './charts.js?v=da99e6ce42';
-export { firstOn, shelfOf, readout, roomGraph } from './charts.js?v=da99e6ce42';
-import { chartsView as charts } from './charts.js?v=da99e6ce42';
+import { standing as chartStanding, roomGraph } from './charts.js?v=e953a77607';
+export { firstOn, shelfOf, readout, roomGraph } from './charts.js?v=e953a77607';
+import { chartsView as charts } from './charts.js?v=e953a77607';
 export const chartsView = (w, id, days) => charts(w, id, days, id === 'ship' ? shipBox(w) : '');
 // The four things about the ship itself, what wears each of them down, and what can be done about it.
 function shipBox(w) {
@@ -398,7 +400,7 @@ function minorTab(w) {
   return l.length ? note + l.map((m) => `<div class="row live" data-k="n${m.k}"><button class="plain" data-a="${m.k === 'hull' ? 'chart:ship' : m.k[0] === 'e' ? 'equip:' + m.k.slice(1) : m.k[0] === 'a' ? 'hand:' + m.k.slice(1) : 'room:' + m.room}"><b class="${m.rank < 3 ? 'warn' : ''}">${name(m)}</b><em>${m.matter ? RANK_MARK(m.matter) + ' ' : ''}${esc(m.detail)}</em></button>${m.level != null ? `<span class="at${m.level < 40 ? ' warn' : ''}">${Math.round(m.level)}%</span>` : ''}${m.call ? callButton(w, m.room) : m.quiet ? '' : attendButton(w, m.k[0] === 'e' ? { equip: +m.k.slice(1) } : m.task ? { room: m.room, task: m.task } : { room: m.room })}</div>`).join('') + '<p class="sub">A call brings everyone who is able to help, and a false alarm costs authority. The wrench has something mended, and the eye has something done. Those are calmer, and cost nothing. Tap an underlined name to see what it does for the ship.</p>' : '<p>Nothing is broken, filthy or haunted.</p>';
 }
 // What the warning sign says. Red is what ends badly if nobody comes. Whatever is merely broken does not light it.
-const actTone = (w) => (troubles(w, 'red').some((s) => !s.help && !s.left) || stranded(w).length || pressing(w).length ? 'red' : troubles(w, 'yellow').some((s) => !s.help && !s.left && !s.result) || calls(w).length || stuck(w).length ? 'yellow' : '');
+const actTone = (w) => (troubles(w, 'red').some((s) => !s.help && !s.left) || stranded(w).length || pressing(w).length ? 'red' : troubles(w, 'yellow').some((s) => !s.help && !s.left && !s.result) || calls(w).length || stuck(w).length || w.digs.party?.phase === 'meet' ? 'yellow' : '');
 const minorTone = (w) => { const l = minorAlerts(w); return l.some((m) => m.rank < 4) ? 'yellow' : ''; };
 const majorTone = (w) => (openIncident(w) || majors(w).length ? 'red' : '');
 export const alertTone = (w) => worst(majorTone(w), actTone(w), minorTone(w));
@@ -406,7 +408,7 @@ function actTab(w) {
   const row = (s) => { const now = whereNow(w, s); return `<button class="row matter-row ${s.level}${now ? ' quiet' : ''}" data-k="s${s.id}" data-a="${s.level === 'red' && !s.help ? 'event:' + s.id : 'room:' + s.room}"><div><b>${esc(sceneTitle(w, s))}</b><em>${esc(placeOfTrouble(s))}. ${esc(now || (s.level === 'red' ? 'Serious.' : 'Small.'))}</em></div></button>`; };
   const red = troubles(w, 'red'), yellow = troubles(w, 'yellow'), out = [...stranded(w).map((c) => [c, 'Stranded, and waiting to be fetched', 'red']), ...calls(w).map((c) => [c, `${askOf(c.flight).title}, at ${placeName(c.flight.site)}`, 'yellow'])], over = w.scenes.filter((s) => s.hot && s.result);
   const dire = [...urgentRows(w), ...stuck(w).map((x) => `<button class="row matter-row red" data-k="t${x.id}" data-a="tab:command/trade"><div><b>${x.state === 'held' ? 'Cargo want duty on a shipment' : 'A shipment is missing'}</b><em>Trade.</em></div></button>`)];
-  return `${red.length || yellow.length || out.length || dire.length ? [...dire, ...red.map(row), ...out.map(([c, t, k]) => `<button class="row matter-row ${k}" data-k="f${c.id}" data-a="body:craft:${c.id}"><div><b>${esc(c.name[0].toUpperCase() + c.name.slice(1))}</b><em>${esc(t)}</em></div></button>`), ...yellow.map(row)].join('') : '<p>Nothing at the moment. Sit back and watch.</p>'}
+  return `${red.length || yellow.length || out.length || dire.length || meetRow(w) ? [...dire, ...red.map(row), meetRow(w), ...out.map(([c, t, k]) => `<button class="row matter-row ${k}" data-k="f${c.id}" data-a="body:craft:${c.id}"><div><b>${esc(c.name[0].toUpperCase() + c.name.slice(1))}</b><em>${esc(t)}</em></div></button>`), ...yellow.map(row)].join('') : '<p>Nothing at the moment. Sit back and watch.</p>'}
   <p class="sub">Red ones end badly if nobody goes. Yellow ones pass by themselves, at a small cost.</p>
   <h3>How the ship is run</h3>${bar('Standards', 100 - w.slack)}${bar('Authority', w.authority)}<p class="sub">${w.slack < 15 ? 'People take care over things, because somebody notices.' : w.slack < 40 ? 'Here and there, a corner is being cut.' : w.slack < 65 ? 'Stores are being wasted, jobs are being avoided, and the machines are wearing faster.' : 'Very little is being done properly. Everything is wearing out, and running out.'}</p>
   ${over.length ? `<h3>Just now</h3>${over.map((s) => `<button class="row" data-k="s${s.id}" data-a="room:${s.room}"><div>${esc(sceneTitle(w, s))}<em>${esc(s.result)}</em></div></button>`).join('')}` : ''}`;

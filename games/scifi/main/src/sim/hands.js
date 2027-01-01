@@ -1,13 +1,13 @@
 // Androids and lifters. They take ordinary chores off the list by themselves, go home to charge,
 // wear out, and need somebody to look after them. An android can also be taught.
-import { HANDS, MUDDLES, REMARKS, LIKES, DISLIKES } from '../data/hands.js?v=da99e6ce42';
-import { SHIP } from '../data/ship.js?v=da99e6ce42';
-import { WORK } from '../data/work.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, roomDistance, nextStep, roomIdAt, wingAt, idx } from './map.js?v=da99e6ce42';
-import { use, blame } from './systems.js?v=da99e6ce42';
-import { YIELDS, CAUSE } from './work.js?v=da99e6ce42';
-import { JOBS, projectTasks, madTasks, assemble, subdue, soothe, doesOf, isLoose, rampage } from './androids.js?v=da99e6ce42';
-import { clamp, chance, pick, range, log, think, alive, MIN } from './util.js?v=da99e6ce42';
+import { HANDS, MUDDLES, REMARKS, LIKES, DISLIKES } from '../data/hands.js?v=e953a77607';
+import { SHIP } from '../data/ship.js?v=e953a77607';
+import { WORK } from '../data/work.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, roomDistance, nextStep, roomIdAt, wingAt, idx } from './map.js?v=e953a77607';
+import { use, blame } from './systems.js?v=e953a77607';
+import { YIELDS, CAUSE } from './work.js?v=e953a77607';
+import { JOBS, projectTasks, madTasks, assemble, subdue, soothe, doesOf, isLoose, rampage } from './androids.js?v=e953a77607';
+import { clamp, chance, pick, range, log, think, alive, MIN } from './util.js?v=e953a77607';
 
 const KINDS = Object.keys(HANDS).filter(Boolean), berths = (kind) => (ROOM[HANDS[kind].home]?.equip || []).filter((e) => e.type === HANDS[kind].berth);
 export const roomFor = (kind) => berths(kind).length;

@@ -1,6 +1,6 @@
 // Pixel art drawn from data. Everything is a handful of rectangles on tiny canvases.
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
 
 const make = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const shades = new Map();

@@ -1,28 +1,29 @@
 // Work is never created by the player. Every few minutes the state of the ship is
 // read and turned into a list of things that plainly need doing. Tasks are plain
 // objects with a stable key, so crew can hold on to one while the list is rebuilt.
-import { WORK } from '../data/work.js?v=da99e6ce42';
-import { SCALE, SHIP } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=da99e6ce42';
-import { restoreTasks } from './restore.js?v=da99e6ce42';
-import { equipName, CAPS } from './systems.js?v=da99e6ce42';
-import { clamp } from './util.js?v=da99e6ce42';
-import { duty, dutyTasks } from './duties.js?v=da99e6ce42';
-import { handTasks } from './hands.js?v=da99e6ce42';
-import { questTasks } from './quests.js?v=da99e6ce42';
-import { storeTasks } from './stores.js?v=da99e6ce42';
-import { queueStep, queueTasks } from './queue.js?v=da99e6ce42';
-import { larder } from './table.js?v=da99e6ce42';
-import { healthTasks } from './health.js?v=da99e6ce42';
-import { tradeTasks } from './trade.js?v=da99e6ce42';
-import { pull } from './priority.js?v=da99e6ce42';
-import { pointed, GAUGED } from './attention.js?v=da99e6ce42';
-import { tidiers } from './roles.js?v=da99e6ce42';
-import { drain, dueRound, unwell } from './reactor.js?v=da99e6ce42';
-import { weightOf } from './triage.js?v=da99e6ce42';
-import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=da99e6ce42';
+import { WORK } from '../data/work.js?v=e953a77607';
+import { SCALE, SHIP } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=e953a77607';
+import { restoreTasks } from './restore.js?v=e953a77607';
+import { digTasks } from './digs.js?v=e953a77607';
+import { equipName, CAPS } from './systems.js?v=e953a77607';
+import { clamp } from './util.js?v=e953a77607';
+import { duty, dutyTasks } from './duties.js?v=e953a77607';
+import { handTasks } from './hands.js?v=e953a77607';
+import { questTasks } from './quests.js?v=e953a77607';
+import { storeTasks } from './stores.js?v=e953a77607';
+import { queueStep, queueTasks } from './queue.js?v=e953a77607';
+import { larder } from './table.js?v=e953a77607';
+import { healthTasks } from './health.js?v=e953a77607';
+import { tradeTasks } from './trade.js?v=e953a77607';
+import { pull } from './priority.js?v=e953a77607';
+import { pointed, GAUGED } from './attention.js?v=e953a77607';
+import { tidiers } from './roles.js?v=e953a77607';
+import { drain, dueRound, unwell } from './reactor.js?v=e953a77607';
+import { weightOf } from './triage.js?v=e953a77607';
+import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=e953a77607';
 
 // Who looks after the machines in each room. Everywhere else belongs to the engineers,
 // who also step in when a specialist cannot.
@@ -35,12 +36,12 @@ const smeltery = () => (ROOM.foundry && !shut('foundry') ? 'foundry' : 'hangar')
 const SEAMS = ['loading', 'observation', 'engine', 'comms', 'cargo', 'bridge', 'archive', 'quartersB', 'xenolab', 'storage'];
 
 // Work that is never finished, so there is no sense in counting how long it has been waiting.
-const PATIENT = new Set(['research', 'xenostudy', 'assay', 'relic', 'patrol', 'deskwatch', 'attune', 'rounds']);
+const PATIENT = new Set(['research', 'xenostudy', 'assay', 'decipher', 'relic', 'patrol', 'deskwatch', 'attune', 'rounds']);
 
 // The console where the figures for a room are kept.
 export const deskFor = (w, room) => [room, 'ops', 'bridge'].filter((r) => ROOM[r] && !shut(r)).flatMap((r) => ROOM[r].equip.filter((e) => e.type === 'console')).sort((a, b) => w.equip[a.id].broken - w.equip[b.id].broken)[0] || null;
 
-export function buildTasks(w) {
+export function buildTasks(w, opening = false) { // `opening`: a voyage has just been opened, and no time has gone by
   const out = {}, R = w.res;
   const add = (type, room, urg, o = {}) => {
     if (shut(room)) return;
@@ -81,7 +82,7 @@ export function buildTasks(w) {
   if (w.attention.ops < 80) add('coordinate', 'ops', 14 + (80 - w.attention.ops) * 0.35, { why: 'Paperwork accumulates.' });
   if (!shut('genlab')) for (const r of alike('genlab')) add('research', r, r === 'genlab' ? 22 : 21, { slots: 2, why: 'There is always another experiment.' });
   if (!shut('xenolab')) for (const r of alike('xenolab')) add('xenostudy', r, r === 'xenolab' ? 24 : 22, { slots: 2, why: 'The specimens are not going to understand themselves.' });
-  if (ROOM.xenoarch) add('assay', 'xenoarch', 30, { slots: 2, why: 'There are crates of it, and none of it is labelled.' });
+  if (!shut('xenoarch') && (w.digs.relics.length || w.finds.alloys + w.finds.pasts + w.finds.progress > 0)) add('assay', 'xenoarch', 30, { slots: 2, why: 'There are crates of it, and none of it is labelled.' });
   if (w.phenomena.some((p) => p.type === 'artifact')) add('relic', turn(w, 'archive'), 22, { why: 'An artifact remains unexplained.' });
   if (w.crates > 0) add('unpack', 'cargo', 16 + low('parts', 60) * 0.3, { slots: 2, why: `${w.crates} pods still sealed.` });
   if (w.wards < 85 && !shut('thaumic')) add('ward', turn(w, 'thaumic'), 15 + (85 - w.wards) * 0.8, { why: `Wards at ${Math.round(w.wards)}%.` });
@@ -91,9 +92,9 @@ export function buildTasks(w) {
   // New tasks have to be written down, at a console in the room, or else in the nearest place that keeps such things.
   for (const k in w.noting || {}) { const at = deskFor(w, k); if (at) add('note', at.room, 34, { target: k, spot: at.use, dept: k === 'all' ? null : ROOM[k].dept, label: `Noting the new figures for ${k === 'all' ? 'every room' : `the ${ROOM[k].name}`}`, why: `At ${equipName(w, at.id)}. Until then, work goes by the old ones, a tenth slower.` }); }
 
-  queueStep(w, famine); queueTasks(w, add, famine); healthTasks(w, add); storeTasks(w, add); tradeTasks(w, add);
+  if (!opening) queueStep(w, famine); queueTasks(w, add, famine); healthTasks(w, add); storeTasks(w, add); tradeTasks(w, add);
 
-  dutyTasks(w, add); handTasks(w, add); questTasks(w, add); restoreTasks(w, add);
+  dutyTasks(w, add); handTasks(w, add); questTasks(w, add); restoreTasks(w, add); digTasks(w, add);
   const called = new Set(w.calls.filter((c) => c.until > w.t).map((c) => c.room));
   const rounds = !w.restore || w.crew.some((c) => c.dept === 'security' && c.status === 'ok'); // nobody has the time, otherwise
   for (const r of lit()) {

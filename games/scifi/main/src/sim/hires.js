@@ -1,22 +1,22 @@
 // People who turn up. Nobody is sent: they knock, or they are found, or they are asleep in a drawer. Each
 // of them is a decision, and each needs somewhere to sleep. The ways are in data/recruits.js.
 // `w.hires` is { next, met: [ways that happened], last, n: how many have asked }.
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { WINGS_SHUT } from '../data/restore.js?v=da99e6ce42';
-import { RECRUITS, HIDING } from '../data/recruits.js?v=da99e6ce42';
-import { SHIP } from '../data/ship.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=da99e6ce42';
-import { makeOne, COVER, onHand } from './crew.js?v=da99e6ce42';
-import { personState } from './strain.js?v=da99e6ce42';
-import { practiceState } from './practice.js?v=da99e6ce42';
-import { rollRarity } from './growth.js?v=da99e6ce42';
-import { teach, openIncident } from './incidents.js?v=da99e6ce42';
-import { apply } from './restore.js?v=da99e6ce42';
-import { use, add, hurt } from './systems.js?v=da99e6ce42';
-import { afflict } from './health.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { WINGS_SHUT } from '../data/restore.js?v=e953a77607';
+import { RECRUITS, HIDING } from '../data/recruits.js?v=e953a77607';
+import { SHIP } from '../data/ship.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=e953a77607';
+import { makeOne, COVER, onHand } from './crew.js?v=e953a77607';
+import { personState } from './strain.js?v=e953a77607';
+import { practiceState } from './practice.js?v=e953a77607';
+import { rollRarity } from './growth.js?v=e953a77607';
+import { teach, openIncident } from './incidents.js?v=e953a77607';
+import { apply } from './restore.js?v=e953a77607';
+import { use, add, hurt } from './systems.js?v=e953a77607';
+import { afflict } from './health.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=e953a77607';
 
 const beds = () => EQUIP_SPOTS.filter((e) => e.type === 'bed' && !shut(e.room)).map((e) => e.id);
 export const bunks = (w) => { const used = new Set(alive(w).map((c) => c.bed)); return beds().filter((b) => !used.has(b)); };
@@ -42,7 +42,7 @@ export function join(w, who, { room = 'hangar', aff = 0, hours = 0, wary = 0 } =
 }
 
 // What the place is shortest of, first: the trades that nobody aboard has, and that there is a room for.
-const TRADES = { botanist: 3, lifetech: 3, engineer: 4, hullmech: 3, reactortech: 3, physician: 2, pharmacist: 1.5, reclaimer: 2, custodian: 1, pilot: 2.4, prospector: 1.6, astrogator: 1, commsofficer: 1.2, machinist: 2.4, cook: 1.2, foodmech: 1.6, xenobiologist: 1.2, xenochemist: 1.6, researcher: 1, archivist: 0.8, securitychief: 0.6, securityofficer: 1.2, quartermaster: 1.2, dockhand: 1.2, wardweaver: 1, technomancer: 0.8, roboticist: 1 };
+const TRADES = { botanist: 3, lifetech: 3, engineer: 4, hullmech: 3, reactortech: 3, physician: 2, pharmacist: 1.5, reclaimer: 2, custodian: 1, pilot: 2.4, prospector: 1.6, astrogator: 1, commsofficer: 1.2, machinist: 2.4, cook: 1.2, foodmech: 1.6, xenobiologist: 1.2, xenochemist: 1.6, researcher: 1, archivist: 0.8, xenoarchaeologist: 1.1, securitychief: 0.6, securityofficer: 1.2, quartermaster: 1.2, dockhand: 1.2, wardweaver: 1, technomancer: 0.8, roboticist: 1 };
 const ROOMS = { reclaimer: 'waste', roboticist: 'androids' };
 export function wanted(w, n = 1, only = null) {
   const have = {}; for (const c of alive(w)) for (const k of [c.occ, c.bent]) if (k) have[k] = (have[k] || 0) + 1; const l = (only || Object.keys(TRADES)).slice(), out = [], v = (o) => (TRADES[o] || 1) / (1 + 2.4 * (have[o] || 0)) * (thin[o] || (shut(ROOMS[o] || OCCUPATIONS[o].room) ? 0.25 : 1));

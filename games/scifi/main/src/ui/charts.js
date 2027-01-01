@@ -1,19 +1,19 @@
 // Graphs and charts for nerds. Every chart is a string of HTML: the lines are an SVG that
 // stretches, and the words are ordinary text laid over it, so they stay sharp at any width.
 // Moving over a chart reads it off (see `readout`), and every one has a table underneath.
-import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=da99e6ce42';
-import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=da99e6ce42';
-import { cap, clock, dayOf, DAY } from '../sim/util.js?v=da99e6ce42';
-import { SCALE } from '../data/ship.js?v=da99e6ce42';
-import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=da99e6ce42';
-import { COMPONENTS, METALS } from '../data/materials.js?v=da99e6ce42';
-import { placeOf, loopOf, below } from '../sim/queue.js?v=da99e6ce42';
-import { ROOM } from '../sim/map.js?v=da99e6ce42';
-import { cmd } from './tradepage.js?v=da99e6ce42';
-import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=da99e6ce42';
-import { esc, link, maybe, tip } from './tips.js?v=da99e6ce42';
-import { icon, mark, hasIcon } from './icons.js?v=da99e6ce42';
-import { myPage } from './mygraph.js?v=da99e6ce42';
+import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=e953a77607';
+import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=e953a77607';
+import { cap, clock, dayOf, DAY } from '../sim/util.js?v=e953a77607';
+import { SCALE } from '../data/ship.js?v=e953a77607';
+import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=e953a77607';
+import { COMPONENTS, METALS } from '../data/materials.js?v=e953a77607';
+import { placeOf, loopOf, below } from '../sim/queue.js?v=e953a77607';
+import { ROOM } from '../sim/map.js?v=e953a77607';
+import { cmd } from './tradepage.js?v=e953a77607';
+import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=e953a77607';
+import { esc, link, maybe, tip } from './tips.js?v=e953a77607';
+import { icon, mark, hasIcon } from './icons.js?v=e953a77607';
+import { myPage } from './mygraph.js?v=e953a77607';
 
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 
@@ -174,7 +174,8 @@ export function roomGraph(w, room, picked, days, big = false) {
 
 // --- the page --------------------------------------------------------------------
 // Whatever was chosen stays chosen. The chart is at the top. Under it is a tab for each shelf, then the shelf
-// as a whole or half of it, then what is in it, and then the details of whichever one is showing.
+// as a whole or half of it, then what is in it, and then the details of whichever one is showing. `medical/all` is
+// medicine, looked at from the list of everything: the list stays as it is.
 export const firstOn = (shelf) => SHELVES[shelf][1][0];
 const halfOf = (shelf, k) => HALVES[shelf]?.find(([, , whole, l]) => whole === k || l.includes(k));
 // Whether there is more or less than there was, in one sentence, and how much longer it would last.
@@ -184,20 +185,20 @@ function verdict(w, k) {
   return `<b class="${flat ? '' : o.net > 0 ? 'pos' : 'soon'}">${flat ? 'About as much is coming in as going out.' : o.net > 0 ? `More is coming in than going out: ${signed(o.net)} a day.` : `More is going out than coming in: ${signed(o.net)} a day.`}</b>${last != null && last < 40 ? ` What there is would last ${hours(last * DAY)} by itself.` : ''}`;
 }
 export function chartsView(w, id, days, more = '') {
-  if (!shelfOf(id)) id = 'mine'; const shelf = shelfOf(id), d = GROUPS[id], whole = !!STOCKS[id], mine = id === 'mine'; plots.clear();
+  const wide = /\/all$/.test(id || ''); id = (id || '').replace(/\/all$/, ''); if (!shelfOf(id)) id = 'mine'; const shelf = shelfOf(id), d = GROUPS[id], whole = !!STOCKS[id], mine = id === 'mine'; plots.clear();
   const range = `<div class="tabs range" role="group" aria-label="How far back">${RANGES.map(([n, t]) => `<button id="rg-${n}" data-a="range:${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>`;
   const shelves = `<div class="tabs scrolls shelf-tabs" role="group" aria-label="Which charts">${Object.entries(SHELVES).map(([k, [n]]) => `<button id="sh-${k}" data-a="shelf:${k}" aria-pressed="${k === shelf}">${n}</button>`).join('')}</div>`;
   if (mine) return myPage(w, days, shelves, range);
-  const [name, note] = d ? [d.name, d.note] : named(id), st = d ? null : standing(w, id), halves = HALVES[shelf], half = halfOf(shelf, id), shown = (k) => GROUPS[k] || STOCKS[k] || k === id || inUse(w, k);
-  const pick = (k) => { if (GROUPS[k]) return `<button id="pk-${k}" data-a="chart:${k}" aria-pressed="${k === id}"><span>${esc(GROUPS[k].name)}</span></button>`; const o = outlook(w, k, 3), [text, tone] = standing(w, k, o), flat = Math.abs(o.net) < o.top * 0.01 || o.rates.known < 0.2; return `<button id="pk-${k}" class="${tone === 'neg' ? 'low' : ''}" data-a="chart:${k}" aria-pressed="${k === id}"><span>${hasIcon(k) ? icon(k) + ' ' : ''}${esc(named(k)[0])}</span><b>${fmt(stock(w, k))}</b><em class="${tone}">${flat ? '' : o.net > 0 ? '▲ ' : '▼ '}${text.replace(/, but well.*|\..*/, '')}</em>${w.control[k] != null ? lined(w, k) : ''}</button>`; };
+  const [name, note] = d ? [d.name, d.note] : named(id), st = d ? null : standing(w, id), halves = HALVES[shelf], half = wide ? null : halfOf(shelf, id), to = (k) => (halves && !half ? `${k}/all` : k);
+  const pick = (k) => { if (GROUPS[k]) return `<button id="pk-${k}" data-a="chart:${to(k)}" aria-pressed="${k === id}"><span>${esc(GROUPS[k].name)}</span></button>`; const o = outlook(w, k, 3), out = !GROUPS[k] && !inUse(w, k), [text, tone] = out ? ['Not in use', ''] : standing(w, k, o), flat = out || Math.abs(o.net) < o.top * 0.01 || o.rates.known < 0.2; return `<button id="pk-${k}" class="${out ? 'idle' : tone === 'neg' ? 'low' : ''}" data-a="chart:${to(k)}" aria-pressed="${k === id}"><span>${hasIcon(k) ? icon(k) + ' ' : ''}${esc(named(k)[0])}</span><b>${fmt(stock(w, k))}</b><em class="${tone}">${flat ? '' : o.net > 0 ? '▲ ' : '▼ '}${text.replace(/, but well.*|\..*/, '')}</em>${w.control[k] != null ? lined(w, k) : ''}</button>`; };
   const chart = d ? (() => { const c = groupSeries(w, id, days); return plot('main', c) + legend(c.series); })() : pairOf(w, id, days, 'main'), at = d ? null : roomOf(id);
-  const all = half ? half[3] : halves ? halves.flatMap((h) => h[3]) : SHELVES[shelf][1].slice(1), cards = half ? [half[2], ...half[3]].filter(Boolean) : halves && shelf !== 'life' ? halves.map((h) => h[2]) : SHELVES[shelf][1], off = all.filter((k) => !shown(k));
-  const low = !half && halves ? all.filter((k) => shown(k) && !GROUPS[k] && w.control[k] != null && w.res[k] < w.control[k]) : [];
+  // Everything under the tab that is open, and nothing that only says the tab's name again. What is left out is
+  // still in the list, faintly, and can be looked at like the rest.
+  const cards = half ? half[3] : halves ? halves.flatMap((h) => h[3]) : SHELVES[shelf][1];
   const two = halves ? `<div class="tabs inner even scrolls" role="group" aria-label="${esc(SHELVES[shelf][0])}"><button id="hf-all" data-a="chart:${firstOn(shelf)}" aria-pressed="${!half}">All</button>${halves.map((h) => `<button id="hf-${h[0]}" data-a="chart:${h[2] || h[3][0]}" aria-pressed="${h === half}">${h[1]}</button>`).join('')}</div>` : '';
   // What is left out, and a way to have it back; and, on anything's own page, a way to leave it out.
   const set = w.data?.show?.[id], one = !d && !whole && shelf !== 'life' && id !== 'waste' ? `<div class="asides"><span>${inUse(w, id) ? 'Counted with the rest.' : moving(w, id) ? 'Left out, because you said so.' : 'Left out: nobody is making it or using it.'}</span><button ${cmd('showing', { k: id, on: !inUse(w, id) })}>${inUse(w, id) ? 'Leave it out' : 'Count it'}</button>${set != null ? `<button ${cmd('showing', { k: id, on: null })}>Decide for me</button>` : ''}</div>` : '';
-  const gone = off.length ? `<details id="left-out" class="left-out"><summary>Left out: ${off.length}</summary><p class="sub">Nobody is making these or using them, or you have put them aside.</p><div class="chips">${off.map((k) => `<button data-a="chart:${k}">${hasIcon(k) ? icon(k) + ' ' : ''}${esc(named(k)[0])}</button>`).join('')}</div></details>` : '';
   return `<div class="chart-top${at ? ' stick' : ''}"><h1>${!d && hasIcon(id) ? icon(id) + ' ' : ''}${esc(name)}</h1>${at ? rebalanceButton(w, at) : st ? `<span class="net ${st[1]}">${st[0]}</span>` : ''}</div><p class="sub">${at ? `<span class="net ${st[1]}">${st[0]}.</span> ` : ''}${esc(cap(note))}</p>${whole ? `<p class="verdict">${verdict(w, id)}</p>` : ''}${chart}
-  ${more}${shelves}${two}${low.length ? `<div class="chips lows"><span>Under the line:</span>${low.map((k) => `<button class="low" data-a="chart:${k}">${hasIcon(k) ? icon(k) + ' ' : ''}${esc(named(k)[0])}</button>`).join('')}</div>` : ''}
-  <div class="picks">${cards.filter(shown).map(pick).join('')}</div>${gone}${range}${one}${d ? groupPage(w, id, days) : storePage(w, id, days)}`;
+  ${more}${shelves}${two}
+  <div class="picks">${cards.map(pick).join('')}</div>${range}${one}${d ? groupPage(w, id, days) : storePage(w, id, days)}`;
 }

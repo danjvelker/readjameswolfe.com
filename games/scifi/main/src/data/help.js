@@ -32,6 +32,14 @@ export const HELP = [
   ['flights', 'Flights', [
     'To send out a shuttle or a mining rig, tap it in the hangar, press <b>Plan a flight</b>, choose who goes, and then choose where. Shuttles are slow, seat four and carry a lot. Rigs are fast, seat two and carry less. Or open Space, choose a place and let the flight deck pick the crew, or have the flight go every few days. The solar panels keep the lights on, but the reactor and engines burn star fuel, and the workshop and the smelter want ore. Landing parties bring back stranger things. The flight deck will go out by themselves if stores run very low, unless you tell them not to, under Policies.',
     'When a landing party arrives, everything stops and their story begins. The figure beside each choice is its chance of working. It depends on who is there and on what they brought, so choose both with some care in the hangar. You can also leave them to it.',
+    'If an engine will not start, there are three ways to get people back. Send another craft. Take the whole ship to them, which costs star fuel but nobody has to go outside. Or have them send a <b>distress signal</b>, and see who comes: somebody usually does, and sooner where more people live. They send it by themselves after eight hours. All of it is on the page of the craft.',
+  ]],
+  ['ruins', 'Digging', [
+    'On a good many worlds somebody used to live, and does not any more. A probe finds the signs of it. If there are any, the planet has a tab called <b>Ruins</b>.',
+    'Before anything else, the <b>Xenoarchaeology wing</b> has to be fitted out, and somebody has to devote themselves to it. Tap the dark room to begin. The people with the strongest leaning that way are listed under Devoted.',
+    'Then scan the ground. There are three scans, each slower and better than the last, and any of them can be done again. When one finds a place to dig, choose two to four people and send them down. They need nothing else. A place has a few layers: have one of them dug, or all.',
+    'What they bring back goes on the shelves, under <b>Finds</b>. Nothing tells you much by itself. Names and doings of the same people, put side by side, begin to make sense. A key stone says one thing in several ways, and opens up the language. Then the metalwork and the machines can be understood, and some of it can be built into the ship.',
+    'Very rarely, one of them is still there. Nobody can talk to them.',
   ]],
   ['tasks', 'Your tasks', [
     'Whatever you ask for goes on one list. The small button at the <b>top right</b> says how many are done, and opens it. A bright line has somebody on it. A yellow one cannot be done yet, and says what it is waiting for. It is passed over, and tried again every few minutes. Tap a line to go there.',
@@ -44,14 +52,16 @@ export const HELP = [
     'A green pulse on the map is a <b>signal</b>. It lasts for a few days, and something comes of it if a probe or a flight gets there.',
     'Places move. A flight costs less star fuel when a place is near, and the bar on its page shows when that is.',
     'The ship itself can move. Press <b>Orbit</b> on the page of a planet, and it goes into orbit there, for about 50 star fuel. That place is then half an hour away, and its station is always open. Near the star, scooping star fuel is quicker. Everybody has to be home first.',
+    'We are not alone. The lamps on the dark side of a planet are towns, and the lights going round it are ships. Tap <b>People</b>, on its page, to see who lives there, what is moored overhead and whom they are fighting. Their stations will trade. Otherwise they keep to themselves, apart from the radio.',
     'Zoom out past the edge of the system to see the stars near by, and drag to move about among them. Nothing is known of most of them. Tap one, and press <b>Scan this system</b>: the telescope is left on it for a day or two, and then you know what is there. It costs nothing, and does one star at a time.', 'Once a star has been scanned, the whole ship can go to it, for a good deal of star fuel, once everybody is aboard. It takes most of a day, and nothing can fly until it is over.',
   ]],
   ['hard', 'Settings', [
     'Under Settings you can make supplies last longer, disasters rarer and tempers longer, or the other way about, whenever you like. Without quest timers, only quests that have no time limit turn up.',
+    'The music can be turned down or off there too.',
   ]],
   ['data', 'The graphs', [
-    'Each tab under <b>Data</b> begins with everything of that kind at once: is there more coming in than going out? Below that are its parts, such as materials and meals, and then each thing by itself.',
-    'Whatever nobody makes or uses is left out, so that it does not drag the rest down. On its own page you can count it anyway, or leave out something that is counted.',
+    'Each tab under <b>Data</b> begins with everything of that kind at once: is there more coming in than going out? Below that is everything in it. The second row of tabs is for a part of it, such as only the materials or only the meals.',
+    'Whatever nobody makes or uses is faint in the list, and is not counted with the rest. On its own page you can count it anyway, or leave out something that is counted.',
     '<b>Custom</b> is yours, and there are three graphs in it. Put up to six things on each, of any kind: star fuel, all food, silver, morale. Each line is a share of its own highest point, so that they can be seen together, or each can have a graph to itself.',
   ]],
   ['growing', 'Growing up', [
@@ -67,7 +77,7 @@ export const HELP = [
     'Two groups have ideas of their own. The cargo crew are always working toward a kingdom, and the scientists do not think much of anybody else. See Cultures, under Crew.',
   ]],
   ['more', 'And the rest', [
-    'Quests are under Command as well. The main story moves at its own pace and never runs out of time. An emergency does.',
+    'Quests are under Command as well. The main story moves at its own pace and never runs out of time. An emergency does. Some quests need the whole ship to go somewhere, or the telescope to be turned on a star.',
     'The compendium, in this menu, explains every people, room, job, skill, world and machine, and how orbits work.',
   ]],
 ];

@@ -1,11 +1,11 @@
 // Who eats what. Most people eat whatever there is. Some eat no meat and some eat nothing else, the
 // sick eat more, and anybody who has had the same dinner all week starts to look at the good plates.
-import { OWN_DISH, DISHES } from '../data/products.js?v=da99e6ce42';
-import { loopOf } from './queue.js?v=da99e6ce42';
-import { use, CAPS } from './systems.js?v=da99e6ce42';
-import { worst } from './health.js?v=da99e6ce42';
-import { usage } from './settings.js?v=da99e6ce42';
-import { alive, chance } from './util.js?v=da99e6ce42';
+import { OWN_DISH, DISHES } from '../data/products.js?v=e953a77607';
+import { loopOf } from './queue.js?v=e953a77607';
+import { use, CAPS } from './systems.js?v=e953a77607';
+import { worst } from './health.js?v=e953a77607';
+import { usage } from './settings.js?v=e953a77607';
+import { alive, chance } from './util.js?v=e953a77607';
 
 export const DISH_IDS = Object.keys(DISHES);
 export const plates = (w) => DISH_IDS.reduce((s, k) => s + w.res[k], 0);

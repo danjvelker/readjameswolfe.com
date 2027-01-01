@@ -2,26 +2,26 @@
 // really happened aboard, offers answers that depend on who is available to carry them
 // out, and pays its consequences into the ordinary systems: moods, ties, loyalty, damage.
 // One at a time, about one a day. Left alone, the crew settle matters themselves.
-import { ROOM, unsealed } from './map.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { POLICIES } from '../data/policies.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { isClown } from './clown.js?v=da99e6ce42';
-import { skill } from './crew.js?v=da99e6ce42';
-import { setHazard, hurt, use } from './systems.js?v=da99e6ce42';
-import { onShift } from './decide.js?v=da99e6ce42';
-import { members, active } from './beliefs.js?v=da99e6ce42';
-import { arrest, CASE } from './security.js?v=da99e6ce42';
-import { precedent, DAY } from './strain.js?v=da99e6ce42';
-import { unmask } from './breaks.js?v=da99e6ce42';
-import { endParty } from './gatherings.js?v=da99e6ce42';
-import { FESTIVALS, minds } from '../data/festivals.js?v=da99e6ce42';
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { celebrate, refuseDay, said, hosts, minders } from './festivals.js?v=da99e6ce42';
-import { notice, expose } from './phenomena.js?v=da99e6ce42';
-import { WING, WANTS, VITAL } from '../data/wings.js?v=da99e6ce42';
-import { settleOmens, wingMembers, crewMembers, sideOf, leader, stage, downTools, wantOf } from './wings.js?v=da99e6ce42';
-import { show, clamp, chance, range, int, pick, log, think, remember, alive, byId, cap } from './util.js?v=da99e6ce42';
+import { ROOM, unsealed } from './map.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { POLICIES } from '../data/policies.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { isClown } from './clown.js?v=e953a77607';
+import { skill } from './crew.js?v=e953a77607';
+import { setHazard, hurt, use } from './systems.js?v=e953a77607';
+import { onShift } from './decide.js?v=e953a77607';
+import { members, active } from './beliefs.js?v=e953a77607';
+import { arrest, CASE } from './security.js?v=e953a77607';
+import { precedent, DAY } from './strain.js?v=e953a77607';
+import { unmask } from './breaks.js?v=e953a77607';
+import { endParty } from './gatherings.js?v=e953a77607';
+import { FESTIVALS, minds } from '../data/festivals.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { celebrate, refuseDay, said, hosts, minders } from './festivals.js?v=e953a77607';
+import { notice, expose } from './phenomena.js?v=e953a77607';
+import { WING, WANTS, VITAL } from '../data/wings.js?v=e953a77607';
+import { settleOmens, wingMembers, crewMembers, sideOf, leader, stage, downTools, wantOf } from './wings.js?v=e953a77607';
+import { show, clamp, chance, range, int, pick, log, think, remember, alive, byId, cap } from './util.js?v=e953a77607';
 
 const HOUR = 60, first = (c) => c.name.split(' ')[0];
 const fit = (c) => c.status === 'ok' && c.needs.health > 35;

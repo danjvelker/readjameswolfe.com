@@ -13,13 +13,13 @@ const corridors = [
   { x: 11, y: 60, w: 15, h: 2, wing: 'medical' }, { x: 4, y: 60, w: 7, h: 2, wing: 'sleep' },
   { x: 10, y: 40, w: 20, h: 2, wing: 'residential' }, { x: 8, y: 27, w: 2, h: 15, wing: 'orchard' },
   { x: 33, y: 8, w: 2, h: 28, wing: 'science' }, { x: 5, y: 75, w: 29, h: 2, wing: 'security' },
-  { x: 79, y: 40, w: 20, h: 2, wing: 'cargo' }, { x: 83, y: 57, w: 10, h: 2, wing: 'arcana' }, { x: 79, y: 69, w: 26, h: 2, wing: 'fabrication' },
+  { x: 79, y: 40, w: 20, h: 2, wing: 'cargo' }, { x: 83, y: 57, w: 10, h: 2, wing: 'arcana' }, { x: 79, y: 69, w: 26, h: 2, wing: 'fabrication' }, { x: 99, y: 40, w: 7, h: 2, wing: 'digs' },
 ];
 const wings = [
   { name: 'Bridge', x: 54, y: 12.6, color: '#e0c35a' }, { name: 'Hub', x: 54, y: 58, color: '#f3e9da' }, { name: 'Engines', x: 54, y: 103.4, color: '#f09a5c' }, { name: 'Hangar', x: 88, y: 105.4, color: '#8cc8e6' },
   { name: 'Medical', x: 17, y: 60.8, color: '#e9e4dc' }, { name: 'The Long Sleep', x: 7, y: 46, color: '#a8c8e8' }, { name: 'Bunks', x: 20, y: 40.8, color: '#f0a08c' }, { name: 'The Orchard', x: 9.5, y: 9.4, color: '#8fd0a0' },
   { name: 'Science', x: 27, y: 6, color: '#b79be6' }, { name: 'Signals', x: 71, y: 7.6, color: '#e0c35a' }, { name: 'Cargo', x: 91, y: 40.8, color: '#d9b98c' }, { name: 'The Circle', x: 99, y: 50.6, color: '#e79ad0' },
-  { name: 'Foundry', x: 92, y: 69.8, color: '#f2c48c' }, { name: 'Security', x: 16, y: 87, color: '#d8868c' },
+  { name: 'Foundry', x: 92, y: 69.8, color: '#f2c48c' }, { name: 'Digs', x: 102.5, y: 40.8, color: '#d8b98a' }, { name: 'Security', x: 16, y: 87, color: '#d8868c' },
 ];
 // The parts of the station. Those that begin behind a door are named in `sealed`, below.
 const areas = {
@@ -27,7 +27,7 @@ const areas = {
   lifesupport: { name: 'Life Support', rooms: ['hydroponics', 'foodproc', 'water', 'waste'] }, engineering: { name: 'Engineering', rooms: ['reactor', 'engine', 'workshop', 'storage'] }, hangar: { name: 'the Hangar', rooms: ['hangar'] },
   medical: { name: 'the Medical wing', rooms: ['medbay', 'medlab'] }, residential: { name: 'the Bunk wing', rooms: ['quartersB', 'recreation'] }, signals: { name: 'the Signals wing', rooms: ['comms', 'observation'] },
   science: { name: 'the Science wing', rooms: ['genlab', 'xenolab', 'archive'] }, security: { name: 'the Security wing', rooms: ['ops', 'security', 'brig', 'armory'] }, cargo: { name: 'the Cargo wing', rooms: ['cargo', 'loading'] },
-  arcana: { name: 'the Circle’s wing', rooms: ['thaumic'] }, fabrication: { name: 'the Foundry wing', rooms: ['foundry', 'androids'] }, orchard: { name: 'the Orchard', rooms: ['hydroponics2'] }, sleep: { name: 'the Long Sleep', rooms: ['cryo'] },
+  arcana: { name: 'the Circle’s wing', rooms: ['thaumic'] }, fabrication: { name: 'the Foundry wing', rooms: ['foundry', 'androids'] }, orchard: { name: 'the Orchard', rooms: ['hydroponics2'] }, sleep: { name: 'the Long Sleep', rooms: ['cryo'] }, digs: { name: 'the Xenoarchaeology wing', rooms: ['xenoarch'] },
 };
 const sealed = ['medical', 'residential', 'signals', 'science', 'security', 'cargo', 'arcana', 'fabrication', 'orchard', 'sleep'];
 const bells = [[41, 5, 101], [51, 6, 101], [62, 5, 101]];
@@ -73,6 +73,8 @@ const rooms = [
   ['foundry', 'The Foundry', 'engineering', 'engineering', 83, 61, 11, 7, [[87, 68, 'h']], 46, 'hazard', 'smelter 1 0, crucible 4 0, stamper 7 0, bench 2 5', 'ore 9 5, ore 5 5, gascyl 10 0, barrel 0 6', 'The last pour is still in the mould. It is a door.'],
   ['androids', 'Robotics Laboratory', 'engineering', 'engineering', 95, 72, 11, 9, [[99, 71, 'h']], 24, 'lab', 'cradle 0 0, cradle 2 0, arm 5 2, console 7 0, bench 1 5', 'server 9 0, robot 0 6, toolcart 4 8, coil 7 7, gascyl 2 8', 'The cradles are the right size for people. It says so, on a small sign, as if somebody had asked.', { cut: [0, 0, 2, 2] }],
   ['hydroponics2', 'The Orchard', 'provisions', 'food', 2, 12, 14, 14, [[8, 26, 'h']], 80, 'moss', 'tray 4 2, tray 8 2, tray 2 5, tray 6 5, tray 10 5, tray 2 8, tray 6 8, tray 10 8, tray 5 11, tray 8 11', 'tree 12 6, bush 3 3, bush 10 3, bush 5 5, bush 9 5, bush 1 7, fern 5 8, fern 9 8, creeper 4 4, creeper 7 4, creeper 3 7, creeper 8 7, creeper 11 7, creeper 4 10, creeper 10 10', 'It froze on a spring morning. It is all still in flower.', 'round', 'hydroponics'],
+  // Past the end of the Cargo passage.
+  ['xenoarch', 'Xenoarchaeology', 'science', 'science', 99, 43, 10, 8, [[102, 42, 'h']], 26, 'concrete', 'assayer 0 0, crucible 7 0, sifter 4 3, pedestal 1 4, pedestal 8 3, pedestal 8 6, bench 4 6', 'relic 8 5, dig 0 6, cabinet 2 0, cabinet 0 3, boxes 9 7, boxes 9 2, globe 3 7', 'Nineteen crates, packed for posting. The address on them is here.', null, null, true],
 ];
 
 export default {

@@ -1,9 +1,9 @@
 // Why the reactor is as it is: how fast its stability is moving, and everything that is holding it back, each with
 // the thing to see to. Some of it is not in the Reactor Room at all: the radiators are outside.
-import { EQUIP_SPOTS, ROOM, OUTSIDE } from './map.js?v=da99e6ce42';
-import { equipName, CAPS } from './systems.js?v=da99e6ce42';
-import { soundness } from './outside.js?v=da99e6ce42';
-import { clamp, log } from './util.js?v=da99e6ce42';
+import { EQUIP_SPOTS, ROOM, OUTSIDE } from './map.js?v=e953a77607';
+import { equipName, CAPS } from './systems.js?v=e953a77607';
+import { soundness } from './outside.js?v=e953a77607';
+import { clamp, log } from './util.js?v=e953a77607';
 
 export const WATCHED = 80, BLIND = 25; // points of supervision lost in a day, and where it begins to matter
 export const coreOf = (w) => w.equip[ROOM.reactor.equip.find((e) => e.type === 'core' || e.type === 'greatcore').id];

@@ -1,22 +1,22 @@
 // Draws the ship. Reads the world; never changes it.
-import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=da99e6ce42';
-import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable } from '../sim/map.js?v=da99e6ce42';
-import { WINGS_SHUT } from '../data/restore.js?v=da99e6ce42';
-import { active, share } from '../sim/restore.js?v=da99e6ce42';
-import { DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
-import { craftData } from '../sim/missions.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=da99e6ce42';
-import { cropSprite } from './art.js?v=da99e6ce42';
-import { drawShip } from './tiles.js?v=da99e6ce42';
-import { S } from './brush.js?v=da99e6ce42';
-import { createShows, flightPose, parkedAngle } from './shows.js?v=da99e6ce42';
-import { sceneStep } from '../sim/scenes.js?v=da99e6ce42';
-import { equipName } from '../sim/systems.js?v=da99e6ce42';
-import { areaOf } from '../sim/troubles.js?v=da99e6ce42';
-import { wingShape, trim } from './wingshape.js?v=da99e6ce42';
-import { createBackdrop } from './backdrop.js?v=da99e6ce42';
-import { createFloaters } from './floaters.js?v=da99e6ce42';
+import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=e953a77607';
+import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable, closed as closedOf } from '../sim/map.js?v=e953a77607';
+import { PROJECTS } from '../sim/restore.js?v=e953a77607';
+import { active, share } from '../sim/restore.js?v=e953a77607';
+import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
+import { craftData } from '../sim/missions.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=e953a77607';
+import { cropSprite } from './art.js?v=e953a77607';
+import { drawShip } from './tiles.js?v=e953a77607';
+import { S } from './brush.js?v=e953a77607';
+import { createShows, flightPose, parkedAngle } from './shows.js?v=e953a77607';
+import { sceneStep } from '../sim/scenes.js?v=e953a77607';
+import { equipName } from '../sim/systems.js?v=e953a77607';
+import { areaOf } from '../sim/troubles.js?v=e953a77607';
+import { wingShape, trim } from './wingshape.js?v=e953a77607';
+import { createBackdrop } from './backdrop.js?v=e953a77607';
+import { createFloaters } from './floaters.js?v=e953a77607';
 
 const U = S / 16; // crew, bubbles and creatures are designed on a 16-pixel tile
 
@@ -32,23 +32,23 @@ export function createRenderer(canvas, light = false) {
   // Where it meets the part with people in it there is a shut door, with stripes on it.
   let veil = null, doorsShut = [];
   function cover(w) {
-    const key = SHIP.id + w.sealed.join() + '|' + (w.frozen || []).join(); if (veil?.key === key) return veil; const k = 8, c = document.createElement('canvas'); c.width = MAP_W * k; c.height = MAP_H * k; const x = c.getContext('2d'); x.lineJoin = 'round'; doorsShut = [];
+    const gone = closedOf(w), key = SHIP.id + gone.join() + '|' + (w.frozen || []).join(); if (veil?.key === key) return veil; const k = 8, c = document.createElement('canvas'); c.width = MAP_W * k; c.height = MAP_H * k; const x = c.getContext('2d'); x.lineJoin = 'round'; doorsShut = [];
     // The rooms, passages and pieces of the ring that `mine` says yes to, as one shape.
     const shape = (rooms, mine) => {
       const p = new Path2D(), q = SHIP.ring; for (const r of rooms) { const o = SHIP.outlines?.[r] || trim(ROOM[r]), { x: X, y: Y, w: W2, h: H2 } = ROOM[r]; if (o) { for (let i = 0; i < o.length; i += 2) p[i ? 'lineTo' : 'moveTo'](o[i] * k, o[i + 1] * k); p.closePath(); } else p.rect(X * k, Y * k, W2 * k, H2 * k); }
-      for (const h of CORRIDORS) if (mine(h.wing)) p.rect(h.x * k, h.y * k, h.w * k, h.h * k); const arcs = [[q.from, q.wing], ...q.parts]; for (const [i, [from, wing]] of arcs.entries()) if (mine(wing)) { const a = from * Math.PI / 180, b = (arcs[i + 1]?.[0] ?? q.to) * Math.PI / 180; p.moveTo((q.x + Math.cos(a) * q.outer) * k, (q.y + Math.sin(a) * q.outer) * k); p.arc(q.x * k, q.y * k, q.outer * k, a, b); p.arc(q.x * k, q.y * k, q.inner * k, b, a, true); p.closePath(); } return p;
+      for (const h of CORRIDORS) if (mine(h.wing)) p.rect(h.x * k, h.y * k, h.w * k, h.h * k); const arcs = q ? [[q.from, q.wing], ...q.parts] : []; for (const [i, [from, wing]] of arcs.entries()) if (mine(wing)) { const a = from * Math.PI / 180, b = (arcs[i + 1]?.[0] ?? q.to) * Math.PI / 180; p.moveTo((q.x + Math.cos(a) * q.outer) * k, (q.y + Math.sin(a) * q.outer) * k); p.arc(q.x * k, q.y * k, q.outer * k, a, b); p.arc(q.x * k, q.y * k, q.inner * k, b, a, true); p.closePath(); } return p;
     };
     x.lineJoin = 'miter';
     // All of them go on one sheet, which is laid over the ship once: where two of them meet, it is no darker than anywhere else.
-    if (w.sealed.length) {
-      const p = shape(w.sealed.flatMap((id) => AREAS[id].rooms), (wing) => w.sealed.includes(wing));
+    if (gone.length) {
+      const p = shape(gone.flatMap((id) => AREAS[id].rooms), (wing) => gone.includes(wing));
       const one = document.createElement('canvas'); one.width = c.width; one.height = c.height; const y = one.getContext('2d'); y.lineJoin = 'miter'; y.lineWidth = 2 * k; y.fillStyle = y.strokeStyle = '#07040d'; y.fill(p); y.stroke(p); y.globalCompositeOperation = 'source-atop';
       // There is no air in any of them, and there are a few stars to be seen through the holes.
       for (let i = 0; i < 900; i++) { y.fillStyle = i % 5 ? '#ffffff50' : '#cfe4ffa0'; y.fillRect(rnd(i, 12.9898) * c.width, rnd(i, 78.233) * c.height, 1, 1); }
       x.globalAlpha = 0.88; x.drawImage(one, 0, 0);
     }
     // Whatever is open is cut out of the dark again, with its own half of every wall: the edge follows the walls, and nothing falls across a passage that people use.
-    if (w.sealed.length) { const dark = new Set(w.sealed.flatMap((id) => AREAS[id].rooms)), p = shape(ROOMS.map((r) => r.id).filter((r) => !dark.has(r)), (wing) => !wing || !w.sealed.includes(wing)); x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out'; x.lineWidth = k; x.fill(p); x.stroke(p); x.restore(); }
+    if (gone.length) { const dark = new Set(gone.flatMap((id) => AREAS[id].rooms)), p = shape(ROOMS.map((r) => r.id).filter((r) => !dark.has(r)), (wing) => !wing || !gone.includes(wing)); x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out'; x.lineWidth = k; x.fill(p); x.stroke(p); x.restore(); }
     // A room that has been found frozen can be seen into, through ice, thickest along the walls.
     for (const id of w.frozen || []) {
       const o = trim(ROOM[id]), { x: X, y: Y, w: W2, h: H2 } = ROOM[id], p = new Path2D(); if (o) { for (let i = 0; i < o.length; i += 2) p[i ? 'lineTo' : 'moveTo'](o[i] * k, o[i + 1] * k); p.closePath(); } else p.rect(X * k, Y * k, W2 * k, H2 * k);
@@ -64,12 +64,12 @@ export function createRenderer(canvas, light = false) {
     }
     for (const { h, flat, d, own, line } of ends.values()) {
       // Where a passage opens off the ring, the door follows the curve of the ring.
-      const q = SHIP.ring, R = q.outer + 0.3, across = flat ? h.y + h.h / 2 - q.y : h.x + h.w / 2 - q.x, along = Math.sqrt(Math.max(0, R * R - across * across)) * -d, on = (flat ? q.x : q.y) + along; // out of the passage is towards the ring, so this is the near side of it
+      const q = SHIP.ring, R = q ? q.outer + 0.3 : 0, across = !q ? 0 : flat ? h.y + h.h / 2 - q.y : h.x + h.w / 2 - q.x, along = Math.sqrt(Math.max(0, R * R - across * across)) * -d, on = q ? (flat ? q.x : q.y) + along : Infinity; // out of the passage is towards the ring, so this is the near side of it
       if (Math.abs(on - line) < 3) { const a = flat ? Math.atan2(across, along) : Math.atan2(along, across); doorsShut.push({ x: q.x + Math.cos(a) * R, y: q.y + Math.sin(a) * R, len: Math.min(4.5, (flat ? h.h : h.w) / Math.abs(flat ? Math.cos(a) : Math.sin(a)) + 0.3), turn: a + Math.PI / 2 }); continue; }
       doorsShut.push(flat ? { x: line - d * 0.2, y: h.y + h.h / 2, len: h.h, turn: Math.PI / 2 } : { x: h.x + h.w / 2, y: line - d * 0.2, len: h.w, turn: 0 });
       if (own) { const far = 2.5; x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out'; if (flat) x.fillRect((d > 0 ? line : line - far) * k, (h.y - 0.5) * k, far * k, (h.h + 1) * k); else x.fillRect((h.x - 0.5) * k, (d > 0 ? line : line - far) * k, (h.w + 1) * k, far * k); x.restore(); } // the doorway itself is in the light
     }
-    if (ringed) { const q = SHIP.ring, arcs = [[q.from, q.wing], ...q.parts]; arcs.forEach(([from, wing], i) => { if (i && shutHall(wing) !== shutHall(arcs[i - 1][1])) { const a = from * Math.PI / 180, m = (q.inner + q.outer) / 2; doorsShut.push({ x: q.x + Math.cos(a) * m, y: q.y + Math.sin(a) * m, len: q.outer - q.inner, turn: a }); } }); }
+    if (ringed && SHIP.ring) { const q = SHIP.ring, arcs = [[q.from, q.wing], ...q.parts]; arcs.forEach(([from, wing], i) => { if (i && shutHall(wing) !== shutHall(arcs[i - 1][1])) { const a = from * Math.PI / 180, m = (q.inner + q.outer) / 2; doorsShut.push({ x: q.x + Math.cos(a) * m, y: q.y + Math.sin(a) * m, len: q.outer - q.inner, turn: a }); } }); }
     return (veil = { key, c });
   }
   function shutWings(w, now) {
@@ -147,7 +147,7 @@ export function createRenderer(canvas, light = false) {
     drawShip(g, s, ox, oy, canvas.width, canvas.height, light);
     g.setTransform(s, 0, 0, s, ox, oy); g.imageSmoothingEnabled = s < 1;
     const close = cam.z > 9 && !light;
-    flames(w, now); if (w.sealed?.length || w.frozen?.length) shutWings(w, now);
+    flames(w, now); if (closedOf(w).length || w.frozen?.length) shutWings(w, now);
     for (const e of EQUIP_SPOTS) {
       if (!seen(e) || (e.room && shut(e.room))) continue; const q = w.equip[e.id], X = e.x * S, Y = e.y * S;
       if (e.type === 'tray') g.drawImage(cropSprite(e.id % 4, Math.min(5, Math.floor(q.growth / 18)), q.health < 40 ? 1 : 0), X - 4, Y - 20);
@@ -327,10 +327,10 @@ export function createRenderer(canvas, light = false) {
     const { rooms: hot, wings: whole } = needy(w);
     g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle';
     const put = (text, x, y, col, px, tag) => { px *= dpr; g.font = `${px}px "Jersey 15", monospace`; const m = g.measureText(text).width, Y = canvas.height / 2 + (y - cam.y) * cam.z * dpr; const X = canvas.width / 2 + (x - cam.x) * cam.z * dpr; if (Y < -20 || Y > canvas.height + 20) return; g.fillStyle = '#120b15d8'; g.fillRect(X - m / 2 - 5 * dpr, Y - px * 0.55, m + 10 * dpr, px * 1.1); g.fillStyle = col; g.fillText(text, X, Y + dpr * 0.5); if (tag) { const u = (4 + Math.sin(now / 260) * 1.3) * dpr; g.fillStyle = `rgb(${AURA[tag]})`; g.fillRect(X - m / 2 - 12 * dpr - u, Y - u, u * 2, u * 2); } };
-    const closed = w.sealed || [], over = (n) => closed.some((k) => shapeOf(k).has(Math.floor(n.x), Math.floor(n.y + 0.5)) || Math.hypot(shapeOf(k).mid.x - n.x, shapeOf(k).mid.y - n.y) < 7 || AREAS[k].rooms.some((r) => n.x > ROOM[r].x - 2 && n.x < ROOM[r].x + ROOM[r].w + 2 && n.y > ROOM[r].y - 6 && n.y < ROOM[r].y + ROOM[r].h + 6));
+    const closed = closedOf(w), over = (n) => closed.some((k) => shapeOf(k).has(Math.floor(n.x), Math.floor(n.y + 0.5)) || Math.hypot(shapeOf(k).mid.x - n.x, shapeOf(k).mid.y - n.y) < 7 || AREAS[k].rooms.some((r) => n.x > ROOM[r].x - 2 && n.x < ROOM[r].x + ROOM[r].w + 2 && n.y > ROOM[r].y - 6 && n.y < ROOM[r].y + ROOM[r].h + 6));
     const signs = [...new Set([...Object.keys(whole), ...(sel?.type === 'wing' && !closed.includes(sel.id) ? [sel.id] : [])])];
     for (const id of closed) {
-      const a = active(w, id), { mid } = shapeOf(id), px = Math.max(13, Math.min(19, cam.z * 1.6)), on = sel?.type === 'wing' && sel.id === id; put(WINGS_SHUT[id].name.replace(/^The /, '').replace(/ wing$/, ''), mid.x, mid.y, on ? '#ffe08a' : a ? '#e6c86a' : '#a596ae', px, null, true);
+      const a = active(w, id), { mid } = shapeOf(id), px = Math.max(13, Math.min(19, cam.z * 1.6)), on = sel?.type === 'wing' && sel.id === id; put(PROJECTS[id].name.replace(/^The /, '').replace(/ wing$/, ''), mid.x, mid.y, on ? '#ffe08a' : a ? '#e6c86a' : '#a596ae', px, null, true);
       if (a) { const X = canvas.width / 2 + (mid.x - cam.x) * cam.z * dpr, Y = canvas.height / 2 + (mid.y - cam.y) * cam.z * dpr + px * 0.8 * dpr, wide = 46 * dpr; g.fillStyle = '#120b15'; g.fillRect(X - wide / 2 - dpr, Y - dpr, wide + 2 * dpr, 7 * dpr); g.fillStyle = '#4a3654'; g.fillRect(X - wide / 2, Y, wide, 5 * dpr); g.fillStyle = '#e6c86a'; g.fillRect(X - wide / 2, Y, wide * share(a), 5 * dpr); }
     }
     if (cam.z < 9.5) for (const n of WINGS) if (!over(n) && !signs.some((k) => shapeOf(k).has(Math.floor(n.x), Math.floor(n.y + 0.5)) || Math.hypot(shapeOf(k).mid.x - n.x, shapeOf(k).mid.y - n.y) < 7)) put(n.name, n.x, n.y, n.color, Math.max(14, Math.min(20, cam.z * 2.4)));
@@ -360,7 +360,7 @@ export function createRenderer(canvas, light = false) {
     const x = Math.floor(q.x), y = Math.floor(q.y);
     if (x < 0 || y < 0 || x >= MAP_W || y >= MAP_H) return null;
     const id = roomIdAt(x, y) || doorAt.get(idx(x, y));
-    if (w.sealed?.length) { const hall = wingAt.get(idx(x, y)), area = id && shut(id) ? w.sealed.find((k) => AREAS[k].rooms.includes(id)) : hall && shutHall(hall) ? hall : null; if (area) return { type: 'wing', id: area }; }
+    if (closedOf(w).length) { const hall = wingAt.get(idx(x, y)), area = id && shut(id) ? closedOf(w).find((k) => AREAS[k].rooms.includes(id)) : hall && shutHall(hall) ? hall : null; if (area) return { type: 'wing', id: area }; }
     // Somewhere in a wing with a trouble in it: the first tap is for the wing, and the next for the room.
     const whole = needy(w).wings, wing = Object.keys(whole).find((k) => (id ? AREAS[k].rooms.includes(id) : shapeOf(k).has(x, y))); if (wing && !(id && sel && (sel.type === 'wing' ? sel.id === wing : sel.type === 'room' && AREAS[wing].rooms.includes(sel.id)))) return { type: 'wing', id: wing };
     return id ? { type: 'room', id } : null;

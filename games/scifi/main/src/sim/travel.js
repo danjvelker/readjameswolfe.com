@@ -5,22 +5,23 @@
 // the ship goes. If the reactor falters the count is held, and goes on from where it was.
 //   w.spool = { to, t, need, done, why } while it gets ready: how many hours, how many are done, and what it is held up by
 //   w.system: which one the ship is at   w.jump = { to, t, until } while it is between two of them
-import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=da99e6ce42';
-import { SCALE } from '../data/ship.js?v=da99e6ce42';
-import { FIRST_ROTA } from '../data/products.js?v=da99e6ce42';
-import { isOut } from './outside.js?v=da99e6ce42';
-import { use } from './systems.js?v=da99e6ce42';
-import { slower, thirstier } from './capacity.js?v=da99e6ce42';
-import { lookAhead } from './probes.js?v=da99e6ce42';
-import { scanned, learn } from './scans.js?v=da99e6ce42';
-import { note, openJobs, finish } from './jobs.js?v=da99e6ce42';
-import { holding, orbitState } from './orbit.js?v=da99e6ce42';
-import { notice, expose } from './phenomena.js?v=da99e6ce42';
-import { alive, chance, clamp, log, think } from './util.js?v=da99e6ce42';
+import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=e953a77607';
+import { SCALE } from '../data/ship.js?v=e953a77607';
+import { FIRST_ROTA } from '../data/products.js?v=e953a77607';
+import { isOut } from './outside.js?v=e953a77607';
+import { use } from './systems.js?v=e953a77607';
+import { slower, thirstier } from './capacity.js?v=e953a77607';
+import { factor } from './boons.js?v=e953a77607';
+import { lookAhead } from './probes.js?v=e953a77607';
+import { scanned, learn } from './scans.js?v=e953a77607';
+import { note, openJobs, finish } from './jobs.js?v=e953a77607';
+import { holding, orbitState } from './orbit.js?v=e953a77607';
+import { notice, expose } from './phenomena.js?v=e953a77607';
+import { alive, chance, clamp, log, think } from './util.js?v=e953a77607';
 
 const HOUR = 60;
 export const travelState = () => ({ system: 'theta', jump: null, spool: null, rotas: {}, visited: ['theta'] });
-const tens = (n) => Math.round(n / 10) * 10, fuelTo = (w, to) => (130 + 46 * lightYears(w.system, to)) * SCALE, hoursTo = (w, to) => 9 + 2 * lightYears(w.system, to);
+const tens = (n) => Math.round(n / 10) * 10, fuelTo = (w, to) => (130 + 46 * lightYears(w.system, to)) * SCALE * factor(w, 'jump'), hoursTo = (w, to) => 9 + 2 * lightYears(w.system, to);
 export const jumpFuel = (w, to) => tens(thirstier(w, fuelTo(w, to))), jumpHours = (w, to) => slower(w, hoursTo(w, to));
 export const jumpBest = (w, to) => ({ fuel: tens(fuelTo(w, to)), hours: Math.round(hoursTo(w, to)) }); // with every engine and coil in order
 export const nameOf = (id) => SYSTEMS[id].star.name.replace(/^The /, 'the ');

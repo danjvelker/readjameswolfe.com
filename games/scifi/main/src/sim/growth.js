@@ -4,10 +4,10 @@
 //   tally    minutes of practice at each skill since their last level
 //   bent     what they seem likely to become, while they have no calling yet
 //   mentor   whom you have asked an apprentice to follow, if you have
-import { RARITIES, RARITY_IDS, STEP, TOP, ROLE, YOUNG, TEENS, HELP } from '../data/ranks.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { ROOM, shut, stead } from './map.js?v=da99e6ce42';
-import { clamp, log, think, remember, weighted, alive, byId } from './util.js?v=da99e6ce42';
+import { RARITIES, RARITY_IDS, STEP, TOP, ROLE, YOUNG, TEENS, HELP } from '../data/ranks.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { ROOM, shut, stead } from './map.js?v=e953a77607';
+import { clamp, log, think, remember, weighted, alive, byId } from './util.js?v=e953a77607';
 
 const rarity = (c) => RARITIES[c.rarity] || RARITIES.common;
 export const rollRarity = (w, floor = 0) => weighted(w, RARITY_IDS.slice(floor), (k) => RARITIES[k].weight);

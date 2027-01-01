@@ -3,23 +3,26 @@
 //   dark    0 to 100: how far the place has got away from everybody (see dark.js)
 //   active  [{ id, stage, done, paid, wait, t }]   built, opened: ids, in the order that they were done
 //   deeds   { id: when }                           sleepers: who is still in the drawers
-// What there is to do is in data/restore.js. None of this exists on a ship that began whole.
-import { note, finish, made } from './jobs.js?v=da99e6ce42';
-import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS } from '../data/restore.js?v=da99e6ce42';
-import { SHIP, AREAS } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { TRADES, GRADES } from '../data/practice.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, board, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=da99e6ce42';
-import { use, add, setHazard } from './systems.js?v=da99e6ce42';
-import { replant } from './work.js?v=da99e6ce42';
-import { stow } from './stores.js?v=da99e6ce42';
-import { grade, bestAt } from './practice.js?v=da99e6ce42';
-import { notice } from './phenomena.js?v=da99e6ce42';
-import { woe } from './settings.js?v=da99e6ce42';
-import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=da99e6ce42';
+// What there is to do is in data/restore.js. None of this exists on a ship that began whole, except that two sorts of
+// work are the same on any ship, and are kept in `w.digs`: fitting out the Xenoarchaeology wing, and what comes of it.
+import { note, finish, made } from './jobs.js?v=e953a77607';
+import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS } from '../data/restore.js?v=e953a77607';
+import { WING as DIGS, OLD_WORKS, ANCIENTS, STEPS } from '../data/ancients.js?v=e953a77607';
+import { openLab, knows } from './digs.js?v=e953a77607';
+import { SHIP, AREAS } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { TRADES, GRADES } from '../data/practice.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, board, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=e953a77607';
+import { use, add, setHazard } from './systems.js?v=e953a77607';
+import { replant } from './work.js?v=e953a77607';
+import { stow } from './stores.js?v=e953a77607';
+import { grade, bestAt } from './practice.js?v=e953a77607';
+import { notice } from './phenomena.js?v=e953a77607';
+import { woe } from './settings.js?v=e953a77607';
+import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=e953a77607';
 
 const EYES_ = ['Scavenging', 'Mechanical Engineering', 'Electrical Engineering'], lower = (s) => s.replace(/^The /, 'the ');
 export const PROJECTS = {};
@@ -28,9 +31,14 @@ for (const k in WRECKS) PROJECTS[k] = { id: k, kind: 'craft', room: 'hangar', ..
 for (const k in UPGRADES) PROJECTS[k] = { id: k, kind: 'upgrade', ...UPGRADES[k] };
 const THAW = ['Life Support Engineering', 'Mechanical Engineering', 'Observation', 'Endurance'];
 for (const k in FROZEN) PROJECTS['thaw-' + k] = { id: 'thaw-' + k, kind: 'thaw', room: k, needs: [], say: FROZEN[k].say, gives: ['One more room, just as it was left'], stages: [['Warm the door', 'A lamp on each hinge, and nobody is to lean on it.', 1, { parts: 4 }, THAW], ['Let it thaw', 'One degree an hour. Somebody has to sit there and mop.', 2, {}, THAW, { hands: 2 }]] };
+PROJECTS.digs = { id: 'digs', kind: 'annex', ...DIGS }; for (const k in OLD_WORKS) PROJECTS[k] = { id: k, kind: 'ancient', ...OLD_WORKS[k] };
+export const ours = (id) => ['annex', 'ancient'].includes(PROJECTS[id].kind), works = (w) => [...(w.restore?.active || []), ...w.digs.works]; // everything that is under way
 export const frozen = (w, id) => !!w.frozen?.includes(id);
 export const nameOf = (w, id) => { const p = PROJECTS[id]; return p.kind === 'craft' ? cap(w.craft[p.craft].name) : p.kind === 'thaw' ? ROOM[p.room].name : p.name; };
-export const titleOf = (w, id) => { const p = PROJECTS[id], n = lower(nameOf(w, id)); return p.kind === 'wing' ? `Opening ${/^the /.test(n) ? n : 'the ' + n}` : p.kind === 'craft' ? `Rebuilding ${n}` : p.kind === 'thaw' ? `Thawing the ${n}` : p.final ? n : n.replace(/^[A-Z]/, (x) => x.toLowerCase()); };
+export const titleOf = (w, id) => { const p = PROJECTS[id], n = lower(nameOf(w, id)); return p.kind === 'annex' ? `Fitting out the ${n.replace(/^x/, 'X')}` : p.kind === 'wing' ? `Opening ${/^the /.test(n) ? n : 'the ' + n}` : p.kind === 'craft' ? `Rebuilding ${n}` : p.kind === 'thaw' ? `Thawing the ${n}` : p.final ? n : n.replace(/^[A-Z]/, (x) => x.toLowerCase()); };
+
+// Whatever they are made of has to be something that we can make, or keep.
+for (const k in OLD_WORKS) PROJECTS[k].needs = [...PROJECTS[k].needs, ...[...new Set(PROJECTS[k].stages.flatMap((s) => Object.keys(s[3])).filter((r) => LOCKED.includes(r)).map((r) => Object.keys(UPGRADES).find((u) => UPGRADES[u].unlock?.includes(r))))].map((u) => ['built', u])];
 
 // Which piece of work would let something be made, or kept: { id, wing }, or null.
 export const keyTo = (item) => { const id = Object.keys(WITH_WING).find((k) => WITH_WING[k].includes(item)) || Object.keys(PROJECTS).find((k) => PROJECTS[k].unlock?.includes(item)); return id ? PROJECTS[id] : null; };
@@ -58,21 +66,21 @@ export function settleIn(w) {
 }
 
 // --- what can be begun ------------------------------------------------------------------------------
-export const active = (w, id) => w.restore.active.find((a) => a.id === id);
-export const done = (w, id) => w.restore.built.includes(id) || w.restore.opened.includes(id);
-const met = { open: (w, k) => !w.sealed.includes(k), built: (w, k) => done(w, k), wings: (w, n) => w.restore.opened.length >= n, crew: (w, n) => alive(w).length >= n, grade: (w, k, n) => { const c = bestAt(w, k); return !!c && grade(c.prac[k] || 0) >= n; } };
-const SAID = { open: (w, k) => `The ${WINGS_SHUT[k].name.replace(/^The /, '')} has to be open.`, built: (w, k) => (PROJECTS[k].kind === 'craft' ? `${nameOf(w, k)} comes first.` : `It needs ${lower(PROJECTS[k].name).replace(/^[A-Z]/, (x) => x.toLowerCase())} first.`), wings: (w, n) => `${n === 10 ? 'All ten wings have' : n === 1 ? 'One wing has' : `${n} wings have`} to be open.`, crew: (w, n) => `There have to be ${n} people aboard.`, grade: (w, k, n) => `Somebody has to be ${GRADES[n][0] === 'Expert' ? 'an expert' : GRADES[n][0].toLowerCase()} at it: ${lower(TRADES[k].name).replace(/^[A-Z]/, (x) => x.toLowerCase())}.` };
+export const active = (w, id) => works(w).find((a) => a.id === id);
+export const done = (w, id) => (id === 'digs' ? !w.unfit.length : ours(id) ? w.digs.built.includes(id) : !!w.restore && (w.restore.built.includes(id) || w.restore.opened.includes(id)));
+const met = { learned: (w, of, k) => knows(w, of, k), open: (w, k) => !w.sealed?.includes(k), built: (w, k) => done(w, k), wings: (w, n) => w.restore.opened.length >= n, crew: (w, n) => alive(w).length >= n, grade: (w, k, n) => { const c = bestAt(w, k); return !!c && grade(c.prac[k] || 0) >= n; } };
+const SAID = { learned: (w, of, k) => `First, of ${lower(ANCIENTS[of].name)}: ${STEPS[k].name.toLowerCase()}.`, open: (w, k) => `The ${WINGS_SHUT[k].name.replace(/^The /, '')} has to be open.`, built: (w, k) => (PROJECTS[k].kind === 'craft' ? `${nameOf(w, k)} comes first.` : `It needs ${lower(PROJECTS[k].name).replace(/^[A-Z]/, (x) => x.toLowerCase())} first.`), wings: (w, n) => `${n === 10 ? 'All ten wings have' : n === 1 ? 'One wing has' : `${n} wings have`} to be open.`, crew: (w, n) => `There have to be ${n} people aboard.`, grade: (w, k, n) => `Somebody has to be ${GRADES[n][0] === 'Expert' ? 'an expert' : GRADES[n][0].toLowerCase()} at it: ${lower(TRADES[k].name).replace(/^[A-Z]/, (x) => x.toLowerCase())}.` };
 // [{ text, ok }]
-export const needsOf = (w, id) => PROJECTS[id].needs.map(([k, ...a]) => ({ text: SAID[k](w, ...a), ok: met[k](w, ...a) }));
-export const room = (w, kind) => (kind === 'wing' ? 1 + (w.restore.opened.includes('security') ? 1 : 0) : 2) - w.restore.active.filter((a) => PROJECTS[a.id].kind !== 'thaw' && (PROJECTS[a.id].kind === 'wing') === (kind === 'wing')).length;
-export const whyNot = (w, id) => (done(w, id) ? 'It is done.' : active(w, id) ? 'It has been begun.' : PROJECTS[id].kind === 'thaw' ? (frozen(w, PROJECTS[id].room) ? null : 'It is not frozen.') : needsOf(w, id).find((n) => !n.ok)?.text || (PROJECTS[id].room && frozen(w, PROJECTS[id].room) ? `The ${ROOM[PROJECTS[id].room].name} is still frozen shut.` : room(w, PROJECTS[id].kind) < 1 ? (PROJECTS[id].kind === 'wing' ? 'There are only hands for one door at a time.' : 'Two jobs like this are being done already.') : null));
+export const needsOf = (w, id) => PROJECTS[id].needs.filter(([k]) => w.restore || !['open', 'built'].includes(k)).map(([k, ...a]) => ({ text: SAID[k](w, ...a), ok: met[k](w, ...a) }));
+export const room = (w, kind) => (kind === 'annex' ? 1 : kind === 'ancient' ? 2 - w.digs.works.filter((a) => a.id !== 'digs').length : (kind === 'wing' ? 1 + (w.restore.opened.includes('security') ? 1 : 0) : 2) - w.restore.active.filter((a) => PROJECTS[a.id].kind !== 'thaw' && (PROJECTS[a.id].kind === 'wing') === (kind === 'wing')).length);
+export const whyNot = (w, id) => (!w.restore && !ours(id) ? 'There is nothing like that to be done here.' : done(w, id) ? 'It is done.' : active(w, id) ? 'It has been begun.' : PROJECTS[id].kind === 'thaw' ? (frozen(w, PROJECTS[id].room) ? null : 'It is not frozen.') : needsOf(w, id).find((n) => !n.ok)?.text || (PROJECTS[id].room && frozen(w, PROJECTS[id].room) ? `The ${ROOM[PROJECTS[id].room].name} is still frozen shut.` : PROJECTS[id].kind === 'ancient' && shut(PROJECTS[id].room) ? `The ${ROOM[PROJECTS[id].room].name} is shut.` : room(w, PROJECTS[id].kind) < 1 ? (PROJECTS[id].kind === 'wing' ? 'There are only hands for one door at a time.' : 'Two jobs like this are being done already.') : null));
 export const startable = (w) => Object.keys(PROJECTS).filter((id) => !whyNot(w, id));
 export function start(w, id) {
-  if (!w.restore || !PROJECTS[id] || whyNot(w, id)) return false; w.restore.active.push({ id, stage: 0, done: 0, paid: false, wait: null, t: w.t }); note(w, 'restore', id);
+  if (!PROJECTS[id] || whyNot(w, id)) return false; (ours(id) ? w.digs.works : w.restore.active).push({ id, stage: 0, done: 0, paid: false, wait: null, t: w.t }); note(w, 'restore', id);
   log(w, 'command', `You have given the word: ${titleOf(w, id)}.`, { room: PROJECTS[id].room || null, sev: 2, why: PROJECTS[id].say }); return true;
 }
 // It can be left, and gone back to. What has been done stays done.
-export function pause(w, id) { const a = w.restore && active(w, id); if (!a) return false; a.rest = !a.rest; a.wait = null; log(w, 'command', `${cap(titleOf(w, id))}: ${a.rest ? 'left for now' : 'begun again'}.`, { sev: 1 }); return true; }
+export function pause(w, id) { const a = PROJECTS[id] && active(w, id); if (!a) return false; a.rest = !a.rest; a.wait = null; log(w, 'command', `${cap(titleOf(w, id))}: ${a.rest ? 'left for now' : 'begun again'}.`, { sev: 1 }); return true; }
 
 // --- the work ----------------------------------------------------------------------------------------
 export const stageOf = (a) => { const [name, say, n, cost, skills, more = {}] = PROJECTS[a.id].stages[a.stage]; return { name, say, n, cost, skills, ...more }; };
@@ -85,29 +93,30 @@ const KEEP = { oxygen: 72, water: 90, fuel: 120, food: 40, parts: 18, battery: 6
 // What there is of it is put to one side as it comes in, so that nobody makes a kettle out of it first.
 export const owed = (a, s = stageOf(a)) => Object.keys(s.cost).map((k) => [k, s.cost[k] - (a.got?.[k] || 0)]).filter(([, n]) => n > 0.01);
 function waiting(w, a, s) {
-  a.got ||= {}; for (const [k, n] of owed(a, s)) { const have = Math.min(n, w.res[k] - (KEEP[k] || 0)); if (have > 0) a.got[k] = (a.got[k] || 0) + use(w, k, have, 'Putting the station right'); }
+  a.got ||= {}; for (const [k, n] of owed(a, s)) { const have = Math.min(n, w.res[k] - (KEEP[k] || 0)); if (have > 0) a.got[k] = (a.got[k] || 0) + use(w, k, have, ours(a.id) ? 'Xenoarchaeology' : 'Putting the station right'); }
   const lack = owed(a, s); if (lack.length) return `Waiting for ${lack.map(([k, n]) => `${Math.ceil(n)} more ${RES_NAMES[k]}`).join(' and ')}.`;
   if (s.power && spare(w) < wingPower(a.id) * 0.8) return `Waiting for the reactor: it has ${Math.max(0, spare(w))} to spare, and this wants ${wingPower(a.id)}.`;
   return null;
 }
 // The tile in front of a shut door, and the nearest room to it.
 export function gateOf(id) {
-  if (PROJECTS[id].kind === 'thaw') { for (const d of ROOM[PROJECTS[id].room].doors) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (walkable(d.x + dx, d.y + dy)) return { x: d.x + dx, y: d.y + dy }; return null; }
+  const byDoor = (r) => { for (const d of ROOM[r].doors) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (walkable(d.x + dx, d.y + dy)) return { x: d.x + dx, y: d.y + dy }; return null; };
+  if (PROJECTS[id].kind === 'thaw') return byDoor(PROJECTS[id].room);
   for (const [i, wing] of wingAt) if (wing === id) { const W = SHIP.w, x = i % W, y = (i - x) / W; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (walkable(x + dx, y + dy)) return { x: x + dx, y: y + dy }; }
-  return null;
+  return PROJECTS[id].kind === 'annex' ? byDoor(AREAS[id].rooms[0]) : null; // it may have no passage of its own
 }
 const nearestRoom = (s) => lit().map((r) => r.id).reduce((a, b) => (roomDistance(s.x, s.y, b) < roomDistance(s.x, s.y, a) ? b : a));
 // What can always be had, slowly, when there is nothing: the dead machines behind the panels.
 const STRIP = { iron: [14, 5], copper: [10, 3.5], carbon: [8, 2.5], silicon: [8, 2], wire: [4, 1.5], seal: [4, 1.5], bearing: [3, 1], parts: [14, 4] };
 export function restoreTasks(w, addTask) {
-  if (!w.restore) return; const bare = Object.keys(STRIP).filter((k) => w.res[k] < STRIP[k][0]);
+  const bare = !w.restore ? [] : Object.keys(STRIP).filter((k) => w.res[k] < STRIP[k][0]);
   if (bare.length) addTask('restore', 'storage', 34 + bare.length * 4, { target: 'strip', skills: EYES_, label: 'Stripping dead machines', why: `There is hardly any ${bare.slice(0, 3).map((k) => RES_NAMES[k]).join(', or ')} left, and the walls are full of it.` });
-  for (const a of w.restore.active) {
+  for (const a of works(w)) {
     if (a.rest) continue; const p = PROJECTS[a.id], s = stageOf(a);
     if (!a.paid) { a.wait = waiting(w, a, s); if (a.wait) continue; a.paid = true; }
-    const door = p.kind === 'wing' || p.kind === 'thaw', spot = door ? gateOf(a.id) : null; if (door && !spot) continue;
+    const door = ['wing', 'thaw', 'annex'].includes(p.kind), spot = door ? gateOf(a.id) : null; if (door && !spot) continue;
     if (p.kind === 'craft' && w.rooms.hangar.hazard) continue;
-    addTask('restore', spot ? nearestRoom(spot) : p.room, p.kind === 'wing' ? 58 : 48, { target: a.id, slots: s.hands || (p.kind === 'wing' ? 2 : 1), skills: s.skills, spot, label: `${s.name}: ${lower(nameOf(w, a.id))}`, why: `${s.say} ${Math.round(Math.min(1, a.done / s.n) * 100)}% done.` });
+    addTask('restore', spot ? nearestRoom(spot) : p.room, p.kind === 'wing' ? 58 : 48, { target: a.id, slots: s.hands || (p.kind === 'wing' ? 2 : 1), skills: s.skills, spot, ...(p.kind === 'ancient' ? { dept: 'science' } : {}), label: `${s.name}: ${lower(nameOf(w, a.id))}`, why: `${s.say} ${Math.round(Math.min(1, a.done / s.n) * 100)}% done.` });
   }
 }
 export function restoreWork(w, c, t, q, botched) {
@@ -117,17 +126,19 @@ export function restoreWork(w, c, t, q, botched) {
   a.done += q * 0.9; think(w, c, 'We are getting somewhere', 4, 14); if (s.suit && chance(w, 0.05)) { c.needs.safety = Math.max(0, c.needs.safety - 30); c.needs.health = Math.max(12, c.needs.health - range(w, 3, 9)); }
   if (a.done < s.n) return; const p = PROJECTS[a.id]; a.stage++; a.done = 0; a.paid = false; a.got = {}; ease(w, 0.8);
   if (a.stage < p.stages.length) { made(w, t.room, { text: 'Stage done', mine: true }); show(w, 'cheer', t.room, { who: c.id }); return log(w, 'work', `${cap(titleOf(w, a.id))}: “${s.name}” is done. ${c.name} had the last of it.`, { chars: [c.id], room: t.room, sev: 2, why: `Next: ${stageOf(a).name.toLowerCase()}. ${stageOf(a).say}` }); }
-  w.restore.active = w.restore.active.filter((x) => x !== a); complete(w, a.id, c);
+  if (ours(a.id)) w.digs.works = w.digs.works.filter((x) => x !== a); else w.restore.active = w.restore.active.filter((x) => x !== a); complete(w, a.id, c);
 }
 
 // It is easiest to drive back when there is a lot of it, and it never leaves altogether while there are doors shut.
-const ease = (w, n) => { const R = w.restore, least = w.sealed.length * 3; if (R.dark > least) R.dark = Math.max(least, R.dark - n * (0.6 + R.dark / 125)); };
+const ease = (w, n) => { if (!w.restore) return; const R = w.restore, least = w.sealed.length * 3; if (R.dark > least) R.dark = Math.max(least, R.dark - n * (0.6 + R.dark / 125)); };
 
 // --- done ---------------------------------------------------------------------------------------------
 const cheer = (w, label, v, hours, calm) => { for (const o of alive(w)) { think(w, o, label, v, hours); o.psych.stress = clamp(o.psych.stress - calm, 0, 100); } };
 const unlock = (w, l) => { if (l?.length) w.locked = w.locked.filter((k) => !l.includes(k)); };
 export function complete(w, id, c = null) {
   const p = PROJECTS[id], R = w.restore, chars = c ? [c.id] : []; finish(w, 'restore', id); if (p.room && p.kind !== 'thaw') made(w, p.room, { text: p.kind === 'craft' ? 'It flies!' : 'Built!', mine: true, ...(p.kind === 'craft' ? { craft: p.craft } : {}) });
+  if (p.kind === 'annex') { ease(w, 3); cheer(w, 'There is somewhere for old things now', 7, 60, 3); return openLab(w, c); }
+  if (p.kind === 'ancient') { w.digs.built.push(id); ease(w, 3); cheer(w, 'Something very old is working again', 10, 72, 4); return log(w, 'work', `${cap(lower(p.name))}: it works, in the ${ROOM[p.room].name}. It was made by ${lower(ANCIENTS[p.of].name)}, and by us.`, { chars, room: p.room, sev: 3, fx: 'cheer', mine: true, why: p.gives.join('. ') + '.' }); }
   if (p.kind === 'wing') return openWing(w, id, c); if (p.kind === 'thaw') return openRoom(w, p.room, c);
   R.built.push(id); unlock(w, p.unlock); ease(w, p.kind === 'craft' ? 5 : 3);
   if (p.kind === 'craft') { const f = w.craft[p.craft]; delete f.wreck; f.cond = 78; cheer(w, `${cap(f.name)} flies`, 12, 72, 6); log(w, 'space', `${cap(f.name)} has been round the station, and has come back in one piece.`, { chars, room: 'hangar', sev: 3, fx: 'cheer', why: p.gives.join('. ') + '.' }); }

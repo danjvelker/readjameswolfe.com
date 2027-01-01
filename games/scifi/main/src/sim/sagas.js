@@ -1,15 +1,15 @@
 // Long acquaintances: see data/sagas.js. `w.sagas` is { next, list }, and each of the list is
 //   { id, step: 'met', 'hailed', 'done' or 'over', at: when the next thing happens, who: a whole person, not aboard yet }
-import { SAGAS } from '../data/sagas.js?v=da99e6ce42';
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { candidate, join, berths, gains } from './hires.js?v=da99e6ce42';
-import { teach, openIncident } from './incidents.js?v=da99e6ce42';
-import { open as openQuest } from './quests.js?v=da99e6ce42';
-import { use } from './systems.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { alive, log, pick, range, think, DAY } from './util.js?v=da99e6ce42';
-import { shut } from './map.js?v=da99e6ce42';
+import { SAGAS } from '../data/sagas.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { candidate, join, berths, gains } from './hires.js?v=e953a77607';
+import { teach, openIncident } from './incidents.js?v=e953a77607';
+import { open as openQuest } from './quests.js?v=e953a77607';
+import { use } from './systems.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { alive, log, pick, range, think, DAY } from './util.js?v=e953a77607';
+import { shut } from './map.js?v=e953a77607';
 
 export const sagasState = () => ({ sagas: { next: 360 + 5 * DAY, list: [] } });
 const row = (id) => SAGAS.find((s) => s.id === id), of = (w, i) => w.sagas.list.find((x) => x.id === i.data.saga);

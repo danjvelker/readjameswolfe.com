@@ -32,6 +32,7 @@ export const WORK = {
   xenostudy: W('Studying specimens', 'science', ['Zoology', 'Xenomedicine'], 55, { room: 'xenolab' }),
   relic: W('Studying artifacts', 'science', ['Xenoarchaeology', 'Xenohistory'], 55, { room: 'archive' }),
   assay: W('Analysing finds', 'science', ['Xenoarchaeology', 'Metallurgy', 'Inorganic Chemistry'], 60, { room: 'xenoarch' }),
+  decipher: W('Studying a relic', 'science', ['Xenoarchaeology', 'Linguistics', 'Xenohistory', 'Cryptography'], 60, { room: 'xenoarch' }),
   restore: W('Putting the station right', 'engineering', ['Mechanical Engineering', 'Welding'], 60),
   quest: W('Working on a quest', 'command', ['Management'], 55),
   // One for each row of data/duties.js.

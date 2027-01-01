@@ -1,9 +1,9 @@
 // Who a piece of work belongs to. People may take an interest in anything, in their own time; but whoever is *sent*
 // to something is somebody whose work it is.
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { INTERESTS } from '../data/interests.js?v=da99e6ce42';
-import { ROOM } from './map.js?v=da99e6ce42';
-import { alive } from './util.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { INTERESTS } from '../data/interests.js?v=e953a77607';
+import { ROOM } from './map.js?v=e953a77607';
+import { alive } from './util.js?v=e953a77607';
 
 // These are for one calling, and for nobody else.
 export const STRICT = { clean: 'custodian', cook: 'cook' };

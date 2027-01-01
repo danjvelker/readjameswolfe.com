@@ -4,20 +4,20 @@
 // can be struck out. People who are free are sent to it, so that it does get done: one thing within
 // hours, a whole room within a day or two. Only so much is on at once (`on`); the rest wait their turn, and
 // whatever cannot be got on with for want of parts is passed over (`stuck`), and looked at again every few minutes.
-import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=da99e6ce42';
-import { equipName } from './systems.js?v=da99e6ce42';
-import { buildTasks } from './tasks.js?v=da99e6ce42';
-import { note, finish, made } from './jobs.js?v=da99e6ce42';
-import { partsFor } from './stores.js?v=da99e6ce42';
-import { isMachine, stepsOf } from './capacity.js?v=da99e6ce42';
-import { bestSkill } from './crew.js?v=da99e6ce42';
-import { DUTIES } from '../data/duties.js?v=da99e6ce42';
-import { dutiesIn } from './duties.js?v=da99e6ce42';
-import { mayGo, staffed, STRICT } from './roles.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { begin } from './activities.js?v=da99e6ce42';
-import { dueRound } from './reactor.js?v=da99e6ce42';
-import { alive, log, clamp } from './util.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=e953a77607';
+import { equipName } from './systems.js?v=e953a77607';
+import { buildTasks } from './tasks.js?v=e953a77607';
+import { note, finish, made } from './jobs.js?v=e953a77607';
+import { partsFor } from './stores.js?v=e953a77607';
+import { isMachine, stepsOf } from './capacity.js?v=e953a77607';
+import { bestSkill } from './crew.js?v=e953a77607';
+import { DUTIES } from '../data/duties.js?v=e953a77607';
+import { dutiesIn } from './duties.js?v=e953a77607';
+import { mayGo, staffed, STRICT } from './roles.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { begin } from './activities.js?v=e953a77607';
+import { dueRound } from './reactor.js?v=e953a77607';
+import { alive, log, clamp } from './util.js?v=e953a77607';
 
 // A whole room is only seen to where it is below this, out of 100. One thing by itself is seen to whatever its state.
 export const MARK = 60;
@@ -64,7 +64,7 @@ const scale = (w, x, e, t) => (LEVEL[t] ? LEVEL[t](w, x, e) : 0); // what has no
 export const KIN = { reactor: 'radiator', engine: 'mainengine' };
 export const kinOf = (room) => (KIN[room] ? OUTSIDE().filter((s) => s.type === KIN[room]) : []);
 // Never finished, so there is no sense in asking for all of it. Each can still be asked for by itself.
-const ENDLESS = new Set(['research', 'xenostudy', 'assay', 'relic', 'patrol', 'deskwatch', 'attune', 'rounds', 'quest', 'restore']);
+const ENDLESS = new Set(['research', 'xenostudy', 'assay', 'decipher', 'relic', 'patrol', 'deskwatch', 'attune', 'rounds', 'quest', 'restore']);
 const byItself = (t) => !t.emergency && !ENDLESS.has(t.type) && !GAUGED.has(t.type) && !['repair', 'maintain', 'tend', 'clean', 'tidy', 'refit'].includes(t.type);
 function listOf(w, e) {
   if (e.task != null) return [line('job', [typeOf(e.task)], w, e, { key: e.task })];

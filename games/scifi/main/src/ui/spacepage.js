@@ -1,34 +1,38 @@
 // The page about whatever is selected on the star map. HTML only; no state lives here.
-import { capacityOf, allOf } from '../sim/capacity.js?v=da99e6ce42';
-import { WRECKS } from '../data/restore.js?v=da99e6ce42';
-import { active as work, stageOf, share } from '../sim/restore.js?v=da99e6ce42';
-import { projectBox } from './stationpage.js?v=da99e6ce42';
-import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placesIn, systemOf, lightYears, massOf, derive, starLuminosity, moonPeriod, hill, roche, habitable, placeOf } from '../data/starsystem.js?v=da99e6ce42';
-import { TRIPS, KINDS, MODELS } from '../data/missions.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { GEAR, PERSON } from '../data/gear.js?v=da99e6ce42';
-import { have } from '../sim/stores.js?v=da99e6ce42';
-import { loadOf, roomIn, trained } from '../sim/landings.js?v=da99e6ce42';
-import { probeWhy, probeHours, isKnown, depositsAt, signalAt, signalOf, riches, PROBES, LAYERS, bestProbe, levelOf, depthAt, dangersAt } from '../sim/probes.js?v=da99e6ce42';
-import { inOrbit, canOrbit, canMove, orbitChecks, orbitFuel, orbitHours, orbitBest, orbitName, shipAU, shipPos, legOf } from '../sim/orbit.js?v=da99e6ce42';
-import { scanned, scanHours, scanPart, scanWhy, facility, outline } from '../sim/scans.js?v=da99e6ce42';
-import { checks, canJump, jumpFuel, jumpHours, jumpBest, progress, spoolPart, spoolLeft, spoolHours, stageOfJump, STAGES } from '../sim/travel.js?v=da99e6ce42';
-import { icon, mark, tiles, pips, fromSpace, nameFor, shipPic } from './icons.js?v=da99e6ce42';
-import { trips, windowOf, status, along, askOf, askOptions, askText, rescuers, haulText, placeName, chartName, tripById, rotaFor, EVERY, volunteers, grounded, handLevel } from '../sim/missions.js?v=da99e6ce42';
-import { cap, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
-import { esc, tip, link } from './tips.js?v=da99e6ce42';
-import { barred, EQUIP_SPOTS, ROOM } from '../sim/map.js?v=da99e6ce42';
-import { equipName } from '../sim/systems.js?v=da99e6ce42';
-import { eyeOn } from '../sim/attention.js?v=da99e6ce42';
-import { faceURL } from './sprites.js?v=da99e6ce42';
-import { wanted } from '../sim/quests.js?v=da99e6ce42';
-import { wantedBox } from './questpage.js?v=da99e6ce42';
-import { tabbed, picks } from './tabs.js?v=da99e6ce42';
-import { cmd } from './tradepage.js?v=da99e6ce42';
-import { called, starCalled, systemName } from './names.js?v=da99e6ce42';
-import { STATIONS } from '../data/trade.js?v=da99e6ce42';
-import { plainly, stationOf } from '../sim/trade.js?v=da99e6ce42';
+import { capacityOf, allOf } from '../sim/capacity.js?v=e953a77607';
+import { WRECKS } from '../data/restore.js?v=e953a77607';
+import { active as work, stageOf, share } from '../sim/restore.js?v=e953a77607';
+import { projectBox } from './stationpage.js?v=e953a77607';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placesIn, systemOf, lightYears, massOf, derive, starLuminosity, moonPeriod, hill, roche, habitable, placeOf } from '../data/starsystem.js?v=e953a77607';
+import { SAMARITANS, TRIPS, KINDS, MODELS } from '../data/missions.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { GEAR, PERSON } from '../data/gear.js?v=e953a77607';
+import { have } from '../sim/stores.js?v=e953a77607';
+import { loadOf, roomIn, trained } from '../sim/landings.js?v=e953a77607';
+import { probeWhy, probeHours, isKnown, depositsAt, signalAt, signalOf, riches, PROBES, LAYERS, bestProbe, levelOf, depthAt, dangersAt } from '../sim/probes.js?v=e953a77607';
+import { inOrbit, canOrbit, canMove, orbitChecks, orbitFuel, orbitHours, orbitBest, orbitName, shipAU, shipPos, legOf } from '../sim/orbit.js?v=e953a77607';
+import { scanned, scanHours, scanPart, scanWhy, facility, outline } from '../sim/scans.js?v=e953a77607';
+import { checks, canJump, jumpFuel, jumpHours, jumpBest, progress, spoolPart, spoolLeft, spoolHours, stageOfJump, STAGES } from '../sim/travel.js?v=e953a77607';
+import { icon, mark, tiles, pips, fromSpace, nameFor, shipPic } from './icons.js?v=e953a77607';
+import { trips, windowOf, status, along, askOf, askOptions, askText, rescuers, fetching, heard, haulText, placeName, chartName, tripById, rotaFor, EVERY, volunteers, grounded, handLevel } from '../sim/missions.js?v=e953a77607';
+import { cap, clock, dayOf } from '../sim/util.js?v=e953a77607';
+import { esc, tip, link } from './tips.js?v=e953a77607';
+import { barred, EQUIP_SPOTS, ROOM } from '../sim/map.js?v=e953a77607';
+import { equipName } from '../sim/systems.js?v=e953a77607';
+import { eyeOn } from '../sim/attention.js?v=e953a77607';
+import { faceURL } from './sprites.js?v=e953a77607';
+import { wanted } from '../sim/quests.js?v=e953a77607';
+import { wantedBox } from './questpage.js?v=e953a77607';
+import { tabbed, picks } from './tabs.js?v=e953a77607';
+import { ruinsTab, ruinLine } from './digspage.js?v=e953a77607';
+import { diggable } from '../sim/digs.js?v=e953a77607';
+import { cmd } from './tradepage.js?v=e953a77607';
+import { called, starCalled, systemName } from './names.js?v=e953a77607';
+import { STATIONS } from '../data/trade.js?v=e953a77607';
+import { coloniesAt, peopleAt, soulsAt, souls, tieOf, livingRound, LAMPS, SORTS, STATES } from '../data/colonies.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { plainly, stationOf } from '../sim/trade.js?v=e953a77607';
 
 const num = (v, d = 2) => (v == null ? '' : v >= 1000 ? Math.round(v).toLocaleString('en-GB') : v >= 100 ? String(Math.round(v)) : v >= 0.01 || !v ? String(+v.toFixed(d)) : v.toExponential(1).replace(/e-0?(\d+)/, ' × 10⁻$1').replace(/⁻(\d+)/, (_, n) => '⁻' + [...n].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')));
 const fact = (term, v, label = term) => `<div><span>${term ? tip('term:' + term, label) : esc(label)}</span><span>${v}</span></div>`, plain = (label, v) => `<div><span>${esc(label)}</span><span>${v}</span></div>`;
@@ -40,7 +44,7 @@ const kindName = (b) => (b === SYS.star ? 'Star' : b.innerAU ? 'Asteroid belt' :
 const find = (id) => [...SYS.bodies, ...SYS.comets].find((b) => b.id === id);
 const ball = (c) => `<i class="orb" style="background:radial-gradient(circle at 32% 30%,${c[3]},${c[1]} 55%,${c[0]})"></i>`;
 export const chip = (b) => (b.innerAU ? `<i class="orb" data-belt style="color:${systemOf(b.id).beltTint[b.id][1]}"></i>` : b.tint ? `<i class="orb" style="background:radial-gradient(circle,${b.tint.join()})"></i>` : ball(b.look.c));
-export const spaceTabs = (b) => [['about', 'Overview'], ['body', 'Physical'], ['air', 'Sky'], ['orbit', 'Orbit'], ...(b.moons.length ? [['moons', `Moons ${b.moons.length}`]] : [])];
+export const spaceTabs = (b) => [['about', 'Overview'], ...(diggable(b) ? [['ruins', 'Ruins']] : []), ...(coloniesAt(b.id).length ? [['people', 'People']] : []), ['body', 'Physical'], ['air', 'Sky'], ['orbit', 'Orbit'], ...(b.moons.length ? [['moons', `Moons ${b.moons.length}`]] : [])];
 
 // Everything on the map, for getting about without hunting for it.
 // --- the small craft ---------------------------------------------------------------------
@@ -79,6 +83,12 @@ export function tripBox(w, site, plan, asked = true) {
   if (!l.length) return want;
   return `${want}${there.map((c) => craftRow(w, c, true)).join('')}<div class="trips">${l.map((o) => `<button class="option" data-a='cmd:launch:${JSON.stringify({ craft: o.craft, site, kind: o.trip.id })}'${o.why ? ' disabled' : ''}><b>${KINDS[o.trip.kind]}${o.trip.craft === 'shuttle' ? '' : ', by mining rig'}</b>${cargo(o.trip, true)}${toll(o.hours, o.cost, o.trip.risk)}<span class="sub">${o.why ? `<span class="warn">${esc(o.why)}</span>` : `<span class="going">${o.who.map((id) => `<img class="face" width="12" height="16" alt="" src="${faceURL(w.crew[id])}"><span>${esc(w.crew[id].name.split(' ')[0])}</span>`).join('')}</span>`}</span></button>${often(w, o.trip.id, 'Repeat every')}`).join('')}</div>`;
 }
+// Two more ways home: the ship itself, and the kindness of strangers.
+function helpBox(w, c, f) {
+  const o = fetching(w, c), s = f.sos, n = heard(w, c), h = s?.who != null ? Math.max(1, Math.round((s.until - w.t) / 60)) : 0;
+  return `${o.going ? '<p class="ok">The ship is on its way to them.</p>' : `<button class="wide" data-a='cmd:fetch:${JSON.stringify({ id: c.id })}'${o.why ? ' disabled' : ''}>Take the ship to them<em class="sub">${o.hours} ${o.hours === 1 ? 'hour' : 'hours'}${o.cost ? `, ${o.cost} star fuel` : ''}</em></button>${o.why ? `<p class="sub">${esc(o.why)}</p>` : ''}`}
+  ${!s ? `<button class="wide" data-a='cmd:distress:${JSON.stringify({ id: c.id })}'>Send a distress signal<em class="sub">${n > 0.15 ? 'There are a good many people about. Somebody will hear.' : n > 0.1 ? 'There are people about. Somebody should hear.' : 'It is quiet out there, but somebody may be passing.'}</em></button>` : s.who != null ? `<p class="ok">${esc(cap(SAMARITANS[s.who].who))} will be there in about ${h} ${h === 1 ? 'hour' : 'hours'}.</p>` : '<p class="sub">They are calling for help. Nobody has answered yet.</p>'}`;
+}
 function craftPage(w, id) {
   if (w.craft[id].wreck) return craftSheet(w, id).replace('data-a="close"', 'data-a="body:"');
   const c = w.craft[id], f = c.flight, d = MODELS[c.type], who = f ? f.who.map((x) => w.crew[x]) : []; let q = '';
@@ -86,7 +96,7 @@ function craftPage(w, id) {
     const o = f.phase === 'lost' ? rescuers(w, c) : null, sent = w.craft.find((x) => x.flight?.other === id), left = Math.max(0, Math.round((f.until - w.t) / 60));
     q = `<p>${esc(status(w, c))}.${f.phase === 'out' || f.phase === 'back' ? ` ${left < 1 ? 'Nearly there' : `${left} ${left === 1 ? 'hour' : 'hours'} to go`}.` : ''}</p>${f.phase === 'prep' ? '' : `<div class="way"><i style="left:${(along(w, c) * 100).toFixed(1)}%"></i><span>The ship</span><span>${esc(cap(placeName(f.site)))}</span></div>`}
     ${f.tale && !f.tale.over && f.phase === 'there' ? `<article class="matter yellow"><h2>${esc(askOf(f).title)}</h2><p>${link(w, askText(w, f))}</p><button class="wide" data-a="land:${id}">Take charge of the landing</button><p class="sub">Otherwise they will see to it themselves.</p></article>` : f.ask && !f.ask.done ? `<article class="matter yellow"><h2>${esc(askOf(f).title)}</h2><p>${link(w, askText(w, f))}</p>${askOptions(w, c).map((x) => `<button class="pick" data-a='cmd:encounter:${JSON.stringify({ id, i: x.i })}'><img class="face" width="12" height="16" alt="" src="${faceURL(w.crew[x.who])}"><span><b>${esc(x.label)}</b><em>${esc(x.skill)} ${Math.round(x.level)}</em></span><i>${x.odds >= 0.8 ? 'Very likely' : x.odds >= 0.62 ? 'Likely' : x.odds >= 0.44 ? 'Even odds' : 'Long shot'}</i></button>`).join('')}<p class="sub">If you say nothing by ${clock(f.ask.until)}, they will decide.</p></article>` : ''}
-    ${o ? `<article class="matter red"><h2>The engine will not start</h2><p>They have air until about ${clock(f.until)} on day ${dayOf(f.until)}.</p>${sent ? `<p class="sub">${esc(cap(sent.name))} has been sent.</p>` : o.why ? `<p class="warn">${esc(o.why)}</p>` : `<button class="wide" data-a='cmd:rescue:${JSON.stringify({ id })}'>Send ${esc(o.who.name)} in ${esc(o.craft.name)}</button>`}</article>` : ''}
+    ${o ? `<article class="matter red"><h2>The engine will not start</h2><p>They have air until about ${clock(f.until)} on day ${dayOf(f.until)}.</p>${sent ? `<p class="sub">${esc(cap(sent.name))} has been sent.</p>` : o.why ? `<p class="warn">${esc(o.why)}</p>` : `<button class="wide" data-a='cmd:rescue:${JSON.stringify({ id })}'>Send ${esc(o.who.name)} in ${esc(o.craft.name)}</button>`}${helpBox(w, c, f)}</article>` : ''}
     <h3>Aboard</h3>${who.map((x) => `<button class="row live" data-a="crew:${x.id}"><img class="face" width="12" height="16" alt="" src="${faceURL(x)}"><div>${esc(x.name)}<em>${esc(OCCUPATIONS[x.occ].name)}</em></div></button>`).join('')}
     ${f.gear?.length ? `<p class="sub">With them: ${kit(f.gear)}.</p>` : ''}${f.tale?.log.length ? `<h3>What has happened</h3>${f.tale.log.map((x) => `<p><b>${esc(x.title)}.</b> ${esc(x.choice)}. ${link(w, x.result)}</p>`).join('')}` : ''}
     ${haulText(f.haul) ? `<h3>In the hold</h3><p>${esc(cap(haulText(f.haul)))}</p>` : ''}${f.notes.length ? `<h3>Heard from them</h3>${f.notes.slice().reverse().map((n) => `<p><span class="sub">${clock(n.t)}</span> ${link(w, n.text)}</p>`).join('')}` : ''}`;
@@ -135,7 +145,7 @@ export function spaceList(w, plan, view) {
   if (view === 'cluster' || w.jump) return clusterList(w);
   if (plan) return whereTo(w, plan);
   const row = (id, b, sub, orb) => `<button class="row" data-a="body:${id}">${orb}<div>${dual(b)}<em>${esc(sub)}</em></div><span class="right">${b === SYS.companion ? '' : known(w, id)}${wanted(w, id).length ? '<b class="new">wanted</b>' : ''}${signalAt(w, id) ? `<b class="sig">${mark('signal', 'A signal')}</b>` : ''}</span></button>`;
-  const items = [...SYS.bodies, ...SYS.belts, ...SYS.comets].map((b) => [b.au ?? b.innerAU, row(b.id, b, `${kindName(b)}, ${b.au ?? b.innerAU} AU`, chip(b))]).sort((a, b) => a[0] - b[0]);
+  const items = [...SYS.bodies, ...SYS.belts, ...SYS.comets].map((b) => [b.au ?? b.innerAU, row(b.id, b, `${kindName(b)}, ${b.au ?? b.innerAU} AU${soulsAt(b.id) ? `. ${souls(soulsAt(b.id))} people` : ''}`, chip(b))]).sort((a, b) => a[0] - b[0]);
   return tabbed('space', [['inner', 'Worlds', () => `${row(SYS.star.id, SYS.star, SYS.star.type, chip(SYS.star))}${items.map((x) => x[1]).join('')}${SYS.companion ? row(SYS.companion.id, SYS.companion, 'A distant red dwarf', '<i class="orb" style="background:radial-gradient(circle,#ffb09a,#c0392b)"></i>') : ''}<p class="sub">${esc(SYS.catalogue)}. ${tip('term:Names on the chart', 'How things are named')}</p>`], ['probes', 'Probes', () => probesBox(w), w.signals.length ? 'yellow' : ''], ['craft', 'The hangar', () => w.craft.map((c) => craftRow(w, c, true)).join('')]], 'inner');
 }
 
@@ -153,6 +163,7 @@ function dimPage(w, id) {
 function seenBox(id) {
   const o = outline(id), n = o.planets.reduce((q, x) => q + x.n, 0), more = [o.belts && `${o.belts} ${o.belts === 1 ? 'belt' : 'belts'}`, o.comets && `${o.comets} ${o.comets === 1 ? 'comet' : 'comets'}`].filter(Boolean).join(', ');
   return `<h3>${o.sort}, ${n} ${n === 1 ? 'planet' : 'planets'}</h3><div class="tags">${o.planets.map((x) => `<span>${x.n > 1 ? `${x.n} × ` : ''}${esc(x.name.toLowerCase())}</span>`).join('')}${more ? `<span>${more}</span>` : ''}</div>
+  ${livingRound(id).length ? `<h3>Lamps, and voices on the radio</h3><div class="tags">${livingRound(id).map(([k, n]) => `<span>${lampsOf([k])}${esc(many(k))}, ${souls(n)}</span>`).join('')}</div>` : ''}
   <h3>Somewhere in the system</h3><div class="riches">${o.stuff.map((x) => `<span>${icon(fromSpace(x.res))}<em>${esc(cap(nameFor(fromSpace(x.res))))}</em></span>`).join('')}</div>`;
 }
 function clusterList(w) {
@@ -186,6 +197,14 @@ export function levels(w, view, sel, side = true) {
 function stationLine(w, id) {
   const d = STATIONS.find((s) => s.at === id), s = stationOf(w); if (!d) return ''; const name = esc(cap(plainly(d.name))), near = s?.at === id;
   return `<button class="port" ${near ? `data-a="trade:${s.id}"` : 'disabled'}>${shipPic(d.hull)}<span><b>${name}</b><em>${near ? 'Trade with the station' : `${esc(d.kind)}. Too far to trade today`}</em></span></button>`;
+}
+// Who lives there, who they are fighting, and what is moored overhead. The peoples and the places are in data/colonies.js.
+const lampsOf = (l) => `<span class="lamps">${l.map((k) => `<i style="--c:${LAMPS[k]}"></i>`).join('')}</span>`;
+const many = (k) => SPECIES[k].plural.toLowerCase(), listed = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+export const whoLives = (id) => { const n = coloniesAt(id).length; return `${souls(soulsAt(id))} people live here: ${listed(peopleAt(id).map(many))}, in ${n} ${n === 1 ? 'place' : 'places'}.`; };
+function peopleBox(w, b) {
+  const l = coloniesAt(b.id), who = peopleAt(b.id), ties = who.flatMap((a, i) => who.slice(i + 1).map((c) => [a, c, tieOf(a, c)])), card = (c) => `<article class="colony" style="--c:${LAMPS[c.people]}">${c.orbit ? shipPic(c.hull) : ''}<div><b>${esc(cap(c.name))}</b><em>${SORTS[c.sort]}. <button class="word" data-a="book:peoples/${c.people}">${esc(SPECIES[c.people].plural)}</button>, ${souls(c.n)}${c.moon ? `. On ${esc(c.moon)}` : ''}</em><p>${esc(c.note)}</p></div></article>`, down = l.filter((c) => !c.orbit), up = l.filter((c) => c.orbit);
+  return `${down.length ? `<h3>${down.some((c) => !c.moon) ? 'On the ground' : 'On the moons'}</h3>${down.map(card).join('')}` : ''}<h3>Overhead</h3>${stationLine(w, b.id)}${up.map(card).join('')}${ties.length ? `<h3>How they get on</h3>${ties.map(([a, c, [k, text]]) => `<div class="tie ${k}"><b>${esc(SPECIES[a].plural)} and ${esc(many(c))}</b><span>${STATES[k]}</span><p>${esc(text)}</p></div>`).join('')}` : ''}`;
 }
 // The ship on its way to somewhere, or waiting to go.
 function moveBox(w) {
@@ -255,11 +274,13 @@ export function spacePage(w, id, tab, sub, moon, view, plan) {
   }
   const tabs = `<div class="tabs scrolls">${spaceTabs(b).map(([k, n]) => `<button data-a="spacetab:${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div>`; let q = '';
   if (tab === 'body') q = facts(fact('Earth masses', `${num(b.mass, 4)} Earths`, 'Mass'), fact('Earth radii', `${num(b.radius)} Earths`, 'Radius'), plain('Width', km(b.radius)), fact('Density', `${num(d.densityGcc)} g/cm³`), fact('Gravity', `${num(d.gravityG)} g`), fact('Escape velocity', `${num(d.escapeKmS, 1)} km/s`), fact('Day', b.dayHours == null ? `${span(d.periodDays)}, the same as its year` : `${b.dayHours < 0 ? '−' : ''}${span(b.dayHours / 24)}`), fact('Axial tilt', `${b.tilt}°`), fact('Albedo', num(b.albedo)), b.rings && plain('Rings', b.rings === 'broad' ? 'Broad and bright' : 'Faint')) + `<h3>From the ${b.air.length && b.atmosphere.pressureBar == null ? 'cloud tops' : 'surface'} down</h3><ol class="finds">${b.inside.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  else if (tab === 'people' && coloniesAt(b.id).length) q = peopleBox(w, b);
+  else if (tab === 'ruins' && diggable(b)) q = ruinsTab(w, b);
   else if (tab === 'air') q = facts(plain('Pressure', b.atmosphere.pressureBar == null ? 'No surface; it only gets thicker' : b.atmosphere.pressureBar === 0 ? 'None' : `${num(b.atmosphere.pressureBar)} bar`), plain(b.atmosphere.pressureBar == null ? 'Cloud tops' : 'Surface', C(b.surfaceK)), fact('Equilibrium temperature', C(d.equilibriumK)), fact('Solar flux', `${num(d.sunlight, 3)} of Earth’s`)) + `<h3>Weather</h3><p>${esc(b.weather)}</p>` + (b.air.length ? `<h3>Made of</h3>${b.air.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><i style="--v:${Math.max(1, v)};--c:${b.look.c[2]}"></i><span>${v}%</span></div>`).join('')}` : `<p class="sub">${esc(b.atmosphere.mix[0].toUpperCase() + b.atmosphere.mix.slice(1))}.</p>`);
   else if (tab === 'orbit') { const p = placeOf(b, day), r = Math.hypot(p.x, p.y), far = Math.hypot(p.x - me.x, p.y - me.y), z = habitable(); q = facts(fact('AU', `${b.au} AU`, 'Mean distance'), plain('Distance today', `${num(r, 3)} AU`), fact('Eccentricity', num(b.ecc)), fact('Year', span(d.periodDays)), plain('Speed', `${num(d.speedKmS, 1)} km/s`), plain('From the ship today', `${num(far)} AU`), plain('A signal takes', far * 8.317 > 90 ? `${num(far * 8.317 / 60, 1)} hours` : `${num(far * 8.317, 0)} minutes`), fact('Hill sphere', `${num(hill(b) / 1000, 1)} million km`), fact('Roche limit', `${num(roche(b) * 1000)} km`), fact('Habitable zone', b.au >= z[0] && b.au <= z[1] ? 'Inside it' : b.au < z[0] ? 'Too close' : 'Too far out')); }
   else if (tab === 'moons' && b.moons.length) {
     const kinds = [['major', 'Major'], ['inner', 'Inner'], ['irregular', 'Irregular']].filter(([k]) => b.moons.some((x) => x.group === k)), on = kinds.some(([k]) => k === sub) ? sub : kinds[0][0];
     q = `${kinds.length > 1 ? `<div class="tabs small">${kinds.map(([k, n]) => `<button data-a="moontab:${k}" aria-pressed="${on === k}">${n} (${b.moons.filter((x) => x.group === k).length})</button>`).join('')}</div>` : ''}<p class="sub">${{ major: 'Large enough to be round, and made along with the planet.', inner: 'Shards close in, on circular orbits.', irregular: 'Captured strays: far out, tilted, and often going backwards.' }[on]}</p>${b.moons.filter((x) => x.group === on).map((x) => `<button class="row" data-a="moon:${esc(x.name)}"><div>${dual(x)}<em>${km(x.radius)} wide${x.retro ? ', retrograde' : ''}</em></div><span>${span(moonPeriod(b, x))}</span></button>`).join('')}`;
-  } else q = `${go}${plan ? '' : lookBox(w, b, view)}${trip}<p>${esc(b.note)}</p><p class="why">${esc(b.talk)}</p>`;
+  } else q = `${go}${plan ? '' : lookBox(w, b, view)}${trip}<p>${esc(b.note)}</p><p class="why">${esc(b.talk)}</p>${coloniesAt(b.id).length ? `<button class="lived" data-a="spacetab:people">${lampsOf(peopleAt(b.id))}<span>${esc(whoLives(b.id))}</span></button>` : ''}${ruinLine(w, b)}`;
   return head(b, `${b.class ? tip('term:Supermassive planet', 'Supermassive planet') : kindName(b)}${b.rings ? ', with rings' : ''}`, chip(b), ride(b)) + onto(b) + tabs + q;
 }

@@ -1,10 +1,9 @@
 // Shown in the menu. Keep in step with package.json and CHANGELOG.md.
-export const VERSION = '0.286';
+export const VERSION = '0.29';
 export const CHANGES = [
-  'Star systems are seen from one side. Press the system button again to look straight down, and turn the whole thing with two fingers or the right mouse button.',
-  'The reactor is checked every 12 hours. How often is up to you, in the Reactor Room.',
-  'When you ask for something, a message over the map says how it went.',
-  'A culture needs two people before it is a culture. Sealed wings no longer have one.',
-  'Data begins with Custom: three graphs of your own. Parts and raw materials each have one tab.',
-  'Tabs within a page no longer send you back to the top, and the zoom buttons are gone.',
+  'Somebody was here before us. Send a probe, scan the ground of a world where people once lived, and send a party down with spades.',
+  'There is a Xenoarchaeology wing to fit out. What is dug up is kept and studied there, and begins to make sense once there is enough of it.',
+  'What the ancients knew can be built into the ship: twelve improvements, in rooms all over it. Very rarely, one of the ancients is still about.',
+  'A stranded shuttle can be fetched by the ship itself, or can call for help and see who comes.',
+  'Two new quests, and the version number is at the top of Settings.',
 ];

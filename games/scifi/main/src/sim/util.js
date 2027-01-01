@@ -37,7 +37,7 @@ const LOG_CAP = 1200;
 // cat: ship | work | social | belief | security | medical | command | odd | space
 // `key` + `cool` suppress repeats of the same story for `cool` minutes.
 // Some rooms do not take an article.
-export const tidy = (s) => s.replace(/\b([Tt])he (Water Treatment|Waste Processing|Food Processing|Maintenance Storage|Crew Quarters|Xenobiology\b(?! Lab))/g, '$2');
+export const tidy = (s) => s.replace(/\b([Tt])he (Water Treatment|Waste Processing|Food Processing|Maintenance Storage|Crew Quarters|Xenoarchaeology\b(?! wing)|Xenobiology\b(?! Lab))/g, '$2');
 // `mine`: this is how something went that the commander sent somebody to do. It is shown over the map.
 // `fx` names something to be seen in the room for a while (see ui/shows.js).
 export function log(w, cat, text, { chars = [], room = null, why = '', sev = 1, key = null, cool = 0, fx = null, mine = false } = {}) {

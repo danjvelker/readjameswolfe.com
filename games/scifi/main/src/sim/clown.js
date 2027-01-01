@@ -1,10 +1,10 @@
 // The janitors. They clean, and they are clowns, and they do not see why it should be one at a time. They
 // make for whoever looks saddest, and for whoever is busiest, and it goes down very differently.
-import { DOING, LIFTED, NARKED, PRANKS } from '../data/clowning.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { skill, gainXp } from './crew.js?v=da99e6ce42';
-import { clamp, chance, pick, weighted, log, show, think, alive } from './util.js?v=da99e6ce42';
+import { DOING, LIFTED, NARKED, PRANKS } from '../data/clowning.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { skill, gainXp } from './crew.js?v=e953a77607';
+import { clamp, chance, pick, weighted, log, show, think, alive } from './util.js?v=e953a77607';
 
 export const isClown = (c) => c.occ === 'custodian' && !c.fake;
 const awake = (o) => o.status === 'ok' && o.room && o.act && o.act.kind !== 'sleep';

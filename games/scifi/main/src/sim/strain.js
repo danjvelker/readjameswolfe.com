@@ -1,10 +1,10 @@
 // Stress. Everything that presses on a person is one labelled number; stress drifts
 // toward their sum, and past their own limit they are liable to snap (see breaks.js).
 // The Stress tab shows these labels, so what it says is always a real reason.
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { ROOM, unsealed } from './map.js?v=da99e6ce42';
-import { nerves } from './settings.js?v=da99e6ce42';
-import { clamp, alive, DAY } from './util.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { ROOM, unsealed } from './map.js?v=e953a77607';
+import { nerves } from './settings.js?v=e953a77607';
+import { clamp, alive, DAY } from './util.js?v=e953a77607';
 export { DAY };
 
 // What the crew remember about how you run the ship. tag: harsh | lenient.

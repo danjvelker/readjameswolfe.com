@@ -3,22 +3,24 @@
 // lines: what it is made up of, when that is more than one thing (see linesOf in attention.js).
 // state: 'busy' (somebody is at it), 'going' (somebody is on the way), 'wait' (nobody yet), 'stuck' (passed over until
 // something turns up), or how it ended. short: what it is waiting for. at: where to look, { room, equip, craft, site or wing }.
-import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { GEAR } from '../data/gear.js?v=da99e6ce42';
-import { KINDS } from '../data/missions.js?v=da99e6ce42';
-import { ROOM, shut, barred } from './map.js?v=da99e6ce42';
-import { lacking, placeOf, itemOf, able, MOST as ORDERS } from './queue.js?v=da99e6ce42';
-import { linesOf, refOf, sees, shareOf, single, left, eyeOn, wants, MARK, HULL, SOUND } from './attention.js?v=da99e6ce42';
-import { whyNot } from './relief.js?v=da99e6ce42';
-import { equipName } from './systems.js?v=da99e6ce42';
-import { PROJECTS, titleOf, stageOf, share, active, keyTo, gateOf } from './restore.js?v=da99e6ce42';
-import { status, placeName, tripById, along } from './missions.js?v=da99e6ce42';
-import { orbitName } from './orbit.js?v=da99e6ce42';
-import { scanPart, scanHours } from './scans.js?v=da99e6ce42';
-import { spoolLeft, spoolPart, stageOfJump } from './travel.js?v=da99e6ce42';
-import { SYSTEMS } from '../data/starsystem.js?v=da99e6ce42';
-import { alive, cap, clamp } from './util.js?v=da99e6ce42';
+import { PRODUCTS } from '../data/products.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { GEAR } from '../data/gear.js?v=e953a77607';
+import { KINDS } from '../data/missions.js?v=e953a77607';
+import { ROOM, shut, barred } from './map.js?v=e953a77607';
+import { lacking, placeOf, itemOf, able, MOST as ORDERS } from './queue.js?v=e953a77607';
+import { linesOf, refOf, sees, shareOf, single, left, eyeOn, wants, MARK, HULL, SOUND } from './attention.js?v=e953a77607';
+import { whyNot } from './relief.js?v=e953a77607';
+import { equipName } from './systems.js?v=e953a77607';
+import { PROJECTS, titleOf, stageOf, share, active, keyTo, gateOf } from './restore.js?v=e953a77607';
+import { status, placeName, tripById, along } from './missions.js?v=e953a77607';
+import { orbitName } from './orbit.js?v=e953a77607';
+import { scanPart, scanHours } from './scans.js?v=e953a77607';
+import { scanPart as tracePart, scanLeft as traceLeft, partyPart, partyLeft, partySays } from './digs.js?v=e953a77607';
+import { SCANS } from '../data/ancients.js?v=e953a77607';
+import { spoolLeft, spoolPart, stageOfJump } from './travel.js?v=e953a77607';
+import { SYSTEMS } from '../data/starsystem.js?v=e953a77607';
+import { alive, cap, clamp } from './util.js?v=e953a77607';
 
 const plain = (n, k) => `${n} ${n === 1 ? RES_NAMES[k].replace(/(?<!a)s$/, '') : RES_NAMES[k]}`;
 export const andList = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] || '');
@@ -32,15 +34,16 @@ export function jobTitle(w, j) {
   if (j.kind === 'probe') return `Probe ${placeName(j.site)}`;
   if (j.kind === 'scan') return `Scan ${SYSTEMS[j.star].name.replace(/^The /, 'the ')}`;
   if (j.kind === 'jump') return `Jump to ${SYSTEMS[j.star].star.name.replace(/^The /, 'the ')}`;
-  if (j.kind === 'orbit') return `Move to ${orbitName(j.to)}`;
+  if (j.kind === 'orbit' && j.fetch != null) return `Fetch ${w.craft[j.fetch].name}`; if (j.kind === 'orbit') return `Move to ${orbitName(j.to)}`;
+  if (j.kind === 'trace') return `${SCANS[j.k].short} of ${placeName(j.site)}`; if (j.kind === 'dig') return `Dig on ${placeName(j.site)}`;
   return cap(titleOf(w, j.ref));
 }
 const whereOf = (w, j) => {
   if (j.kind === 'make') return { room: placeOf(j.item) }; if (j.kind === 'gear') return { room: 'workshop' };
   if (j.kind === 'attend') return j.equip != null ? { equip: j.equip } : j.craft != null ? { craft: j.craft } : { room: j.room };
   if (j.kind === 'flight') { const id = j.ref[0] === 'c' ? +j.ref.slice(1) : null, f = id != null && w.craft[id].flight; return f && f.phase !== 'prep' ? { flying: id } : id != null ? { craft: id } : { room: 'hangar' }; }
-  if (j.kind === 'probe') return { site: j.site }; if (j.kind === 'scan' || j.kind === 'jump') return { star: j.star }; if (j.kind === 'orbit') return { site: j.to === 'star' ? 'ship' : j.to };
-  const p = PROJECTS[j.ref]; return p.kind === 'wing' ? { wing: j.ref } : p.kind === 'craft' ? { craft: p.craft } : { room: p.room };
+  if (j.kind === 'probe') return { site: j.site }; if (j.kind === 'trace' || j.kind === 'dig') return { site: j.site, ruins: true }; if (j.kind === 'scan' || j.kind === 'jump') return { star: j.star }; if (j.kind === 'orbit') return { site: j.to === 'star' ? 'ship' : j.to };
+  const p = PROJECTS[j.ref]; return p.kind === 'wing' || p.kind === 'annex' ? { wing: j.ref } : p.kind === 'craft' ? { craft: p.craft } : { room: p.room };
 };
 // Everybody at it, and everybody on the way to it, people and machines.
 function hands(w, mine) {
@@ -80,13 +83,15 @@ export function jobState(w, j) {
   if (j.kind === 'scan') { const h = scanHours(w, j.star), part = scanPart(w, j.star); return w.scan.why ? { ...base, state: 'stuck', part, text: `${w.scan.why}.` } : { ...base, state: 'busy', part, text: `The telescope is on it. ${h} ${h === 1 ? 'hour' : 'hours'} to go.` }; }
   if (j.kind === 'jump') { const h = spoolLeft(w), s = w.spool; return !s ? { ...base, state: 'wait', text: '' } : s.why ? { ...base, state: 'stuck', part: spoolPart(w), text: `${s.why}.` } : { ...base, state: 'busy', part: spoolPart(w), text: `${stageOfJump(w).name}. ${h} ${h === 1 ? 'hour' : 'hours'} to go.` }; }
   if (j.kind === 'orbit') { const g = w.orbit.going; if (!g) return { ...base, state: 'stuck', text: 'Waiting for every craft to come home.' }; const h = Math.max(1, Math.round((g.until - w.t) / 60)); return { ...base, state: 'busy', part: (w.t - g.t) / (g.until - g.t), text: `Under way. ${h} ${h === 1 ? 'hour' : 'hours'} to go.` }; }
+  if (j.kind === 'trace') { const h = traceLeft(w); return { ...base, state: 'busy', part: tracePart(w), text: `${SCANS[j.k].name}. ${h} ${h === 1 ? 'hour' : 'hours'} to go.` }; }
+  if (j.kind === 'dig') { const p = w.digs.party; if (!p) return { ...base, state: 'wait', text: '' }; const h = Math.max(1, Math.round(partyLeft(w))); return { ...base, who: p.who, state: p.phase === 'meet' ? 'stuck' : 'busy', part: partyPart(w), text: p.phase === 'meet' ? 'They have met somebody, and want to know what to do.' : `${partySays(w)}. About ${h} ${h === 1 ? 'hour' : 'hours'} to go.` }; }
   const a = active(w, j.ref); if (!a) return { ...base, state: 'wait', text: '' }; const s = stageOf(a), h = hands(w, (t) => t.type === 'restore' && t.target === j.ref), of = `${s.name}. `;
   if (a.rest) return { ...base, state: 'wait', part: share(a), text: `${of}Left for now.` };
   if (a.wait) return { ...base, state: 'stuck', part: share(a), text: of + a.wait, short: Object.keys(s.cost).filter((k) => s.cost[k] - (a.got?.[k] || 0) > 0.01) };
   const r = say(h, share(a), w.t); return { ...r, text: of + r.text };
 }
 // In the commander's own order (see priority.js), and after that whatever is over, the latest first.
-export const away = (j) => !j.end && (j.kind === 'probe' || j.kind === 'scan' || j.kind === 'jump' || j.kind === 'orbit' || (j.kind === 'flight' && j.ref[0] !== 's')); // already gone: nobody can hurry it
+export const away = (j) => !j.end && (j.kind === 'probe' || j.kind === 'trace' || j.kind === 'dig' || j.kind === 'scan' || j.kind === 'jump' || j.kind === 'orbit' || (j.kind === 'flight' && j.ref[0] !== 's')); // already gone: nobody can hurry it
 export const jobList = (w) => w.jobs.filter((j) => j.end !== 'dropped').map((j) => ({ j, title: jobTitle(w, j), ...jobState(w, j) })).sort((a, b) => !!a.j.end - !!b.j.end || (a.j.end ? b.j.at - a.j.at || a.j.id - b.j.id : 0));
 
 // Why something that was asked for has not been taken on at all, or null.

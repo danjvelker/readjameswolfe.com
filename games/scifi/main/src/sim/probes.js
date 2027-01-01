@@ -7,20 +7,20 @@
 // scout goes down one of them at a time, and no further than the second. The better the probe, the deeper.
 //   w.survey = { site: { t, depth: 1 to 4, deposits: [{ id, res, n, of, moon, lat, lon, fine }] } }   w.mark = { site: deposit id }
 //   w.probes = [{ id, site, kind, t, until }]   w.signals = [{ id, kind, site, t, until }]
-import { STAR_SYSTEM, placeById, placesIn, systemOf, codeOf } from '../data/starsystem.js?v=da99e6ce42';
-import { SIGNALS, ARRIVALS, LOADS, FOUND_IN, PRIZES, SECRETS, DOWN, FAR_PRIZES } from '../data/signals.js?v=da99e6ce42';
-import { TRIPS, ENCOUNTERS } from '../data/missions.js?v=da99e6ce42';
-import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
-import { barred } from './map.js?v=da99e6ce42';
-import { note, finish } from './jobs.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { SCALE } from '../data/ship.js?v=da99e6ce42';
-import { placeName } from './missions.js?v=da99e6ce42';
-import { surveyed } from './quests.js?v=da99e6ce42';
-import { shipAU, holding } from './orbit.js?v=da99e6ce42';
-import { add } from './systems.js?v=da99e6ce42';
-import { notice, expose } from './phenomena.js?v=da99e6ce42';
-import { alive, chance, clamp, int, log, pick, range, shuffle, DAY } from './util.js?v=da99e6ce42';
+import { STAR_SYSTEM, placeById, placesIn, systemOf, codeOf } from '../data/starsystem.js?v=e953a77607';
+import { SIGNALS, ARRIVALS, LOADS, FOUND_IN, PRIZES, SECRETS, DOWN, FAR_PRIZES } from '../data/signals.js?v=e953a77607';
+import { TRIPS, ENCOUNTERS } from '../data/missions.js?v=e953a77607';
+import { PRODUCTS } from '../data/products.js?v=e953a77607';
+import { barred } from './map.js?v=e953a77607';
+import { note, finish } from './jobs.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { SCALE } from '../data/ship.js?v=e953a77607';
+import { placeName } from './missions.js?v=e953a77607';
+import { surveyed } from './quests.js?v=e953a77607';
+import { shipAU, holding } from './orbit.js?v=e953a77607';
+import { add } from './systems.js?v=e953a77607';
+import { notice, expose } from './phenomena.js?v=e953a77607';
+import { alive, chance, clamp, int, log, pick, range, shuffle, DAY } from './util.js?v=e953a77607';
 
 const HOUR = 60, STALE = 8 * DAY, MOST = 2;
 export const knownAtFirst = (sys = STAR_SYSTEM) => [...new Set([sys.star.id, ...Object.values(sys.staples).map((id) => TRIPS.find((t) => t.id === id).site)])];

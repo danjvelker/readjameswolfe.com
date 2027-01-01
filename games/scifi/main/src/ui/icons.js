@@ -1,8 +1,8 @@
 // A picture for everything that can be counted, and for the handful of things that buttons do. Small
 // SVGs, drawn on a 16-unit square. An element is a tile with its symbol on it; everything else is a shape.
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { esc } from './tips.js?v=da99e6ce42';
-import { SIZES } from '../../assets/hulls/index.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { esc } from './tips.js?v=e953a77607';
+import { SIZES } from '../../assets/hulls/index.js?v=e953a77607';
 
 const ELEMENTS = {
   iron: ['Fe', '#a8876e'], copper: ['Cu', '#d9824a'], silicon: ['Si', '#8a93b8'], titanium: ['Ti', '#9fb4bc'], silver: ['Ag', '#d6dbe4'], platinum: ['Pt', '#b9c6c0'], diamond: ['C*', '#c4f2ff'], carbon: ['C', '#7d7880'], rare: ['Nd', '#c48ad0'], lithium: ['Li', '#e08aa0'],
@@ -24,6 +24,10 @@ const SHAPES = {
 };
 // Buttons and marks. Drawn in whatever colour the text is.
 const MARKS = {
+  // Digging, and the sorts of thing that are dug up.
+  spade: p('M8 1.500h8v3h-2.500V11H18v5.500c0 3-2.500 5-6 6.500-3.500-1.500-6-3.500-6-6.500V11h4.500V4.500H8Z'), sun: '<path d="M4 19a8 8 0 0 1 16 0Z"/>' + line('M1 21.500h22M12 3v4M3.500 7l2.800 2.800M20.500 7l-2.800 2.800', 2), bell: p('M12 2c4 0 6 3 6 7 0 5 1 6.500 3 8.500H3C5 15.500 6 14 6 9c0-4 2-7 6-7Z') + '<circle cx="12" cy="20.300" r="2.200"/>',
+  'of-noun': p('M11 2h10.500v10.500L12 22 2 12Zm6 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', ' fill-rule="evenodd"'), 'of-verb': p('M2 9h11V4l9.500 8-9.500 8v-5H2Z'), 'of-key': p('M4 2h16v20H4Zm3 3v2h10V5Zm0 4v2h7V9Zm0 5v1.500h10V14Zm0 3.500V19h10v-1.500Z', ' fill-rule="evenodd"'), 'of-life': p('M3 5h14v2h2.500a3.500 3.500 0 0 1 0 7H17c-.5 3-2.500 5-5 5h-4c-3 0-5-2.500-5-6Zm14 4v3h2a1.500 1.500 0 0 0 0-3ZM2 20.500h17v2H2Z', ' fill-rule="evenodd"'),
+  'of-metal': p('M6.500 5h11L22 18H2Zm1.800 2.500L6 14h3l1.500-6.500Z', ' fill-rule="evenodd"'), 'of-machine': p('M10 1.500h4l.6 3 2.300 1 2.600-1.700 2.700 2.700-1.700 2.600 1 2.300 3 .6v4l-3 .6-1 2.300 1.700 2.600-2.700 2.700-2.600-1.700-2.300 1-.6 3h-4l-.6-3-2.300-1-2.600 1.700-2.700-2.700 1.700-2.600-1-2.300-3-.6v-4l3-.6 1-2.300L2.800 6.500l2.700-2.700 2.600 1.700 2.300-1ZM12 8.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', ' fill-rule="evenodd"'),
   lock: p('M6 10V7.500a6 6 0 0 1 12 0V10h2v12H4V10Zm3 0h6V7.500a3 3 0 0 0-6 0Z', ' fill-rule="evenodd"'),
   star: line('M12 3l2.700 6 6.300.700-4.700 4.300 1.300 6.500L12 17.200 6.400 20.500l1.300-6.500L3 9.700 9.300 9Z', 1.900),
   // The five at the bottom of the screen.
@@ -47,7 +51,8 @@ export function icon(k) {
   if (k.startsWith('g:')) k = 'gear'; const e = ELEMENTS[k]; if (e) return `<i class="ic el" style="--c:${e[1]}" aria-hidden="true">${e[0]}</i>`;
   const s = SHAPES[k] || SHAPES.crates; return `<svg class="ic" viewBox="0 0 16 16" fill="currentColor" style="color:${s[0]}" aria-hidden="true">${s[1]}</svg>`;
 }
-const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=da99e6ce42`, import.meta.url).href;
+export const hullSize = (hull) => SIZES[hull];
+export const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=e953a77607`, import.meta.url).href;
 // What a ship or a station looks like, going by: its plan, seen from above like our own. The small ones are
 // shown smaller, though not by as much as they really are.
 export const shipPic = (hull) => { const [w, h, long] = SIZES[hull]; return `<span class="hull" style="--s:${Math.sqrt(long / 72).toFixed(2)}"><img src="${hullURL(hull)}" width="${w}" height="${h}" alt="" decoding="async"></span>`; };

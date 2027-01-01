@@ -1,20 +1,22 @@
 // The Quests page: what is under way, what has been offered, and what has come of the rest.
 // HTML only; everything it shows is worked out in sim/quests.js.
-import { QUEST_KINDS, BOONS } from '../data/quests.js?v=da99e6ce42';
-import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
-import { ROOM } from '../sim/map.js?v=da99e6ce42';
-import { COMPONENTS } from '../data/materials.js?v=da99e6ce42';
-import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, MOST } from '../sim/quests.js?v=da99e6ce42';
-import { status } from '../sim/missions.js?v=da99e6ce42';
-import { cap, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
-import { tabbed } from './tabs.js?v=da99e6ce42';
-import { building, canBegin, wholeDone } from '../sim/androids.js?v=da99e6ce42';
-import { esc, tip, link } from './tips.js?v=da99e6ce42';
-import { tripBox, chip } from './spacepage.js?v=da99e6ce42';
-import { STAR_SYSTEM, systemOf, placesIn } from '../data/starsystem.js?v=da99e6ce42';
-import { isKnown } from '../sim/probes.js?v=da99e6ce42';
-import { mark } from './icons.js?v=da99e6ce42';
-import { faceURL } from './sprites.js?v=da99e6ce42';
+import { QUEST_KINDS, BOONS } from '../data/quests.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
+import { ROOM } from '../sim/map.js?v=e953a77607';
+import { COMPONENTS } from '../data/materials.js?v=e953a77607';
+import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, UNTIL, MOST } from '../sim/quests.js?v=e953a77607';
+import { status, chartName } from '../sim/missions.js?v=e953a77607';
+import { cap, clock, dayOf } from '../sim/util.js?v=e953a77607';
+import { tabbed } from './tabs.js?v=e953a77607';
+import { building, canBegin, wholeDone } from '../sim/androids.js?v=e953a77607';
+import { esc, tip, link } from './tips.js?v=e953a77607';
+import { tripBox, chip } from './spacepage.js?v=e953a77607';
+import { STAR_SYSTEM, SYSTEMS, systemOf, placesIn, lightYears } from '../data/starsystem.js?v=e953a77607';
+import { scanPart } from '../sim/scans.js?v=e953a77607';
+import { starCalled } from './names.js?v=e953a77607';
+import { isKnown } from '../sim/probes.js?v=e953a77607';
+import { mark } from './icons.js?v=e953a77607';
+import { faceURL } from './sprites.js?v=e953a77607';
 
 export const chances = (p) => (p >= 1 ? 'Certain to work' : p >= 0.8 ? 'Very likely to work' : p >= 0.62 ? 'Likely to work' : p >= 0.42 ? 'Could go either way' : 'A long shot');
 const ship = (html) => html.replace(/\*([^*]+)\*/g, '<i>$1</i>'); // the names of ships
@@ -33,9 +35,13 @@ function along(w, q) {
   if (s.t === 'give') { const p = price(s.res), o = owed(q, s), all = Object.values(p).reduce((a, b) => a + b, 0), to = Object.values(o).reduce((a, b) => a + b, 0); return [1 - to / all, `${Math.round((1 - to / all) * 100)}% handed over`]; }
   if (s.t === 'hold') return [q.n / n, `${Math.floor(q.n)} of ${n} hours. ${HOLDS[s.what].ok(w) ? 'Going well' : 'Not counting at the moment'}`];
   if (s.t === 'wait') return [q.n / n, `${Math.max(1, Math.ceil(n - q.n))} hours to go`];
+  if (s.t === 'look') return [scanPart(w, s.star), w.scan.on === s.star ? `${Math.round(scanPart(w, s.star) * 100)}% seen` : 'The telescope is not on it'];
+  if (s.t === 'until') return UNTIL[s.what].now(w);
+  if (s.t === 'be') return [null, goingTo(w, s) ? 'On the way' : 'The ship is somewhere else'];
   return [null, 'You have to choose'];
 }
-const asks = (w, q) => { const s = stepOf(q); return s.t === 'choose' || (s.t === 'fly' && !flightOut(w, q)) || (s.t === 'give' && !q.auto && w.t >= q.next); }; // it is waiting for you
+const goingTo = (w, s) => (s.at ? (w.orbit.going?.to || w.orbit.wait?.to) === s.at : (w.jump?.to || w.spool?.to) === s.star);
+const asks = (w, q) => { const s = stepOf(q); return (s.t === 'look' && w.scan.on !== s.star) || (s.t === 'be' && !goingTo(w, s)) || s.t === 'choose' || (s.t === 'fly' && !flightOut(w, q)) || (s.t === 'give' && !q.auto && w.t >= q.next); }; // it is waiting for you
 export const pressing = (w) => underway(w).filter((q) => isUrgent(q) && asks(w, q));
 
 const soon = (w, q) => (q.until && q.until - w.t < 2 * 1440);
@@ -91,6 +97,9 @@ function now(w, q) {
   const s = stepOf(q), [k, text] = along(w, q); let act = '';
   if (s.t === 'choose') act = choices(w, q).map((o) => { const c = o.who != null && w.crew[o.who]; return `<button class="option" ${cmd(q, 'choose', { i: o.i })}${o.why ? ' disabled' : ''}><b>${ship(esc(o.label))}</b>${c ? `<span>${esc(c.name)}, ${esc(OCCUPATIONS[c.occ].name.toLowerCase())}. ${esc(o.skill)} ${Math.round(o.level)} of 20.</span>` : ''}<span class="sub">${o.odds != null ? chances(o.odds) + '. ' : ''}${ship(esc(o.hint))}${Object.keys(o.cost).length ? ` Costs ${list(o.cost)}.` : ''}</span>${o.why ? `<span class="warn">${esc(o.why)}</span>` : ''}</button>`; }).join('');
   else if (s.t === 'fly') act = `${flightOut(w, q) ? '<p class="ok">A flight is out. This step is finished when it is home.</p>' : '<p>Any flight there will do, including one that goes regularly.</p>'}${systemOf(s.site) === STAR_SYSTEM ? '' : `<p class="warn">That is round another star. The whole ship has to go there first.</p><button class="wide" data-a="spaceview:cluster">Show the nearest stars</button>`}<button class="wide" data-a="body:${s.site}">Show ${esc(chartOf(s))}, on the star map</button>${tripBox(w, s.site, null, false)}`;
+  else if (s.t === 'until') { const [a, label] = UNTIL[s.what].go(w); act = `<button class="wide go" data-a="${a}">${label}</button>`; }
+  else if (s.t === 'look') act = `<button class="wide go" data-a="star:${s.star}">${w.scan.on === s.star ? 'See how it is going' : 'Show it, among the nearest stars'}</button>`;
+  else if (s.t === 'be') { const far = s.star || systemOf(s.at).id; act = far !== w.system ? `<p>${s.at ? 'That is round another star. ' : ''}${esc(cap(starCalled(SYSTEMS[far])))} is ${lightYears(w.system, far).toFixed(1)} light years away.</p><button class="wide go" data-a="star:${far}">Show it, among the nearest stars</button>` : `<button class="wide go" data-a="body:${s.at}">Show ${esc(chartName(s.at))}, on the star map</button>`; }
   else if (s.t === 'survey') act = `<div class="orbs">${placesIn().map((b) => `<button data-a="body:${b.id}" aria-label="${esc(b.name)}${isKnown(w, b.id) ? ', looked at' : ''}" class="${isKnown(w, b.id) ? 'seen' : ''}">${chip(b)}${isKnown(w, b.id) ? mark('tick') : ''}</button>`).join('')}</div><button class="wide" data-a="roomtab:hangar/probes">Send probes</button>`;
   else if (s.t === 'work') {
     const t = w.tasks[`quest:q${q.id}`], at = w.crew.filter((c) => c.act?.taskKey === `quest:q${q.id}`);

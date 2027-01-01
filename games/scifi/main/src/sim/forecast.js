@@ -1,14 +1,14 @@
 // Where the stores are heading. The figures come from what has really been coming in and going
 // out over the last day (see tally in systems.js), and from the flights that are out or on the
 // rota. Read-only: nothing here changes the world, and nothing here is certain.
-import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
-import { DISH_IDS } from './table.js?v=da99e6ce42';
-import { itemOf } from './queue.js?v=da99e6ce42';
-import { CAPS, SAMPLE } from './systems.js?v=da99e6ce42';
-import { tripById, tripOf, fuelFor, placeName } from './missions.js?v=da99e6ce42';
-import { legOf } from './orbit.js?v=da99e6ce42';
-import { barred } from './map.js?v=da99e6ce42';
-import { alive, cap, clamp, DAY } from './util.js?v=da99e6ce42';
+import { PRODUCTS } from '../data/products.js?v=e953a77607';
+import { DISH_IDS } from './table.js?v=e953a77607';
+import { itemOf } from './queue.js?v=e953a77607';
+import { CAPS, SAMPLE } from './systems.js?v=e953a77607';
+import { tripById, tripOf, fuelFor, placeName } from './missions.js?v=e953a77607';
+import { legOf } from './orbit.js?v=e953a77607';
+import { barred } from './map.js?v=e953a77607';
+import { alive, cap, clamp, DAY } from './util.js?v=e953a77607';
 
 // Some things are easier to follow together: a brick of protein becomes a dinner and is still food.
 // The rest are whole shelves, and halves of shelves, for whoever only wants to know whether there is more or less.

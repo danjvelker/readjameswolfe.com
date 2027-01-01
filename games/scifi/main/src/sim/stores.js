@@ -1,15 +1,15 @@
 // Materials, components, and the workshop. Ore is smelted into metals (see `smelt` in sim/work.js),
 // metals are made into components (see sim/queue.js for how much, and when), and a machine
 // that has failed wants the component that failed in it. Without one it can be made to do, for a while.
-import { COMPONENTS, KITS } from '../data/materials.js?v=da99e6ce42';
-import { GEAR } from '../data/gear.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { EQUIP_SPOTS } from './map.js?v=da99e6ce42';
-import { add, use, CAPS } from './systems.js?v=da99e6ce42';
-import { duty } from './duties.js?v=da99e6ce42';
-import { lacking } from './queue.js?v=da99e6ce42';
-import { note, finish, made } from './jobs.js?v=da99e6ce42';
-import { chance, log, pick, think } from './util.js?v=da99e6ce42';
+import { COMPONENTS, KITS } from '../data/materials.js?v=e953a77607';
+import { GEAR } from '../data/gear.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { EQUIP_SPOTS } from './map.js?v=e953a77607';
+import { add, use, CAPS } from './systems.js?v=e953a77607';
+import { duty } from './duties.js?v=e953a77607';
+import { lacking } from './queue.js?v=e953a77607';
+import { note, finish, made } from './jobs.js?v=e953a77607';
+import { chance, log, pick, think } from './util.js?v=e953a77607';
 
 export const storesState = () => ({ gear: {}, bench: [] });
 export const STARTING = { probe: 4, probe2: 1, probe3: 0, iron: 34, copper: 20, silicon: 18, titanium: 7, carbon: 16, rare: 7, wire: 11, circuit: 10, bearing: 9, seal: 10, plate: 7, motor: 7,

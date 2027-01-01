@@ -1,42 +1,44 @@
 // The compendium: everything aboard and around the ship, looked up. HTML only; it is given the
 // page to show and never remembers it. Built from the tables that the simulation itself reads.
-import { GLOSSARY } from '../data/glossary.js?v=da99e6ce42';
-import { SPECIES } from '../data/species.js?v=da99e6ce42';
-import { RARITIES, TEENS, YOUNG } from '../data/ranks.js?v=da99e6ce42';
-import { OCCUPATIONS, DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
-import { SKILL_CATALOGUE, SUPPLEMENTARY_SKILLS, SKILL_ATTRIBUTE, ATTRIBUTES } from '../data/skills.js?v=da99e6ce42';
-import { TRAITS } from '../data/traits.js?v=da99e6ce42';
-import { SCALE, ROOMS, AREAS, POWER_GROUPS, SHIP } from '../data/ship.js?v=da99e6ce42';
-import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
-import { WORK } from '../data/work.js?v=da99e6ce42';
-import { WING, VITAL, SIDES } from '../data/wings.js?v=da99e6ce42';
-import { TENETS } from '../data/beliefs.js?v=da99e6ce42';
-import { POLICIES, ORDERS, ANNOUNCEMENTS, RESOURCE_FOCUS, PRIORITY_LEVELS, PRIORITY_NOTES } from '../data/policies.js?v=da99e6ce42';
-import { FESTIVALS, TEMPER, minds } from '../data/festivals.js?v=da99e6ce42';
-import { scanned } from '../sim/scans.js?v=da99e6ce42';
-import { systemOf as homeStar } from '../data/starsystem.js?v=da99e6ce42';
-import { SYSTEMS, systemOf, derive, hill, roche, starLuminosity } from '../data/starsystem.js?v=da99e6ce42';
-import { TRIPS, KINDS, MODELS } from '../data/missions.js?v=da99e6ce42';
-import { METALS, COMPONENTS, KITS, RES_NAMES, costText } from '../data/materials.js?v=da99e6ce42';
-import { PIECES } from '../data/androids.js?v=da99e6ce42';
-import { GEAR, GEAR_KINDS } from '../data/gear.js?v=da99e6ce42';
-import { AILMENTS, ILL_KINDS } from '../data/ailments.js?v=da99e6ce42';
-import { TRADERS } from '../data/trade.js?v=da99e6ce42';
-import { known } from '../sim/health.js?v=da99e6ce42';
-import { DUTIES } from '../data/duties.js?v=da99e6ce42';
-import { dutiesIn } from '../sim/duties.js?v=da99e6ce42';
-import { machineNote } from './machines.js?v=da99e6ce42';
-import { ROOM_DOES, MACHINE_DOES, STORES, ORBITS, LIFE, RUNNING } from '../data/compendium.js?v=da99e6ce42';
-import { keeperOf } from '../sim/tasks.js?v=da99e6ce42';
-import { ROOM, EQUIP_SPOTS } from '../sim/map.js?v=da99e6ce42';
-import { CAPS, REACTOR_MAX } from '../sim/systems.js?v=da99e6ce42';
-import { placeName, fuelFor } from '../sim/missions.js?v=da99e6ce42';
-import { stage } from '../sim/wings.js?v=da99e6ce42';
-import { alive, cap, lower } from '../sim/util.js?v=da99e6ce42';
-import { PRODUCTS, CHEMICALS } from '../data/products.js?v=da99e6ce42';
-import { placeOf } from '../sim/queue.js?v=da99e6ce42';
-import { esc, tip, PRIO } from './tips.js?v=da99e6ce42';
-import { faceURL } from './sprites.js?v=da99e6ce42';
+import { GLOSSARY } from '../data/glossary.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=e953a77607';
+import { RARITIES, TEENS, YOUNG } from '../data/ranks.js?v=e953a77607';
+import { OCCUPATIONS, DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
+import { SKILL_CATALOGUE, SUPPLEMENTARY_SKILLS, SKILL_ATTRIBUTE, ATTRIBUTES } from '../data/skills.js?v=e953a77607';
+import { TRAITS } from '../data/traits.js?v=e953a77607';
+import { SCALE, ROOMS, AREAS, POWER_GROUPS, SHIP } from '../data/ship.js?v=e953a77607';
+import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
+import { WORK } from '../data/work.js?v=e953a77607';
+import { WING, VITAL, SIDES } from '../data/wings.js?v=e953a77607';
+import { TENETS } from '../data/beliefs.js?v=e953a77607';
+import { POLICIES, ORDERS, ANNOUNCEMENTS, RESOURCE_FOCUS, PRIORITY_LEVELS, PRIORITY_NOTES } from '../data/policies.js?v=e953a77607';
+import { FESTIVALS, TEMPER, minds } from '../data/festivals.js?v=e953a77607';
+import { scanned } from '../sim/scans.js?v=e953a77607';
+import { systemOf as homeStar } from '../data/starsystem.js?v=e953a77607';
+import { SYSTEMS, systemOf, placeById, derive, hill, roche, starLuminosity } from '../data/starsystem.js?v=e953a77607';
+import { TRIPS, KINDS, MODELS } from '../data/missions.js?v=e953a77607';
+import { METALS, COMPONENTS, KITS, RES_NAMES, costText } from '../data/materials.js?v=e953a77607';
+import { PIECES } from '../data/androids.js?v=e953a77607';
+import { GEAR, GEAR_KINDS } from '../data/gear.js?v=e953a77607';
+import { AILMENTS, ILL_KINDS } from '../data/ailments.js?v=e953a77607';
+import { ANCIENTS, ANCIENT_IDS, TRACES, TRACE_IDS, PLACES, PLACE_IDS, STEPS, STEP_IDS, OLD_WORKS } from '../data/ancients.js?v=e953a77607';
+import { TRADERS } from '../data/trade.js?v=e953a77607';
+import { COLONIES, SORTS, STATES, tieOf, souls } from '../data/colonies.js?v=e953a77607';
+import { known } from '../sim/health.js?v=e953a77607';
+import { DUTIES } from '../data/duties.js?v=e953a77607';
+import { dutiesIn } from '../sim/duties.js?v=e953a77607';
+import { machineNote } from './machines.js?v=e953a77607';
+import { ROOM_DOES, MACHINE_DOES, STORES, ORBITS, LIFE, RUNNING } from '../data/compendium.js?v=e953a77607';
+import { keeperOf } from '../sim/tasks.js?v=e953a77607';
+import { ROOM, EQUIP_SPOTS } from '../sim/map.js?v=e953a77607';
+import { CAPS, REACTOR_MAX } from '../sim/systems.js?v=e953a77607';
+import { placeName, fuelFor } from '../sim/missions.js?v=e953a77607';
+import { stage } from '../sim/wings.js?v=e953a77607';
+import { alive, cap, lower } from '../sim/util.js?v=e953a77607';
+import { PRODUCTS, CHEMICALS } from '../data/products.js?v=e953a77607';
+import { placeOf } from '../sim/queue.js?v=e953a77607';
+import { esc, tip, PRIO } from './tips.js?v=e953a77607';
+import { faceURL } from './sprites.js?v=e953a77607';
 
 const n1 = (v) => (v >= 100 ? Math.round(v).toLocaleString('en-GB') : String(+v.toFixed(v < 1 ? 2 : 1)));
 const go = (key, text) => `<button class="see" data-a="book:${esc(key)}">${esc(text)}</button>`;
@@ -75,7 +77,13 @@ export const SECTIONS = [
     const here = alive(w).filter((c) => c.species === id), guarded = Object.keys(SPECIES).filter((k) => s.wary[k]), jobs = Object.entries(s.jobs).filter(([, v]) => v >= 2).map(([k]) => k);
     const need = Object.entries(s.needs).map(([k, v]) => [k, v]).filter(([, v]) => Math.abs(v - 1) >= 0.1).map(([k, v]) => `${v > 1 ? 'more' : 'less'} ${{ hunger: 'food', thirst: 'water', rest: 'sleep', social: 'company', recreation: 'fun', hygiene: 'washing' }[k]}`);
     return `<p>${esc(s.about)}</p><p>${esc(s.ways)}</p><p>${esc(TEMPER[id].about)}</p>${facts([['Temperament', esc(TEMPER[id].word)], ['Age aboard', age(s.ages)], Object.keys(s.attr).length && ['Tends to have', Object.entries(s.attr).map(([a, v]) => `${v > 0 ? 'more' : 'less'} ${a}`).join(', ')], need.length && ['Needs', need.join(', ')], ['Guarded at first with', guarded.map((k) => esc(SPECIES[k].plural)).join(', ') || 'Nobody in particular'], ['Names like', esc(`${s.a[3]} ${s.b[2]}, ${s.a[6]} ${s.b[5]}`)]])}
-    <h3>Often good at</h3>${skillsOf(s.gifts)}${s.trials.length ? `<h3>Often finds hard</h3>${skillsOf(s.trials)}` : ''}<h3>Often works as</h3>${sees(jobs.map((k) => go('jobs/' + k, OCCUPATIONS[k].name)))}<h3>Holidays</h3>${sees(Object.entries(FESTIVALS).filter(([, f]) => f.host === id).map(([k, f]) => go('holidays/' + k, f.name)))}<p class="sub">These are tendencies. Everybody is still themselves.</p>${people(here, `Aboard now (${here.length})`)}`; } })) },
+    <h3>Often good at</h3>${skillsOf(s.gifts)}${s.trials.length ? `<h3>Often finds hard</h3>${skillsOf(s.trials)}` : ''}<h3>Often works as</h3>${sees(jobs.map((k) => go('jobs/' + k, OCCUPATIONS[k].name)))}<h3>Holidays</h3>${sees(Object.entries(FESTIVALS).filter(([, f]) => f.host === id).map(([k, f]) => go('holidays/' + k, f.name)))}<h3>Away from the ship</h3>${Object.keys(SPECIES).filter((k) => k !== id).map((k) => { const [t, text] = tieOf(id, k); return `<div class="tie ${t}"><b>${esc(SPECIES[k].plural)}</b><span>${STATES[t]}</span><p>${esc(text)}</p></div>`; }).join('')}${sees(COLONIES.filter((c) => c.people === id && scanned(w, systemOf(c.at).id)).map((c) => go('colonies/' + c.id, cap(c.name))))}<p class="sub">These are tendencies. Everybody is still themselves.</p>${people(here, `Aboard now (${here.length})`)}`; } })) },
+  { id: 'colonies', name: 'Cities and holds', note: 'Who lives out here, as far as anybody aboard has heard.', list: () => COLONIES.map((c) => { const b = placeById(c.at), S = systemOf(c.at); return { id: String(c.id), star: S.id, group: S.star.name, name: cap(c.name), sub: `${SPECIES[c.people].plural}, ${c.orbit ? 'over' : 'on'} ${c.moon || placeName(c.at)}`, find: `${c.note} ${SORTS[c.sort]}`, html: () => `<p>${esc(c.note)}</p>${facts([['What it is', SORTS[c.sort]], ['Who lives there', go('peoples/' + c.people, SPECIES[c.people].plural)], ['How many', souls(c.n)], ['Where', esc(c.moon ? `${c.moon}, a moon of ${placeName(c.at)}` : cap(placeName(c.at)))]])}<button class="wide" data-a="body:${b.id}">Show it on the star map</button>` }; }) },
+  { id: 'ancients', name: 'The ancients', note: 'Who was here before anybody, and what can be learnt from what they left.', list: () => [
+    ...ANCIENT_IDS.map((of) => { const A = ANCIENTS[of]; return { id: of, name: A.name, sub: 'Nobody can talk to them', group: 'Peoples', find: A.say, html: (w) => `<p>${esc(A.say)}</p>${w.digs.known[of]?.length ? `<p>${esc(A.about)}</p><h3>What is understood</h3>${STEP_IDS.filter((k) => w.digs.known[of].includes(k)).map((k) => `<p><b>${esc(STEPS[k].name)}.</b> ${esc(A.learn[k])}</p>`).join('')}` : '<p class="sub">Nothing of theirs has been understood yet.</p>'}<button class="wide" data-a="finds:">See what has been found</button>` }; }),
+    ...TRACE_IDS.map((k) => ({ id: k, name: TRACES[k].name, sub: '', group: 'Sorts of find', find: TRACES[k].note, html: () => `<p>${esc(TRACES[k].note)}</p>` })),
+    ...PLACE_IDS.map((k) => ({ id: 'at-' + k, name: PLACES[k].name, sub: '', group: 'Places to dig', find: PLACES[k].say, html: () => `<p>${esc(PLACES[k].say)}</p><p>Most often: ${Object.entries(PLACES[k].weigh).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => esc(lower(TRACES[x].name))).join(' and ')}.</p>` })),
+    ...STEP_IDS.map((k) => ({ id: 'step-' + k, name: STEPS[k].name, sub: '', group: 'What can be understood', find: '', html: () => `${STEPS[k].after?.length ? `<p>It comes after: ${STEPS[k].after.map((x) => esc(lower(STEPS[x].name))).join(', ')}.</p>` : ''}${facts(Object.entries(STEPS[k].needs).map(([x, n]) => [TRACES[x].name, `${n}`]))}<h3>What may come of it</h3>${Object.values(OLD_WORKS).filter((o) => o.step === k).map((o) => `<p><b>${esc(o.name)}.</b> ${esc(o.gives[0])}.</p>`).join('') || '<p class="sub">The next thing.</p>'}` }))] },
   { id: 'rooms', name: 'Rooms', note: 'What each room is for, and what happens if it is neglected.', list: () => ROOMS.map((r) => ({ id: r.id, name: r.name, sub: r.dept ? DEPARTMENTS[r.dept].name : 'Shared', group: wingName(r.id), find: ROOM_DOES[r.id], html: (w) => {
     const m = {}; for (const e of ROOM[r.id].equip) if (EQUIPMENT[e.type].machine) m[e.type] = (m[e.type] || 0) + 1; const jobs = Object.entries(OCCUPATIONS).filter(([, o]) => o.room === r.id), done = doneIn(r.id), keep = keeperOf(r.id);
     return `<p>${esc(ROOM_DOES[r.id])}</p><p class="why">${esc(r.desc)}</p><button class="wide" data-a="room:${r.id}">Show it on the ship</button>${dutiesIn(r.id).map((d) => `<p><b>${esc(DUTIES[d].name)}.</b> ${esc(DUTIES[d].does)}</p>`).join('')}${facts([['Part of', esc(wingName(r.id))], ['Run by', r.dept ? DEPARTMENTS[r.dept].name : 'Nobody in particular'], ['Power', `${r.power} kW, with ${POWER_GROUPS[r.group].toLowerCase()}`], done.length && ['Work done here', esc(cap(done.join(', ')))], Object.keys(m).length && ['Machines kept by', esc(`${OCCUPATIONS[keep].name}s`)]])}

@@ -3,7 +3,7 @@
 // the wings stand off from that on walkways, at least two each, so that nobody can be cut off by one
 // bad day. Its plan is drawn by tools/wheel.js.
 // See data/ship.js for how a layout is written; the shape of each room comes from the plan.
-import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=da99e6ce42';
+import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=e953a77607';
 
 // Where each wing's name is written, from the middle of the ship.
 const wings = [
@@ -12,7 +12,7 @@ const wings = [
 ].map(([name, x, y, color]) => ({ name, x: centre.x + x, y: centre.y + y, color }));
 const areas = {
   command: { name: 'the Command wing', rooms: ['bridge', 'ops', 'comms', 'observation', 'security', 'brig', 'armory'] }, science: { name: 'the Science wing', rooms: ['xenolab', 'genlab', 'vivarium', 'chemlab', 'astrometrics', 'physics', 'study3'] },
-  arcana: { name: 'the Magic wing', rooms: ['thaumic', 'scrying', 'grimoire', 'crystal', 'wardforge', 'archive', 'xenoarch'] }, medical: { name: 'Medical', rooms: ['medbay', 'medlab'] },
+  arcana: { name: 'the Magic wing', rooms: ['thaumic', 'scrying', 'grimoire', 'crystal', 'wardforge', 'archive'] }, digs: { name: 'the Xenoarchaeology wing', rooms: ['xenoarch'] }, medical: { name: 'Medical', rooms: ['medbay', 'medlab'] },
   residential: { name: 'the starboard Residential wing', rooms: ['mess', 'kitchen', 'recreation', 'quartersA', 'quartersB', 'sanitation', 'study2'] }, residential2: { name: 'the port Residential wing', rooms: ['mess2', 'kitchen2', 'recreation2', 'quartersC', 'quartersD', 'sanitation2'] },
   middle: { name: 'the middle of the ship', rooms: ['common', 'study', 'washrooms'] }, lifesupport: { name: 'Life Support', rooms: ['hydroponics', 'hydroponics2', 'foodproc', 'water', 'air', 'waste'] },
   engineering: { name: 'Engineering', rooms: ['reactor', 'control', 'engine', 'storage'] }, fabrication: { name: 'the Fabrication wing', rooms: ['foundry', 'nanofab', 'workshop'] }, cargo: { name: 'Cargo', rooms: ['cargo', 'counting', 'freight'] }, hangar: { name: 'the Hangar wing', rooms: ['hangar', 'loading', 'robotics', 'androids'] },

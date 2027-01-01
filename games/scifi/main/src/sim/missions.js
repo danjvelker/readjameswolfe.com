@@ -2,30 +2,31 @@
 // and come back with something the ship needs. The commander chooses where, and
 // who if they like; otherwise the flight deck does. Some flights are on the rota, and go every few days. Left to themselves, they go to the nearest safe place when stores run low.
 // A flight is a plain object on its craft: prep, out, there, back. Data in data/missions.js.
-import { duty } from './duties.js?v=da99e6ce42';
-import { SHIP, SCALE } from '../data/ship.js?v=da99e6ce42';
-import { MODELS, TRIPS, ENCOUNTERS, KINDS, NEW_CREATURES, RETURNS } from '../data/missions.js?v=da99e6ce42';
-import { STAR_SYSTEM, codeOf, placeById, systemOf, apart } from '../data/starsystem.js?v=da99e6ce42';
-import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=da99e6ce42';
-import { ROOM, shut, barred } from './map.js?v=da99e6ce42';
-import { GEAR } from '../data/gear.js?v=da99e6ce42';
-import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
-import { FIRST_ROTA } from '../data/products.js?v=da99e6ce42';
-import { supply } from './queue.js?v=da99e6ce42';
-import { skill, gainXp } from './crew.js?v=da99e6ce42';
-import { stow } from './stores.js?v=da99e6ce42';
-import { afflict, worst } from './health.js?v=da99e6ce42';
-import { plan as planTale, sceneById, autopack, overloaded, helps, guard } from './landings.js?v=da99e6ce42';
-import { add, gain, use, hurt, die, CAPS } from './systems.js?v=da99e6ce42';
-import { begin } from './activities.js?v=da99e6ce42';
-import { notice, expose } from './phenomena.js?v=da99e6ce42';
-import { apply } from './scenes.js?v=da99e6ce42';
-import { factor } from './boons.js?v=da99e6ce42';
-import { flightHome, sceneFor } from './quests.js?v=da99e6ce42';
-import { visit, worked, depthAt } from './probes.js?v=da99e6ce42';
-import { shipPos, legOf, holding } from './orbit.js?v=da99e6ce42';
-import { note as job, finish, jobOf, made } from './jobs.js?v=da99e6ce42';
-import { clamp, chance, range, pick, log, think, remember, alive, byId, cap, DAY } from './util.js?v=da99e6ce42';
+import { duty } from './duties.js?v=e953a77607';
+import { SHIP, SCALE } from '../data/ship.js?v=e953a77607';
+import { MODELS, TRIPS, ENCOUNTERS, KINDS, NEW_CREATURES, RETURNS, SAMARITANS } from '../data/missions.js?v=e953a77607';
+import { STAR_SYSTEM, codeOf, placeById, systemOf, apart } from '../data/starsystem.js?v=e953a77607';
+import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=e953a77607';
+import { ROOM, shut, barred } from './map.js?v=e953a77607';
+import { GEAR } from '../data/gear.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { FIRST_ROTA } from '../data/products.js?v=e953a77607';
+import { supply } from './queue.js?v=e953a77607';
+import { skill, gainXp } from './crew.js?v=e953a77607';
+import { stow } from './stores.js?v=e953a77607';
+import { afflict, worst } from './health.js?v=e953a77607';
+import { plan as planTale, sceneById, autopack, overloaded, helps, guard } from './landings.js?v=e953a77607';
+import { add, gain, use, hurt, die, CAPS } from './systems.js?v=e953a77607';
+import { begin } from './activities.js?v=e953a77607';
+import { notice, expose } from './phenomena.js?v=e953a77607';
+import { apply } from './scenes.js?v=e953a77607';
+import { factor } from './boons.js?v=e953a77607';
+import { flightHome, sceneFor } from './quests.js?v=e953a77607';
+import { visit, worked, depthAt } from './probes.js?v=e953a77607';
+import { shipPos, legOf, holding, orbitFuel, orbitHours, canOrbit, inOrbit } from './orbit.js?v=e953a77607';
+import { soulsAt } from '../data/colonies.js?v=e953a77607';
+import { note as job, finish, jobOf, made } from './jobs.js?v=e953a77607';
+import { clamp, chance, range, pick, log, think, remember, alive, byId, cap, DAY } from './util.js?v=e953a77607';
 
 export const missionsState = (seed = 0) => ({ flights: 0, sorties: [], rota: FIRST_ROTA.map(([trip, every], i) => ({ trip, every, next: 600 + i * 420, last: null, why: null, told: 0 })), craft: ['shuttle', 'miner'].flatMap((type) => Array.from({ length: SHIP.craft[type] }, (_, i) => ({ type, no: i + 1, tag: `${MODELS[type].tag} ${i + 1}`, name: MODELS[type].names[i][Math.abs(seed) % 3] }))).map((c, i) => ({ id: i, ...c, cond: [84, 77, 70, 80, 66, 74, 88][i], flight: null })) });
 // A wreck is in the hangar, and is not a craft yet. Where there is no mining rig, a shuttle does its work, slowly.
@@ -138,7 +139,7 @@ function step(w, c, f) {
   for (const x of p) if (x.act?.kind !== 'away') seat(w, x, f); // whatever else happens, they are out there
   if (f.ask && !f.ask.done && w.t >= f.ask.until) choose(w, c.id, temper(w, f), true);
   if (f.tale && !f.tale.over && f.ask?.done && w.t >= f.ask.until) onward(w, c.id);
-  if (f.phase === 'lost') { if (w.t >= f.until) limp(w, c, f, p); return; }
+  if (f.phase === 'lost') { if (!f.sos && w.t - f.t >= ALONE) distress(w, c.id, true); if (!signalled(w, c, f) && w.t >= f.until && w.orbit.going?.fetch !== c.id && f.sos?.who == null) limp(w, c, f, p); return; }
   if (w.t < f.until || (f.ask && !f.ask.done) || (f.tale && !f.tale.over)) return;
   if (f.phase === 'out') { f.phase = 'there'; f.t = w.t; f.until = w.t + (f.kind === 'rescue' ? 1 : tripOf(f).there) * HOUR; note(f, w, `Arrived at ${placeName(f.site)}.`); if (f.kind === 'expedition') land(w, c, f); return; }
   if (f.phase === 'there') { if (!f.met && f.kind !== 'rescue') { f.met = true; if (chance(w, 0.72) && encounter(w, c, f)) return; } return gather(w, c, f, p); }
@@ -213,8 +214,8 @@ function tell(w, c, f, fx) {
 
 // --- getting stuck, and being fetched ---------------------------------------------
 function strand(w, c, f) {
-  f.phase = 'lost'; f.t = w.t; f.until = w.t + 60 * HOUR; note(f, w, 'The engine will not start.');
-  log(w, 'space', `${cap(c.name)} is stranded at ${placeName(f.site)}, with ${both(crewOf(w, f))} aboard. They have air for about two and a half days.`, { chars: f.who, room: 'hangar', sev: 3, why: 'Another craft can go and fetch them.' });
+  f.phase = 'lost'; f.t = w.t; f.until = w.t + 60 * HOUR; note(f, w, 'The engine will not start.'); f.sos = null;
+  log(w, 'space', `${cap(c.name)} is stranded at ${placeName(f.site)}, with ${both(crewOf(w, f))} aboard. They have air for about two and a half days.`, { chars: f.who, room: 'hangar', sev: 3, why: 'Another craft can fetch them, the ship can go and get them, or they can call for help and see who comes.' });
 }
 export const stranded = (w) => w.craft.filter((c) => c.flight?.phase === 'lost');
 export function rescuers(w, lost) {
@@ -225,6 +226,36 @@ export function rescue(w, id, self = false) {
   const lost = w.craft[id]; if (lost?.flight?.phase !== 'lost' || w.craft.some((c) => c.flight?.other === id)) return false; const o = rescuers(w, lost); if (o.why || !o.who) return false;
   prepare(w, o.craft, { trip: lost.flight.trip, kind: 'rescue', site: lost.flight.site, other: id, out: o.hours, who: [o.who.id], cost: o.cost, self }); o.craft.flight.met = true;
   log(w, 'space', `${o.who.name} is taking ${o.craft.name} to fetch ${lost.name}.`, { chars: [o.who.id], room: 'hangar', sev: 2, why: self ? 'Nobody on the flight deck was going to wait to be asked.' : 'You sent them.' }); return true;
+}
+// The ship can go and get them itself. It takes whoever it is aboard, with everything in the hold. A belt is not somewhere that
+// it can stay, so it goes alongside and comes back. Anybody else who is out is waited for first.
+export function fetching(w, c) {
+  const at = c.flight?.site, stay = canOrbit(at), near = inOrbit(w, at), cost = near ? 0 : Math.round(orbitFuel(w, at) * (stay ? 1 : 1.3)), hours = near ? 1 : Math.round(orbitHours(w, at) * (stay ? 1 : 1.5)), n = w.craft.filter((x) => x !== c && x.flight && x.flight.phase !== 'lost').length + (w.digs?.party ? 1 : 0);
+  return { stay, cost, hours, going: w.orbit.going?.fetch === c.id, why: w.jump ? 'The ship is between stars.' : w.spool ? 'The ship is getting ready to jump.' : w.orbit.going || w.orbit.wait ? 'The ship is moving already.' : n ? 'Somebody else is out, and would be left behind.' : w.res.fuel < cost ? 'There is not enough star fuel to go.' : !w.reactor.online && !near ? 'The reactor is not running.' : null };
+}
+export function fetch(w, id) {
+  const c = w.craft[id]; if (c?.flight?.phase !== 'lost') return false; const o = fetching(w, c), at = c.flight.site; if (o.why || o.going) return false; use(w, 'fuel', o.cost, 'Fetching somebody'); w.trade.at = null;
+  const to = o.stay ? at : w.orbit.at || 'star'; w.orbit = { at: w.orbit.at, going: { to, from: w.orbit.at, t: w.t, until: w.t + o.hours * HOUR, fetch: id }, wait: null }; job(w, 'orbit', 0, { to, fetch: id }); note(c.flight, w, 'The ship is coming for them.');
+  log(w, 'command', `The ship is going to fetch ${c.name}, from ${placeName(at)}.`, { chars: c.flight.who, room: 'bridge', sev: 2, why: `It takes about ${o.hours} ${o.hours === 1 ? 'hour' : 'hours'}${o.cost ? `, and has taken ${o.cost} star fuel` : ''}. Nobody need go outside.` }); return true;
+}
+// The ship has arrived somewhere. Anything of ours that is stranded there is lifted straight into the hangar.
+export function winch(w, at, id = null) {
+  for (const c of w.craft) { const f = c.flight; if (f?.phase !== 'lost' || !(c.id === id || f.site === at)) continue; const p = crewOf(w, f); if (!p.length) { lost(w, c, f); continue; }
+    for (const x of p) { think(w, x, 'The whole ship came for us', 20, 120); x.psych.loyalty = clamp(x.psych.loyalty + 8, 0, 100); } for (const x of w.craft) if (x.flight?.other === c.id) Object.assign(x.flight, { phase: 'back', t: w.t, until: w.t + HOUR });
+    log(w, 'space', `${cap(c.name)} has been lifted out of the sky with a long hook, and put back in the hangar.`, { chars: f.who, room: 'hangar', sev: 3, fx: 'cheer', mine: true, why: 'The ship went for them itself.' }); home(w, c, f, p); }
+}
+// Or they can call for help. They do it by themselves if nobody has done anything for them by then. Where there are more people about, somebody hears it sooner.
+const ALONE = 8 * HOUR;
+export const heard = (w, c) => { const n = soulsAt(c.flight.site); return n > 1e5 ? 0.16 : n ? 0.11 : 0.065; }; // each hour
+export function distress(w, id, self = false) {
+  const c = w.craft[id], f = c?.flight; if (f?.phase !== 'lost' || f.sos) return false; f.sos = { t: w.t, next: w.t + HOUR, who: null, until: null }; note(f, w, 'They are calling for help, on every channel that there is.');
+  log(w, 'space', `${cap(c.name)} is sending out a distress signal.`, { chars: f.who, room: 'comms', sev: 2, why: self ? 'Nobody had come, so they turned it on themselves.' : 'You told them to. Anybody who is passing may hear it, and some of them will stop.' }); return true;
+}
+function signalled(w, c, f) {
+  const s = f.sos; if (!s || s.who != null && w.t < s.until) return false;
+  if (s.who == null) { if (w.t < s.next) return false; s.next = w.t + HOUR; if (!chance(w, heard(w, c))) return false; s.who = Math.floor(range(w, 0, SAMARITANS.length)); s.t = w.t; s.until = w.t + Math.round(range(w, 2, 7)) * HOUR; const a = SAMARITANS[s.who]; note(f, w, `They have been heard, by ${a.who}.`); log(w, 'space', `Somebody has answered ${c.name}: ${a.who}.`, { chars: f.who, room: 'comms', sev: 2, why: `They will be there in about ${Math.round((s.until - w.t) / HOUR)} hours.` }); return true; }
+  const a = SAMARITANS[s.who]; if (a.fee) for (const k in f.haul) f.haul[k] *= 1 - a.fee; c.cond = Math.max(c.cond, 30); Object.assign(f, { phase: 'back', t: w.t, until: w.t + (f.out || tripOf(f).out) * HOUR, sos: null }); for (const x of crewOf(w, f)) think(w, x, 'A stranger stopped to help', 14, 90); for (const x of w.craft) if (x.flight?.other === c.id && x.flight.phase !== 'back') Object.assign(x.flight, { phase: 'back', t: w.t, until: f.until });
+  note(f, w, a.say); log(w, 'space', `${cap(c.name)} has been found by ${a.who}, and is on the way home. ${a.say}`, { chars: f.who, room: 'hangar', sev: 3, fx: 'cheer', mine: true, why: 'They heard the distress signal.' }); return true;
 }
 // Nobody came, so they come home by themselves, or most of them do.
 function limp(w, c, f, p) {

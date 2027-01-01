@@ -5,20 +5,21 @@ const corridors = [
   { x: 42, y: 13, w: 2, h: 20, wing: 'command' }, { x: 44, y: 21, w: 9, h: 2, wing: 'command' },
   { x: 13, y: 41, w: 21, h: 2, wing: 'science' }, { x: 13, y: 24, w: 2, h: 25, wing: 'science' },
   { x: 52, y: 41, w: 26, h: 2, wing: 'residential' }, { x: 71, y: 43, w: 2, h: 29, wing: 'residential' },
+  { x: 78, y: 41, w: 10, h: 2, wing: 'digs' }, // it was built, and then nobody could say what for
   { x: 42, y: 51, w: 2, h: 21, wing: 'lifesupport' },
   { x: 15, y: 72, w: 66, h: 2, wing: 'engineering' }, { x: 31, y: 74, w: 2, h: 12, wing: 'engineering' }, { x: 53, y: 74, w: 2, h: 12, wing: 'engineering' },
 ];
 // Names shown when the whole ship is in view.
 const wings = [
   { name: 'Command', x: 43, y: 9.4, color: '#e0c35a' }, { name: 'Research', x: 7, y: 39.4, color: '#b79be6' }, { name: 'Medical', x: 22, y: 42, color: '#e9e4dc' },
-  { name: 'Hub', x: 43, y: 45.5, color: '#f3e9da' }, { name: 'Residential', x: 74, y: 54.8, color: '#f0a08c' }, { name: 'Life support', x: 43, y: 62, color: '#8fd0a0' }, { name: 'Cargo', x: 8.5, y: 78.4, color: '#c9a77e' }, { name: 'Engineering', x: 43, y: 85.6, color: '#f09a5c' }, { name: 'Hangar', x: 79, y: 86, color: '#8cc8e6' },
+  { name: 'Hub', x: 43, y: 45.5, color: '#f3e9da' }, { name: 'Residential', x: 74, y: 54.8, color: '#f0a08c' }, { name: 'Life support', x: 43, y: 62, color: '#8fd0a0' }, { name: 'Cargo', x: 8.5, y: 78.4, color: '#c9a77e' }, { name: 'Engineering', x: 43, y: 85.6, color: '#f09a5c' }, { name: 'Hangar', x: 79, y: 86, color: '#8cc8e6' }, { name: 'Digs', x: 83, y: 41.8, color: '#d8b98a' },
 ];
 // The parts of the ship that a large trouble can fill from end to end.
 const areas = {
   command: { name: 'the Command wing', rooms: ['bridge', 'ops', 'comms', 'observation', 'security', 'brig', 'armory'] }, science: { name: 'the Research wing', rooms: ['archive', 'xenolab', 'genlab', 'thaumic'] },
   medical: { name: 'Medical', rooms: ['medbay', 'medlab'] }, residential: { name: 'the Residential wing', rooms: ['mess', 'kitchen', 'recreation', 'quartersA', 'quartersB', 'sanitation'] },
   lifesupport: { name: 'Life Support', rooms: ['hydroponics', 'foodproc', 'water', 'waste'] }, engineering: { name: 'Engineering', rooms: ['reactor', 'engine', 'workshop', 'storage', 'androids'] },
-  cargo: { name: 'Cargo', rooms: ['cargo', 'loading'] }, hangar: { name: 'the Hangar', rooms: ['hangar'] },
+  cargo: { name: 'Cargo', rooms: ['cargo', 'loading'] }, digs: { name: 'the Xenoarchaeology wing', rooms: ['xenoarch'] }, hangar: { name: 'the Hangar', rooms: ['hangar'] },
 };
 const bells = [[31, 5, 95], [41, 4, 95], [50, 5, 95]]; // engine bells: [x, width, y], lined up with the drives and turbine
 // Everything that is fixed to the outside, and has to be reached in a suit.
@@ -64,6 +65,8 @@ const rooms = [
   ['reactor', 'Reactor Room', 'engineering', 'engineering', 35, 75, 16, 10, [[42, 74, 'h']], 30, 'hazard', 'coolant 3 3, coolant 12 3, core 6 2, coolant 3 6, coolant 12 6, console 5 8, console 7 8, console 10 8', 'rods 1 4, rods 14 4, server 4 0, server 11 0, gascyl 1 6, gascyl 14 6', 'A small captive star with maintenance requirements.', { cut: [3, 3, 3, 3] }],
   ['engine', 'Engine Room', 'engineering', 'engineering', 29, 87, 28, 7, [[31, 86, 'h'], [53, 86, 'h']], 40, 'hazard', 'drive 2 4 n, ramscoop 8 5 n, ramscoop 18 5 n, drive 21 4 n, console 11 0, console 16 0', 'turbine 12 3, piston 0 1, piston 1 1, piston 26 1, piston 27 1, server 5 0, server 6 0, piston 7 0, piston 8 0, server 9 0, piston 13 0, piston 14 0, server 18 0, piston 19 0, piston 20 0, server 21 0, server 22 0, gascyl 10 4, gascyl 17 4, toolcart 4 1, barrel 0 4, barrel 27 4', 'The ship’s oldest voice.', { cut: [0, 0, 2, 2] }],
   ['hangar', 'Hangar', 'flight', 'engineering', 70, 75, 17, 21, [[76, 74, 'h']], 30, 'apron', 'console 0 0, console 2 0, bench 4 0, smelter 9 0, fuelpump 12 0, fuelpump 13 0, shelf 15 0', 'cabinet 3 0, gascyl 14 0, spacesuit 11 0, spacesuit 8 0, bigpad 1 4, bigpad 10 4, bigpad 1 12, pad 9 12, pad 13 12, toolcart 8 8, boxes 9 18, boxes 10 18, boxes 9 17, barrel 0 19, gascyl 0 3, gascyl 16 18, barrel 15 18, spacesuit 16 4, spacesuit 16 5, spacesuit 16 6, toolcart 13 17, baydoor 5 20', 'Three shuttles, two mining craft, and the only door aboard that is meant to open onto nothing.', { cut: [0, 0, 1, 1] }],
+  // At the end of the passage past the Mess Hall.
+  ['xenoarch', 'Xenoarchaeology', 'science', 'science', 81, 30, 10, 10, [[85, 40, 'h']], 26, 'concrete', 'assayer 1 0, crucible 4 0, sifter 4 4, pedestal 1 4, pedestal 1 7, pedestal 8 4, bench 6 6', 'relic 1 6, relic 0 7, dig 7 8, cabinet 0 0, cabinet 9 3, boxes 0 9, globe 9 5', 'Things that somebody made, a long time ago, for reasons. They are cleaned here, weighed here, and occasionally apologised to.', { cut: [0, 3, 0, 0] }, null, true],
 ];
 
 export default {

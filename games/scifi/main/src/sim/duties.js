@@ -1,9 +1,9 @@
 // The gauges in data/duties.js: running down, being raised, and being asked about.
-import { DUTIES } from '../data/duties.js?v=da99e6ce42';
-import { WORK } from '../data/work.js?v=da99e6ce42';
-import { ROOM, alike } from './map.js?v=da99e6ce42';
-import { efficiency, setHazard } from './systems.js?v=da99e6ce42';
-import { clamp, chance, range, log } from './util.js?v=da99e6ce42';
+import { DUTIES } from '../data/duties.js?v=e953a77607';
+import { WORK } from '../data/work.js?v=e953a77607';
+import { ROOM, alike } from './map.js?v=e953a77607';
+import { efficiency, setHazard } from './systems.js?v=e953a77607';
+import { clamp, chance, range, log } from './util.js?v=e953a77607';
 
 const IDS = Object.keys(DUTIES), BY_WORK = Object.fromEntries(IDS.map((id) => [DUTIES[id].work, id]));
 export const dutiesState = () => ({ duties: Object.fromEntries(IDS.filter((id) => ROOM[DUTIES[id].room]).map((id) => [id, DUTIES[id].start])) });

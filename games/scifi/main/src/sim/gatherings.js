@@ -1,15 +1,15 @@
 // When enough people are in one room for long enough, something comes of it. What it is
 // depends on who is there: shared worship, shared grievance, shared fondness, or boredom.
-import { ROOM } from './map.js?v=da99e6ce42';
-import { sneak } from './breaks.js?v=da99e6ce42';
-import { hurt, use } from './systems.js?v=da99e6ce42';
-import { recordViolation } from './security.js?v=da99e6ce42';
-import { spreadGrievance, seed } from './beliefs.js?v=da99e6ce42';
-import { expose } from './phenomena.js?v=da99e6ce42';
-import { reputation, DAY } from './strain.js?v=da99e6ce42';
-import { raise } from './incidents.js?v=da99e6ce42';
-import { endFest } from './festivals.js?v=da99e6ce42';
-import { clamp, chance, int, pick, weighted, log, show, think, alive, byId } from './util.js?v=da99e6ce42';
+import { ROOM } from './map.js?v=e953a77607';
+import { sneak } from './breaks.js?v=e953a77607';
+import { hurt, use } from './systems.js?v=e953a77607';
+import { recordViolation } from './security.js?v=e953a77607';
+import { spreadGrievance, seed } from './beliefs.js?v=e953a77607';
+import { expose } from './phenomena.js?v=e953a77607';
+import { reputation, DAY } from './strain.js?v=e953a77607';
+import { raise } from './incidents.js?v=e953a77607';
+import { endFest } from './festivals.js?v=e953a77607';
+import { clamp, chance, int, pick, weighted, log, show, think, alive, byId } from './util.js?v=e953a77607';
 
 const SOCIAL = new Set(['eat', 'mingle', 'relax', 'visit', 'wander', 'gaze', 'ritual', 'party', 'hobby', 'preach', 'drink', 'lunch']);
 const CROWD = 6;
