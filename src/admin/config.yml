@@ -173,11 +173,11 @@ collections:
           - { label: "Header Tagline", name: "tagline", widget: "string", hint: "Shown under the site title in the header." }
           - { label: "Sidebar Welcome Blurb", name: "sidebarBlurb", widget: "text", hint: "The short 'Welcome...' note shown at the top of the sidebar on every page." }
           - { label: "Footer Subscribe Text", name: "footerSubscribeText", widget: "string" }
-          - label: "Buttondown Username"
-            name: "buttondownUsername"
+          - label: "Substack Subscribe URL"
+            name: "substackSubscribeUrl"
             widget: "string"
             required: false
-            hint: "Leave blank until you've set up a Buttondown account (buttondown.com). Once you enter your username here, the Subscribe form activates automatically — no other changes needed. Your username is the part of your Buttondown URL after buttondown.com/, e.g. 'jameswolfe' from buttondown.com/jameswolfe."
+            hint: "Your Substack's subscribe page, e.g. https://yourname.substack.com/subscribe. The footer Subscribe form sends readers here with their email filled in. Leave blank to show a 'please follow on Substack' note instead."
           - { label: "Copyright Line", name: "copyrightLine", widget: "string" }
           - { label: "Quotes Subdomain URL", name: "quotesUrl", widget: "string", hint: "Where the 'Quotes' nav link goes." }
           - { label: "Substack URL", name: "substackUrl", widget: "string" }
