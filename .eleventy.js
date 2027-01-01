@@ -1,4 +1,32 @@
+const fs = require("fs");
+const path = require("path");
 const markdownIt = require("markdown-it");
+
+// Home-screen icons for the games. The tags are added to the BUILT copy of
+// each game's index.html, not the file in /games, so replacing a game with
+// a new version never loses its icon. Keys are folder names in /games; each
+// needs NAME.json and NAME-180/192/512.png in assets/icons.
+const GAME_ICONS = ["fantasy", "scifi"];
+
+function addGameIcons(outputDir) {
+  for (const name of GAME_ICONS) {
+    const file = path.join(outputDir, "games", name, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    if (/<link[^>]+rel=["']?manifest/i.test(html)) continue; // game brings its own
+    const at = html.search(/<\/title>/i);
+    if (at === -1) {
+      console.warn(`[icons] No <title> in ${file}; home-screen icon not added.`);
+      continue;
+    }
+    const end = at + "</title>".length;
+    const tags = `
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/${name}-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/${name}-180.png">
+<link rel="manifest" href="/assets/icons/${name}.json">`;
+    fs.writeFileSync(file, html.slice(0, end) + tags + html.slice(end));
+  }
+}
 
 // ============================================
 // Custom markdown-it plugin: recognizes our three
@@ -79,8 +107,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/.htaccess");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   // Games: any folder you drop into /games (e.g. games/fantasy/index.html)
-  // is copied to the live site exactly as-is, never processed.
+  // is copied to the live site as-is, apart from the icon tags above.
   eleventyConfig.addPassthroughCopy("games");
+  eleventyConfig.on("eleventy.after", ({ directories }) => addGameIcons(directories.output));
 
   // Swap in our extended markdown-it (custom blocks + normal markdown).
   const md = markdownIt({ html: true, breaks: false, linkify: true }).use(customBlocksPlugin);
