@@ -1,7 +1,7 @@
 // What is behind the ship when it is in orbit: stars, a few of them brighter than the rest and in patterns that somebody will have named,
 // a lit cloud or two, and whatever it is going round, large, slow, and partly off the edge of the screen.
-import { STAR_SYSTEM as SYS, SYSTEMS, placeById } from '../data/starsystem.js?v=70777495eb';
-import { painters, noise, TAU } from './orbs.js?v=70777495eb';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeById } from '../data/starsystem.js?v=da99e6ce42';
+import { painters, noise, TAU } from './orbs.js?v=da99e6ce42';
 
 const TINTS = ['#ffffff', '#cfe0ff', '#ffe9c8', '#e3d4f2', '#ffd2b8'];
 export function createBackdrop(g, light, wonder) {

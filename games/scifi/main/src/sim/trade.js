@@ -6,21 +6,21 @@
 // become. Data in data/trade.js.
 //   w.trade.at: the planet whose station is nearest   w.trade.stations: { planet: trader }
 //   a trader: { id, kind, stock, gear, buys: { thing: how many }, mkt: { thing: price against its worth } }
-import { TRADERS, STATIONS, CLASSES, WORTH, PASSING, TARIFFS } from '../data/trade.js?v=70777495eb';
-import { STAR_SYSTEM, placeOf } from '../data/starsystem.js?v=70777495eb';
-import { shipPos } from './orbit.js?v=70777495eb';
-import { GEAR } from '../data/gear.js?v=70777495eb';
-import { METALS, COMPONENTS, RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { CAPS, add, use } from './systems.js?v=70777495eb';
-import { bestSkill } from './crew.js?v=70777495eb';
-import { shut, stead } from './map.js?v=70777495eb';
-import { stage, leader, skim, wingMembers } from './wings.js?v=70777495eb';
-import { stow, have } from './stores.js?v=70777495eb';
-import { aimOf } from './queue.js?v=70777495eb';
-import { PRODUCTS, CHEMICALS } from '../data/products.js?v=70777495eb';
-import { afflict } from './health.js?v=70777495eb';
-import { alive, cap, chance, clamp, clock, int, log, pick, range, think, DAY } from './util.js?v=70777495eb';
+import { TRADERS, STATIONS, CLASSES, WORTH, PASSING, TARIFFS } from '../data/trade.js?v=da99e6ce42';
+import { STAR_SYSTEM, placeOf } from '../data/starsystem.js?v=da99e6ce42';
+import { shipPos } from './orbit.js?v=da99e6ce42';
+import { GEAR } from '../data/gear.js?v=da99e6ce42';
+import { METALS, COMPONENTS, RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { CAPS, add, use } from './systems.js?v=da99e6ce42';
+import { bestSkill } from './crew.js?v=da99e6ce42';
+import { shut, stead } from './map.js?v=da99e6ce42';
+import { stage, leader, skim, wingMembers } from './wings.js?v=da99e6ce42';
+import { stow, have } from './stores.js?v=da99e6ce42';
+import { aimOf } from './queue.js?v=da99e6ce42';
+import { PRODUCTS, CHEMICALS } from '../data/products.js?v=da99e6ce42';
+import { afflict } from './health.js?v=da99e6ce42';
+import { alive, cap, chance, clamp, clock, int, log, pick, range, think, DAY } from './util.js?v=da99e6ce42';
 
 const HOUR = 60, MOST = 4, LEVEL = 0.12, HAGGLERS = ['Trade', 'Bartering', 'Negotiation', 'Appraisal'];
 export const tradeState = () => ({ trade: { ships: [], shipments: [], next: 360 + 0.35 * DAY, at: null, stations: {}, credit: 30, kept: { res: {}, gear: {} }, deals: 0, last: {} } });

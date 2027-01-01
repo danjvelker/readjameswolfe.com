@@ -4,22 +4,22 @@
 //   active  [{ id, stage, done, paid, wait, t }]   built, opened: ids, in the order that they were done
 //   deeds   { id: when }                           sleepers: who is still in the drawers
 // What there is to do is in data/restore.js. None of this exists on a ship that began whole.
-import { note, finish, made } from './jobs.js?v=70777495eb';
-import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS } from '../data/restore.js?v=70777495eb';
-import { SHIP, AREAS } from '../data/ship.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { TRADES, GRADES } from '../data/practice.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, board, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=70777495eb';
-import { use, add, setHazard } from './systems.js?v=70777495eb';
-import { replant } from './work.js?v=70777495eb';
-import { stow } from './stores.js?v=70777495eb';
-import { grade, bestAt } from './practice.js?v=70777495eb';
-import { notice } from './phenomena.js?v=70777495eb';
-import { woe } from './settings.js?v=70777495eb';
-import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=70777495eb';
+import { note, finish, made } from './jobs.js?v=da99e6ce42';
+import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS } from '../data/restore.js?v=da99e6ce42';
+import { SHIP, AREAS } from '../data/ship.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { TRADES, GRADES } from '../data/practice.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, board, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=da99e6ce42';
+import { use, add, setHazard } from './systems.js?v=da99e6ce42';
+import { replant } from './work.js?v=da99e6ce42';
+import { stow } from './stores.js?v=da99e6ce42';
+import { grade, bestAt } from './practice.js?v=da99e6ce42';
+import { notice } from './phenomena.js?v=da99e6ce42';
+import { woe } from './settings.js?v=da99e6ce42';
+import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=da99e6ce42';
 
 const EYES_ = ['Scavenging', 'Mechanical Engineering', 'Electrical Engineering'], lower = (s) => s.replace(/^The /, 'the ');
 export const PROJECTS = {};

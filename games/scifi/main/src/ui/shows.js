@@ -1,10 +1,10 @@
 // Things worth seeing: craft leaving and coming home, and the moments that the ship will remember.
 // Everything here is worked out from the ship's own clock, so it stops when the ship is paused,
 // hurries when the ship hurries, and needs nothing saved.
-import { ROOM, PROP_SPOTS, EQUIP_SPOTS } from '../sim/map.js?v=70777495eb';
-import { SHIP, MAP_W, MAP_H } from '../data/ship.js?v=70777495eb';
-import { FESTIVALS } from '../data/festivals.js?v=70777495eb';
-import { S } from './brush.js?v=70777495eb';
+import { ROOM, PROP_SPOTS, EQUIP_SPOTS } from '../sim/map.js?v=da99e6ce42';
+import { SHIP, MAP_W, MAP_H } from '../data/ship.js?v=da99e6ce42';
+import { FESTIVALS } from '../data/festivals.js?v=da99e6ce42';
+import { S } from './brush.js?v=da99e6ce42';
 
 const TAU = Math.PI * 2, ease = (k) => k * k * (3 - 2 * k), span = (k, a, b) => Math.max(0, Math.min(1, (k - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 export const moment = (w, alpha) => w.t - 2 + alpha * 2; // the minute being drawn

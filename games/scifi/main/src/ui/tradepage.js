@@ -1,20 +1,20 @@
 // Trade and Sickbay: two pages about things that come and go. HTML only.
-import { COMPONENTS, KITS, RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { GEAR } from '../data/gear.js?v=70777495eb';
-import { CLASSES } from '../data/trade.js?v=70777495eb';
-import { placeById } from '../data/starsystem.js?v=70777495eb';
-import { AILMENTS, ILL_KINDS } from '../data/ailments.js?v=70777495eb';
-import { POLICIES } from '../data/policies.js?v=70777495eb';
-import { traderOf, goodsName, worthOf, asks, pays, against, takes, traders, traderBy, after, priceOf, offerOf, stockOf, ours, refuse, haggler, talkOdds, stuck } from '../sim/trade.js?v=70777495eb';
-import { faultOf, kitOf } from '../sim/stores.js?v=70777495eb';
-import { illsOf, worst, known, patients, beds, bedridden, severe } from '../sim/health.js?v=70777495eb';
-import { alive, cap, clock, dayOf } from '../sim/util.js?v=70777495eb';
-import { esc, tip, link } from './tips.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
-import { called } from './names.js?v=70777495eb';
-import { icon, mark, tiles, nameFor, shipPic } from './icons.js?v=70777495eb';
-import { below } from '../sim/queue.js?v=70777495eb';
-import { CAPS } from '../sim/systems.js?v=70777495eb';
+import { COMPONENTS, KITS, RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { GEAR } from '../data/gear.js?v=da99e6ce42';
+import { CLASSES } from '../data/trade.js?v=da99e6ce42';
+import { placeById } from '../data/starsystem.js?v=da99e6ce42';
+import { AILMENTS, ILL_KINDS } from '../data/ailments.js?v=da99e6ce42';
+import { POLICIES } from '../data/policies.js?v=da99e6ce42';
+import { traderOf, goodsName, worthOf, asks, pays, against, takes, traders, traderBy, after, priceOf, offerOf, stockOf, ours, refuse, haggler, talkOdds, stuck } from '../sim/trade.js?v=da99e6ce42';
+import { faultOf, kitOf } from '../sim/stores.js?v=da99e6ce42';
+import { illsOf, worst, known, patients, beds, bedridden, severe } from '../sim/health.js?v=da99e6ce42';
+import { alive, cap, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { esc, tip, link } from './tips.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
+import { called } from './names.js?v=da99e6ce42';
+import { icon, mark, tiles, nameFor, shipPic } from './icons.js?v=da99e6ce42';
+import { below } from '../sim/queue.js?v=da99e6ce42';
+import { CAPS } from '../sim/systems.js?v=da99e6ce42';
 
 const ship = (s) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
 export const cmd = (name, args) => `data-a='cmd:${name}:${JSON.stringify(args)}'`;

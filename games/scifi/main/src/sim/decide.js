@@ -1,25 +1,25 @@
 // Why anyone does anything. Every option open to a person is scored as a sum of
 // labelled contributions; the labels are kept, so the UI can explain the result.
-import { STUDIES, company, subjectFor } from './study.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { INTERESTS } from '../data/interests.js?v=70777495eb';
-import { WORK } from '../data/work.js?v=70777495eb';
-import { invitation, isFest, said } from './festivals.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, shut, stead, unsealed, roomDistance, alike, nearest, distanceField, idx } from './map.js?v=70777495eb';
-import { bestSkill, skill, discipline } from './crew.js?v=70777495eb';
-import { knack } from './practice.js?v=70777495eb';
-import { growing, settled, mentors } from './growth.js?v=70777495eb';
-import { isClown, stageFor, patter } from './clown.js?v=70777495eb';
-import { begin, violatesAccess, authorised } from './activities.js?v=70777495eb';
-import { TENETS } from '../data/beliefs.js?v=70777495eb';
-import { WING } from '../data/wings.js?v=70777495eb';
-import { slacking, foreign, wingOf, wingAt, learned, stage, leader } from './wings.js?v=70777495eb';
-import { openCases } from './security.js?v=70777495eb';
-import { AILMENTS } from '../data/ailments.js?v=70777495eb';
-import { worst, bedridden, sickbed } from './health.js?v=70777495eb';
-import { suits, staffed, fond, STRICT } from './roles.js?v=70777495eb';
-import { plates } from './table.js?v=70777495eb';
-import { alive, clamp, chance, pick, gauss, weighted, log, byId, inWindow, minuteOfDay, think, lower, DAY } from './util.js?v=70777495eb';
+import { STUDIES, company, subjectFor } from './study.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { INTERESTS } from '../data/interests.js?v=da99e6ce42';
+import { WORK } from '../data/work.js?v=da99e6ce42';
+import { invitation, isFest, said } from './festivals.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, shut, stead, unsealed, roomDistance, alike, nearest, distanceField, idx } from './map.js?v=da99e6ce42';
+import { bestSkill, skill, discipline } from './crew.js?v=da99e6ce42';
+import { knack } from './practice.js?v=da99e6ce42';
+import { growing, settled, mentors } from './growth.js?v=da99e6ce42';
+import { isClown, stageFor, patter } from './clown.js?v=da99e6ce42';
+import { begin, violatesAccess, authorised } from './activities.js?v=da99e6ce42';
+import { TENETS } from '../data/beliefs.js?v=da99e6ce42';
+import { WING } from '../data/wings.js?v=da99e6ce42';
+import { slacking, foreign, wingOf, wingAt, learned, stage, leader } from './wings.js?v=da99e6ce42';
+import { openCases } from './security.js?v=da99e6ce42';
+import { AILMENTS } from '../data/ailments.js?v=da99e6ce42';
+import { worst, bedridden, sickbed } from './health.js?v=da99e6ce42';
+import { suits, staffed, fond, STRICT } from './roles.js?v=da99e6ce42';
+import { plates } from './table.js?v=da99e6ce42';
+import { alive, clamp, chance, pick, gauss, weighted, log, byId, inWindow, minuteOfDay, think, lower, DAY } from './util.js?v=da99e6ce42';
 
 export const shiftLength = (w) => ({ short: 360, standard: 480, long: 720 })[w.policy.shift];
 // The ordinary shape of a day, counted from the start of a person's shift. Most people

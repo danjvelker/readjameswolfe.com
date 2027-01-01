@@ -2,23 +2,23 @@
 // get up to things by themselves, though at any moment most rooms are quiet. The rows are in
 // data/scenes.js. A scene moves on every half hour or so, ends one of several ways, and
 // touches the ordinary systems lightly. What needs somebody’s attention is in troubles.js.
-import { SCENES } from '../data/scenes.js?v=70777495eb';
-import { TROUBLES } from '../data/troubles.js?v=70777495eb';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=70777495eb';
-import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { ROOM, baseOf, shut } from './map.js?v=70777495eb';
-import { skill, gainXp } from './crew.js?v=70777495eb';
-import { setHazard, hurt, die, use, add } from './systems.js?v=70777495eb';
-import { begin } from './activities.js?v=70777495eb';
-import { precedent } from './strain.js?v=70777495eb';
-import { expose, notice } from './phenomena.js?v=70777495eb';
-import { onShift, movementOf } from './decide.js?v=70777495eb';
-import { wingAt, wingOf } from './wings.js?v=70777495eb';
-import { arrest } from './security.js?v=70777495eb';
-import { AREAS } from '../data/ship.js?v=70777495eb';
-import { troubleOptions, interveneTrouble } from './troubles.js?v=70777495eb';
-import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=70777495eb';
+import { SCENES } from '../data/scenes.js?v=da99e6ce42';
+import { TROUBLES } from '../data/troubles.js?v=da99e6ce42';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
+import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { ROOM, baseOf, shut } from './map.js?v=da99e6ce42';
+import { skill, gainXp } from './crew.js?v=da99e6ce42';
+import { setHazard, hurt, die, use, add } from './systems.js?v=da99e6ce42';
+import { begin } from './activities.js?v=da99e6ce42';
+import { precedent } from './strain.js?v=da99e6ce42';
+import { expose, notice } from './phenomena.js?v=da99e6ce42';
+import { onShift, movementOf } from './decide.js?v=da99e6ce42';
+import { wingAt, wingOf } from './wings.js?v=da99e6ce42';
+import { arrest } from './security.js?v=da99e6ce42';
+import { AREAS } from '../data/ship.js?v=da99e6ce42';
+import { troubleOptions, interveneTrouble } from './troubles.js?v=da99e6ce42';
+import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=da99e6ce42';
 
 const BY_ID = Object.fromEntries([...SCENES, ...TROUBLES].map((s) => [s.id, s]));
 export const sceneData = (s) => BY_ID[s.kind];
@@ -100,7 +100,7 @@ export function scenesStep(w) { // every 5 minutes
 }
 export function finish(w, s, text, linger = 22) {
   s.result = text; s.at = w.t; s.next = w.t + linger; const b = (w.before[s.room] ||= []);
-  b.unshift({ t: w.t, title: sceneTitle(w, s), text }); if (b.length > 3) b.pop();
+  b.unshift({ t: w.t, title: sceneTitle(w, s), text }); if (b.length > 3) b.pop(); if (s.said && (!s.help || (!s.help.self && s.help.at == null))) log(w, 'command', text, { room: s.room, chars: s.who, sev: 1, mine: true, why: `${sceneTitle(w, s)}. You had a say in it.` });
 }
 // How likely each ending is: skill and calm help, strain hurts, and so does being hurried.
 export const BAD = 0.32;

@@ -1,22 +1,22 @@
 // Draws the ship. Reads the world; never changes it.
-import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=70777495eb';
-import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable } from '../sim/map.js?v=70777495eb';
-import { WINGS_SHUT } from '../data/restore.js?v=70777495eb';
-import { active, share } from '../sim/restore.js?v=70777495eb';
-import { DEPARTMENTS } from '../data/jobs.js?v=70777495eb';
-import { craftData } from '../sim/missions.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=70777495eb';
-import { cropSprite } from './art.js?v=70777495eb';
-import { drawShip } from './tiles.js?v=70777495eb';
-import { S } from './brush.js?v=70777495eb';
-import { createShows, flightPose, parkedAngle } from './shows.js?v=70777495eb';
-import { sceneStep } from '../sim/scenes.js?v=70777495eb';
-import { equipName } from '../sim/systems.js?v=70777495eb';
-import { areaOf } from '../sim/troubles.js?v=70777495eb';
-import { wingShape, trim } from './wingshape.js?v=70777495eb';
-import { createBackdrop } from './backdrop.js?v=70777495eb';
-import { createFloaters } from './floaters.js?v=70777495eb';
+import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=da99e6ce42';
+import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable } from '../sim/map.js?v=da99e6ce42';
+import { WINGS_SHUT } from '../data/restore.js?v=da99e6ce42';
+import { active, share } from '../sim/restore.js?v=da99e6ce42';
+import { DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
+import { craftData } from '../sim/missions.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=da99e6ce42';
+import { cropSprite } from './art.js?v=da99e6ce42';
+import { drawShip } from './tiles.js?v=da99e6ce42';
+import { S } from './brush.js?v=da99e6ce42';
+import { createShows, flightPose, parkedAngle } from './shows.js?v=da99e6ce42';
+import { sceneStep } from '../sim/scenes.js?v=da99e6ce42';
+import { equipName } from '../sim/systems.js?v=da99e6ce42';
+import { areaOf } from '../sim/troubles.js?v=da99e6ce42';
+import { wingShape, trim } from './wingshape.js?v=da99e6ce42';
+import { createBackdrop } from './backdrop.js?v=da99e6ce42';
+import { createFloaters } from './floaters.js?v=da99e6ce42';
 
 const U = S / 16; // crew, bubbles and creatures are designed on a 16-pixel tile
 
@@ -39,8 +39,9 @@ export function createRenderer(canvas, light = false) {
       for (const h of CORRIDORS) if (mine(h.wing)) p.rect(h.x * k, h.y * k, h.w * k, h.h * k); const arcs = [[q.from, q.wing], ...q.parts]; for (const [i, [from, wing]] of arcs.entries()) if (mine(wing)) { const a = from * Math.PI / 180, b = (arcs[i + 1]?.[0] ?? q.to) * Math.PI / 180; p.moveTo((q.x + Math.cos(a) * q.outer) * k, (q.y + Math.sin(a) * q.outer) * k); p.arc(q.x * k, q.y * k, q.outer * k, a, b); p.arc(q.x * k, q.y * k, q.inner * k, b, a, true); p.closePath(); } return p;
     };
     x.lineJoin = 'miter';
-    for (const id of w.sealed) {
-      const p = shape(AREAS[id].rooms, (wing) => wing === id);
+    // All of them go on one sheet, which is laid over the ship once: where two of them meet, it is no darker than anywhere else.
+    if (w.sealed.length) {
+      const p = shape(w.sealed.flatMap((id) => AREAS[id].rooms), (wing) => w.sealed.includes(wing));
       const one = document.createElement('canvas'); one.width = c.width; one.height = c.height; const y = one.getContext('2d'); y.lineJoin = 'miter'; y.lineWidth = 2 * k; y.fillStyle = y.strokeStyle = '#07040d'; y.fill(p); y.stroke(p); y.globalCompositeOperation = 'source-atop';
       // There is no air in any of them, and there are a few stars to be seen through the holes.
       for (let i = 0; i < 900; i++) { y.fillStyle = i % 5 ? '#ffffff50' : '#cfe4ffa0'; y.fillRect(rnd(i, 12.9898) * c.width, rnd(i, 78.233) * c.height, 1, 1); }

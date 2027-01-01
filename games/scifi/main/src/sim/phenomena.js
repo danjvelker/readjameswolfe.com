@@ -1,9 +1,9 @@
 // Phenomena are the strange things aboard and outside: a dish, a pump, a plant, a
 // comet, a colleague. They arise from simulation events, and people react to them.
 // "Awe" is how much one person has come to feel one phenomenon matters.
-import { INTERESTS } from '../data/interests.js?v=70777495eb';
-import { REVELATIONS, NUCLEAR } from '../data/beliefs.js?v=70777495eb';
-import { clamp, log, pick, remember, alive, cap } from './util.js?v=70777495eb';
+import { INTERESTS } from '../data/interests.js?v=da99e6ce42';
+import { REVELATIONS, NUCLEAR } from '../data/beliefs.js?v=da99e6ce42';
+import { clamp, log, pick, remember, alive, cap } from './util.js?v=da99e6ce42';
 
 const SCIENCE = { nuclear: 'Nuclear Physics', astronomical: 'Astrophysics', specimen: 'Zoology', plant: 'Botany', artifact: 'Xenoarchaeology', machine: 'Mechanical Engineering', supernatural: 'Thaumic Detection', dish: 'Cooking', person: 'Lie Detection' };
 

@@ -1,61 +1,62 @@
 // The world is one plain JSON object. tick() advances it by two minutes.
 // This module and everything it imports knows nothing about any user interface.
-import { SPECIES } from '../data/species.js?v=70777495eb';
-import { DEPARTMENTS } from '../data/jobs.js?v=70777495eb';
-import { POWER_GROUPS, SHIP } from '../data/ship.js?v=70777495eb';
-import { POLICIES, RESOURCE_FOCUS } from '../data/policies.js?v=70777495eb';
-import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=70777495eb';
-import { STAR_SYSTEM, bearing, useSystem, placeById } from '../data/starsystem.js?v=70777495eb';
-import { probesState, probesStep } from './probes.js?v=70777495eb';
-import { travelState, travelStep } from './travel.js?v=70777495eb';
-import { scanState, scanStep } from './scans.js?v=70777495eb';
-import { orbitState, orbitStep } from './orbit.js?v=70777495eb';
-import { tidySettings, woe } from './settings.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, board, shut, unsealed, useShip } from './map.js?v=70777495eb';
-import { restoreState, restoreHour, settleIn } from './restore.js?v=70777495eb';
-import { hiresHour, hiresState } from './hires.js?v=70777495eb';
-import { sagasHour, sagasState } from './sagas.js?v=70777495eb';
-import { growthHour, growthState } from './growth.js?v=70777495eb';
-import { dark } from './dark.js?v=70777495eb';
-import { practiceState } from './practice.js?v=70777495eb';
-import { makeCrew } from './crew.js?v=70777495eb';
-import { makeShip, systemsStep, sampleHistory, setHazard, hurt, use } from './systems.js?v=70777495eb';
-import { buildTasks } from './tasks.js?v=70777495eb';
-import { decide, reconsider, hearOrders } from './decide.js?v=70777495eb';
-import { stepCharacter, liveOneMinute } from './activities.js?v=70777495eb';
-import { socialMinute } from './social.js?v=70777495eb';
-import { beliefsHour } from './beliefs.js?v=70777495eb';
-import { securityStep } from './security.js?v=70777495eb';
-import { chaosState, personState } from './strain.js?v=70777495eb';
-import { breaksHour } from './breaks.js?v=70777495eb';
-import { gatheringsStep } from './gatherings.js?v=70777495eb';
-import { incidentsStep, incidentState } from './incidents.js?v=70777495eb';
-import { notice, expose, decayAwe } from './phenomena.js?v=70777495eb';
-import { manifest } from './work.js?v=70777495eb';
-import { log, show, chance, range, int, pick, alive, clamp, think, DAY, MIN } from './util.js?v=70777495eb';
-import { wingsState, wingsHour } from './wings.js?v=70777495eb';
-import { scenesStep, scenesState } from './scenes.js?v=70777495eb';
-import { troublesOn, troublesStep, troublesState, standardsHour } from './troubles.js?v=70777495eb';
-import { soundness } from './outside.js?v=70777495eb';
-import { dutiesState, duty } from './duties.js?v=70777495eb';
-import { androidsState, madnessHour, order as orderParts, building } from './androids.js?v=70777495eb';
-import { handsState, handsStep, firstHands } from './hands.js?v=70777495eb';
-import { festivalState, festivalsHour } from './festivals.js?v=70777495eb';
-import { attentionState, attentionStep, listsOn } from './attention.js?v=70777495eb';
-import { alarmsStep } from './alarms.js?v=70777495eb';
-import { nudge } from './priority.js?v=70777495eb';
-import { missionsState, missionsStep, tripById } from './missions.js?v=70777495eb';
-import { jobsState, jobsStep } from './jobs.js?v=70777495eb';
-import { questsState, questsStep, questsHour } from './quests.js?v=70777495eb';
-import { boonsState } from './boons.js?v=70777495eb';
-import { storesState, stow } from './stores.js?v=70777495eb';
-import { healthState, healthHour } from './health.js?v=70777495eb';
-import { setTable } from './table.js?v=70777495eb';
-import { queueState, mishapsHour } from './queue.js?v=70777495eb';
-import { tradeState, tradeStep, outfit } from './trade.js?v=70777495eb';
-import { RECRUITS } from '../data/recruits.js?v=70777495eb';
-import { ISSUED } from '../data/gear.js?v=70777495eb';
+import { SPECIES } from '../data/species.js?v=da99e6ce42';
+import { DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
+import { POWER_GROUPS, SHIP } from '../data/ship.js?v=da99e6ce42';
+import { POLICIES, RESOURCE_FOCUS } from '../data/policies.js?v=da99e6ce42';
+import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=da99e6ce42';
+import { STAR_SYSTEM, bearing, useSystem, placeById } from '../data/starsystem.js?v=da99e6ce42';
+import { probesState, probesStep } from './probes.js?v=da99e6ce42';
+import { travelState, travelStep } from './travel.js?v=da99e6ce42';
+import { scanState, scanStep } from './scans.js?v=da99e6ce42';
+import { orbitState, orbitStep } from './orbit.js?v=da99e6ce42';
+import { tidySettings, woe } from './settings.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, board, shut, unsealed, useShip } from './map.js?v=da99e6ce42';
+import { restoreState, restoreHour, settleIn } from './restore.js?v=da99e6ce42';
+import { hiresHour, hiresState } from './hires.js?v=da99e6ce42';
+import { sagasHour, sagasState } from './sagas.js?v=da99e6ce42';
+import { growthHour, growthState } from './growth.js?v=da99e6ce42';
+import { dark } from './dark.js?v=da99e6ce42';
+import { practiceState } from './practice.js?v=da99e6ce42';
+import { makeCrew } from './crew.js?v=da99e6ce42';
+import { makeShip, systemsStep, sampleHistory, setHazard, hurt, use } from './systems.js?v=da99e6ce42';
+import { buildTasks } from './tasks.js?v=da99e6ce42';
+import { decide, reconsider, hearOrders } from './decide.js?v=da99e6ce42';
+import { stepCharacter, liveOneMinute } from './activities.js?v=da99e6ce42';
+import { socialMinute } from './social.js?v=da99e6ce42';
+import { beliefsHour } from './beliefs.js?v=da99e6ce42';
+import { securityStep } from './security.js?v=da99e6ce42';
+import { chaosState, personState } from './strain.js?v=da99e6ce42';
+import { breaksHour } from './breaks.js?v=da99e6ce42';
+import { gatheringsStep } from './gatherings.js?v=da99e6ce42';
+import { incidentsStep, incidentState } from './incidents.js?v=da99e6ce42';
+import { notice, expose, decayAwe } from './phenomena.js?v=da99e6ce42';
+import { manifest } from './work.js?v=da99e6ce42';
+import { log, show, chance, range, int, pick, alive, clamp, think, DAY, MIN } from './util.js?v=da99e6ce42';
+import { wingsState, wingsHour, wakeUp } from './wings.js?v=da99e6ce42';
+import { scenesStep, scenesState } from './scenes.js?v=da99e6ce42';
+import { troublesOn, troublesStep, troublesState, standardsHour } from './troubles.js?v=da99e6ce42';
+import { soundness } from './outside.js?v=da99e6ce42';
+import { dutiesState, duty } from './duties.js?v=da99e6ce42';
+import { androidsState, madnessHour, order as orderParts, building } from './androids.js?v=da99e6ce42';
+import { handsState, handsStep, firstHands } from './hands.js?v=da99e6ce42';
+import { festivalState, festivalsHour } from './festivals.js?v=da99e6ce42';
+import { roundsState } from './reactor.js?v=da99e6ce42';
+import { attentionState, attentionStep, roundsStep, listsOn } from './attention.js?v=da99e6ce42';
+import { alarmsStep } from './alarms.js?v=da99e6ce42';
+import { nudge } from './priority.js?v=da99e6ce42';
+import { missionsState, missionsStep, tripById } from './missions.js?v=da99e6ce42';
+import { jobsState, jobsStep } from './jobs.js?v=da99e6ce42';
+import { questsState, questsStep, questsHour } from './quests.js?v=da99e6ce42';
+import { boonsState } from './boons.js?v=da99e6ce42';
+import { storesState, stow } from './stores.js?v=da99e6ce42';
+import { healthState, healthHour } from './health.js?v=da99e6ce42';
+import { setTable } from './table.js?v=da99e6ce42';
+import { queueState, mishapsHour } from './queue.js?v=da99e6ce42';
+import { tradeState, tradeStep, outfit } from './trade.js?v=da99e6ce42';
+import { RECRUITS } from '../data/recruits.js?v=da99e6ce42';
+import { ISSUED } from '../data/gear.js?v=da99e6ce42';
 
 export const SAVE_VERSION = 14; // a voyage from an older version is not carried over
 const map = (o, f) => Object.fromEntries(Object.keys(o).map((k) => [k, f(k)]));
@@ -64,7 +65,7 @@ export function createWorld(seed = 1, ship = 'medium', settings = null) {
   useShip(ship); useSystem('theta');
   const w = {
     version: SAVE_VERSION, ship, settings: tidySettings(settings), seed, rng: seed | 0, t: 360, nextId: 1, log: [], logKeys: {}, phenomena: [], movements: [], violations: [], orders: [], tasks: {}, patrolled: {}, commandLog: [],
-    ...incidentState(), ...chaosState(), ...wingsState(), ...scenesState(), ...troublesState(), ...missionsState(seed), ...attentionState(), ...dutiesState(), ...handsState(), ...androidsState(), ...festivalState(), ...questsState(), ...boonsState(), ...storesState(), ...queueState(), ...healthState(), ...tradeState(), ...travelState(), ...scanState(), ...orbitState(), ...probesState(), ...restoreState(), ...jobsState(), ...hiresState(), ...sagasState(), hull: 88, authority: 70, safetyUntil: 0, moonshine: 0, powerLevel: {}, skyNext: 360 + 2 * 1440,
+    ...incidentState(), ...chaosState(), ...wingsState(), ...scenesState(), ...troublesState(), ...missionsState(seed), ...attentionState(), ...roundsState(), ...dutiesState(), ...handsState(), ...androidsState(), ...festivalState(), ...questsState(), ...boonsState(), ...storesState(), ...queueState(), ...healthState(), ...tradeState(), ...travelState(), ...scanState(), ...orbitState(), ...probesState(), ...restoreState(), ...jobsState(), ...hiresState(), ...sagasState(), hull: 88, authority: 70, safetyUntil: 0, moonshine: 0, powerLevel: {}, skyNext: 360 + 2 * 1440,
     policy: map(POLICIES, (k) => POLICIES[k].def), deptPriority: { ...map(DEPARTMENTS, () => 1), lifesupport: 3, provisions: 2, flight: 2, arcana: 0, logistics: 0 }, finds: { progress: 0, alloys: 0, pasts: 0 }, resPriority: { ...map(RESOURCE_FOCUS, () => 1), food: 2, water: 2, fuel: 3 }, shows: [],
     powerPriority: { ...map(POWER_GROUPS, () => 1), lifesupport: 3, food: 2, medical: 2, comfort: 0 },
   };
@@ -82,7 +83,7 @@ export function createWorld(seed = 1, ship = 'medium', settings = null) {
 export function tick(w) {
   board(w); useSystem(w.system);
   w.t += MIN; const k = w.t % 10; // t is always even, so “every five minutes” falls at 0 and 4
-  if (k === 0 || k === 4) { systemsStep(w); buildTasks(w); securityStep(w); creatures(w); gatheringsStep(w); incidentsStep(w); troublesStep(w); scenesStep(w); missionsStep(w); probesStep(w); travelStep(w); scanStep(w); orbitStep(w); tradeStep(w); questsStep(w); alarmsStep(w); attentionStep(w); nudge(w); jobsStep(w); }
+  if (k === 0 || k === 4) { systemsStep(w); buildTasks(w); securityStep(w); creatures(w); gatheringsStep(w); incidentsStep(w); troublesStep(w); scenesStep(w); missionsStep(w); probesStep(w); travelStep(w); scanStep(w); orbitStep(w); tradeStep(w); questsStep(w); alarmsStep(w); attentionStep(w); roundsStep(w); nudge(w); jobsStep(w); }
   for (const c of w.crew) {
     if (c.status === 'dead') continue;
     for (let i = 0; i < MIN && c.status !== 'dead'; i++) liveOneMinute(w, c, SPECIES[c.species].needs, i === 0 && (w.t / MIN) % 5 === c.id % 5);
@@ -166,6 +167,8 @@ const round = (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Math.ro
 export const serialise = (w) => JSON.stringify({ ...w, tasks: {} }, round);
 // What voyages from before 0.271 have never heard of: the list of tasks, and probes of three sorts.
 function carryOn(w) {
+  w.rounds ??= { ...roundsState().rounds, next: w.t }; wakeUp(w); // nobody checked the reactor by the clock before 0.286
+  if (w.data?.graph) { w.data.graphs = [w.data.graph, null, null]; w.data.modes = [w.data.mode || 'one', 'one', 'one']; delete w.data.graph; delete w.data.mode; } // there was one graph, and now there are three
   w.spool ??= null; for (const k of ['platinum', 'diamond']) w.res[k] ??= 0;
   // Two worlds have been taken off the chart since 0.284. Anybody who was on the way to one of them goes to the usual place.
   const gone = (id) => id && id !== 'star' && !placeById(id), S = STAR_SYSTEM.staples; if (gone(w.orbit.at)) w.orbit.at = null; if (gone(w.orbit.going?.to)) w.orbit.going.to = 'star'; if (gone(w.orbit.going?.from)) w.orbit.going.from = null; if (gone(w.orbit.wait?.to)) w.orbit.wait = null; if (gone(w.jump?.at)) w.jump.at = null;

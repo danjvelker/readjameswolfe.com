@@ -1,43 +1,44 @@
 // Everything the player can do. All of it is indirect: assignments, priorities,
 // policies, access, orders and announcements. Nobody is ever moved by hand.
-import { DEPARTMENTS } from '../data/jobs.js?v=70777495eb';
-import { useSystem } from '../data/starsystem.js?v=70777495eb';
-import { tidySettings } from './settings.js?v=70777495eb';
-import { sendProbe, markDeposit } from './probes.js?v=70777495eb';
-import { spool, unspool } from './travel.js?v=70777495eb';
-import { startScan, stopScan } from './scans.js?v=70777495eb';
-import { setOrbit } from './orbit.js?v=70777495eb';
-import { ROOM, board, barred } from './map.js?v=70777495eb';
-import { ORDERS, POLICIES, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ANNOUNCEMENTS } from '../data/policies.js?v=70777495eb';
-import { POWER_GROUPS } from '../data/ship.js?v=70777495eb';
-import { buildTasks } from './tasks.js?v=70777495eb';
-import { use, CAPS } from './systems.js?v=70777495eb';
-import { answer } from './incidents.js?v=70777495eb';
-import { interveneScene } from './scenes.js?v=70777495eb';
-import { precedent } from './strain.js?v=70777495eb';
-import { slacken } from './troubles.js?v=70777495eb';
-import { attend, strike } from './attention.js?v=70777495eb';
-import { muster } from './alarms.js?v=70777495eb';
-import { launch, choose, rescue, setRota, setSortie, tripById, placeName, onward, turnBack } from './missions.js?v=70777495eb';
-import { start as startWork, pause } from './restore.js?v=70777495eb';
-import { hail, deal, settle } from './trade.js?v=70777495eb';
-import { order as bench, cancel } from './stores.js?v=70777495eb';
-import { begin, drop, building, order as orderParts, direct } from './androids.js?v=70777495eb';
-import { rebalance } from './rebalance.js?v=70777495eb';
-import { setLoop, setOrder, dropOrder, setControl, placeOf } from './queue.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { GEAR } from '../data/gear.js?v=70777495eb';
-import { curb } from './wings.js?v=70777495eb';
-import { act, dropTimed } from './quests.js?v=70777495eb';
-import { crowded } from './gatherings.js?v=70777495eb';
-import { skill } from './crew.js?v=70777495eb';
-import { movementOf } from './decide.js?v=70777495eb';
-import { tidy } from './jobs.js?v=70777495eb';
-import { relieve } from './relief.js?v=70777495eb';
-import { reorder } from './priority.js?v=70777495eb';
-import { call, callings, settled } from './growth.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { clamp, log, think, alive, byId, chance, DAY } from './util.js?v=70777495eb';
+import { DEPARTMENTS } from '../data/jobs.js?v=da99e6ce42';
+import { useSystem } from '../data/starsystem.js?v=da99e6ce42';
+import { tidySettings } from './settings.js?v=da99e6ce42';
+import { sendProbe, markDeposit } from './probes.js?v=da99e6ce42';
+import { spool, unspool } from './travel.js?v=da99e6ce42';
+import { startScan, stopScan } from './scans.js?v=da99e6ce42';
+import { setOrbit } from './orbit.js?v=da99e6ce42';
+import { ROOM, board, barred } from './map.js?v=da99e6ce42';
+import { ORDERS, POLICIES, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ANNOUNCEMENTS } from '../data/policies.js?v=da99e6ce42';
+import { POWER_GROUPS } from '../data/ship.js?v=da99e6ce42';
+import { buildTasks } from './tasks.js?v=da99e6ce42';
+import { use, CAPS } from './systems.js?v=da99e6ce42';
+import { answer } from './incidents.js?v=da99e6ce42';
+import { interveneScene } from './scenes.js?v=da99e6ce42';
+import { precedent } from './strain.js?v=da99e6ce42';
+import { slacken } from './troubles.js?v=da99e6ce42';
+import { attend, strike } from './attention.js?v=da99e6ce42';
+import { setRounds } from './reactor.js?v=da99e6ce42';
+import { muster } from './alarms.js?v=da99e6ce42';
+import { launch, choose, rescue, setRota, setSortie, tripById, placeName, onward, turnBack } from './missions.js?v=da99e6ce42';
+import { start as startWork, pause } from './restore.js?v=da99e6ce42';
+import { hail, deal, settle } from './trade.js?v=da99e6ce42';
+import { order as bench, cancel } from './stores.js?v=da99e6ce42';
+import { begin, drop, building, order as orderParts, direct } from './androids.js?v=da99e6ce42';
+import { rebalance } from './rebalance.js?v=da99e6ce42';
+import { setLoop, setOrder, dropOrder, setControl, placeOf } from './queue.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { GEAR } from '../data/gear.js?v=da99e6ce42';
+import { curb } from './wings.js?v=da99e6ce42';
+import { act, dropTimed } from './quests.js?v=da99e6ce42';
+import { crowded } from './gatherings.js?v=da99e6ce42';
+import { skill } from './crew.js?v=da99e6ce42';
+import { movementOf } from './decide.js?v=da99e6ce42';
+import { tidy } from './jobs.js?v=da99e6ce42';
+import { relieve } from './relief.js?v=da99e6ce42';
+import { reorder } from './priority.js?v=da99e6ce42';
+import { call, callings, settled } from './growth.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { clamp, log, think, alive, byId, chance, DAY } from './util.js?v=da99e6ce42';
 
 const cmd = (w, text, why = '') => log(w, 'command', text, { sev: 2, why });
 
@@ -46,8 +47,9 @@ const CALL_OFF = {
   flight: (w, j) => (j.ref[0] === 's' ? setSortie(w, +j.ref.slice(1), true) : 0), orbit: (w) => setOrbit(w, null), jump: (w) => unspool(w), scan: (w) => stopScan(w),
 };
 export const canCallOff = (w, j) => !j.end && !!CALL_OFF[j.kind] && !(j.kind === 'flight' && j.ref[0] !== 's') && !(j.kind === 'orbit' && !w.orbit.wait);
-// The commander's own graph: how many lines it can have, and what is on it before anybody has chosen.
-export const LINES = 6, STARTERS = (w) => ['fuel', 'allfood', 'medical', 'argon', 'silver'].filter((k) => k === 'allfood' || !barred(k)).map((k, c) => ({ k, m: 'stock', c }));
+// The commander's own graph: how many there are, how many lines each can have, and what is on the first before anybody has chosen.
+export const LINES = 6, SHEETS = 3, STARTERS = () => ['fuel', 'allfood', 'parts', 'crew/morale'].map((k, c) => ({ k, m: 'stock', c }));
+export const graphOf = (w, n = w.data?.at || 0) => w.data?.graphs?.[n] || (n ? [] : STARTERS());
 export const COMMANDS = {
   assignDept(w, { id, dept }) {
     const c = byId(w, id); if (c.dept === dept || !DEPARTMENTS[dept]) return;
@@ -78,9 +80,9 @@ export const COMMANDS = {
   // What the graphs show. None of it is anybody's business but the commander's, so it is not in the log.
   showing(w, { k, on = null }) { if (!(k in w.res)) return; w.data ||= {}; w.data.show = { ...w.data.show }; if (on == null) delete w.data.show[k]; else w.data.show[k] = !!on; },
   graph(w, { act, k, to }) {
-    w.data ||= {}; const l = (w.data.graph || STARTERS(w)).map((x) => ({ ...x })), i = l.findIndex((x) => x.k === k);
-    if (act === 'add' && i < 0 && l.length < LINES) { let c = 0; while (l.some((x) => x.c === c)) c++; l.push({ k, m: 'stock', c }); } else if (act === 'drop' && i >= 0) l.splice(i, 1); else if (act === 'as' && i >= 0 && ['stock', 'made', 'used'].includes(to)) l[i].m = to; else if (act === 'clear') l.length = 0; else if (act === 'mode') w.data.mode = to === 'apart' ? 'apart' : 'one';
-    w.data.graph = l;
+    w.data ||= {}; if (act === 'at') { if (to >= 0 && to < SHEETS) w.data.at = Math.floor(to); return; } const n = w.data.at || 0, l = graphOf(w, n).map((x) => ({ ...x })), i = l.findIndex((x) => x.k === k);
+    if (act === 'add' && i < 0 && l.length < LINES) { let c = 0; while (l.some((x) => x.c === c)) c++; l.push({ k, m: 'stock', c }); } else if (act === 'drop' && i >= 0) l.splice(i, 1); else if (act === 'as' && i >= 0 && ['stock', 'made', 'used'].includes(to)) l[i].m = to; else if (act === 'clear') l.length = 0; else if (act === 'mode') { w.data.modes = [0, 1, 2].map((q) => w.data.modes?.[q] || 'one'); w.data.modes[n] = to === 'apart' ? 'apart' : 'one'; }
+    w.data.graphs = [0, 1, 2].map((q) => (q === n ? l : w.data.graphs?.[q] || null));
   },
   restore(w, { id }) { if (startWork(w, id)) buildTasks(w); }, // begin one of the long jobs on a derelict
   restorePause(w, { id }) { if (pause(w, id)) buildTasks(w); },
@@ -130,6 +132,7 @@ export const COMMANDS = {
   rescue(w, { id }) { rescue(w, +id); },
   encounter(w, { id, i }) { choose(w, +id, +i); },
   quest(w, what) { act(w, what); buildTasks(w); }, // {id, act: accept, decline, seen, drop, push (level), give, auto or choose (i)}
+  rounds(w, { every }) { setRounds(w, every); }, // how often the reactor is checked
   culture(w, { k, key }) { curb(w, k, key); },
   resolve(w, { id, option }) { answer(w, id, option); },
   // Everyone nearby drops what they are doing. Costs little when it is true.

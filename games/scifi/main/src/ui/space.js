@@ -1,20 +1,20 @@
 // Space, drawn on the same canvas as the ship. Three distances: the few stars nearest, one whole system seen
 // from above or from one side, and one place in it: a planet with its moons, a belt, a comet or a star. Distances are squeezed (a fractional power for orbits,
 // logarithm for moons) so that everything fits; sizes are too. Reads the data; changes nothing.
-import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=70777495eb';
-import { flights } from '../sim/missions.js?v=70777495eb';
-import { cap } from '../sim/util.js?v=70777495eb';
-import { craftData } from '../sim/missions.js?v=70777495eb';
-import { underway, stepOf } from '../sim/quests.js?v=70777495eb';
-import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=70777495eb';
-import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=70777495eb';
-import { scanned, scanPart } from '../sim/scans.js?v=70777495eb';
-import { hueOf, fromSpace, nameFor } from './icons.js?v=70777495eb';
-import { shade } from './sprites.js?v=70777495eb';
-import { called, moonCalled, starCalled } from './names.js?v=70777495eb';
-import { course } from './arcs.js?v=70777495eb';
-import { shipPos } from '../sim/orbit.js?v=70777495eb';
-import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=70777495eb';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=da99e6ce42';
+import { flights } from '../sim/missions.js?v=da99e6ce42';
+import { cap } from '../sim/util.js?v=da99e6ce42';
+import { craftData } from '../sim/missions.js?v=da99e6ce42';
+import { underway, stepOf } from '../sim/quests.js?v=da99e6ce42';
+import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=da99e6ce42';
+import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=da99e6ce42';
+import { scanned, scanPart } from '../sim/scans.js?v=da99e6ce42';
+import { hueOf, fromSpace, nameFor } from './icons.js?v=da99e6ce42';
+import { shade } from './sprites.js?v=da99e6ce42';
+import { called, moonCalled, starCalled } from './names.js?v=da99e6ce42';
+import { course } from './arcs.js?v=da99e6ce42';
+import { shipPos } from '../sim/orbit.js?v=da99e6ce42';
+import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=da99e6ce42';
 
 const squeeze = (au) => au ** 0.4 * 15.2; // AU to map units
 const bodyR = (b) => 0.55 + Math.sqrt(b.radius) * 0.62; // map units
@@ -35,12 +35,13 @@ export function createSpace(canvas, light = false) {
   function clamp() { const c = cam(), f = fitZ(); c.z = Math.max(wideView() * (cluster ? 0.55 : 0.8), Math.min(cluster ? f * 2.6 : view ? 130 : 70, c.z || f)); if (cluster) { c.x = Math.max(EDGE.l - 6, Math.min(EDGE.r + 6, c.x)); c.y = Math.max(EDGE.t - 6, Math.min(EDGE.b + 40, c.y)); return; } const s = span(); c.x = Math.max(-s, Math.min(s, c.x)); c.y = Math.max(-s, Math.min(s, c.y)); }
   // The whole system can be seen from straight above, or from a little to one side. From the side each orbit has a lean of
   // its own (rather more than it really has, or nobody would see it). `K` is how far over the view is, from 0 to 1.
-  let K = 0, lean = 0, tilted = false, leant = 0; const still = matchMedia('(prefers-reduced-motion:reduce)').matches, SLOPE = 0.5, SWING = -0.42;
+  // `spin` is how far it has been turned by hand, about the star.
+  let spin = 0, K = 0, lean = 0, tilted = false, leant = 0; const still = matchMedia('(prefers-reduced-motion:reduce)').matches, SLOPE = 0.5, SWING = -0.42;
   const bend = (b) => { const n = [...b.id].reduce((s, k) => (s * 31 + k.charCodeAt(0)) % 997, 11); return { i: (isComet(b) ? 0.42 + noise(n, 1, 1) * 0.4 : 0.05 + noise(n, 1, 1) * 0.17) * (n % 2 ? 1 : -1), n: noise(n, 2, 1) * TAU }; }, bends = {};
   function lift(b, p) { if (!K || !b?.au) return { ...p, z: 0 }; const { i, n } = (bends[b.id] ||= bend(b)), c = Math.cos(n), s = Math.sin(n), u = p.x * c + p.y * s, v = p.y * c - p.x * s, w = v * Math.cos(i * K); return { x: u * c - w * s, y: u * s + w * c, z: v * Math.sin(i * K) }; }
-  const slope = () => 1 - (1 - SLOPE) * K, side = () => !cluster && !view && K > 0;
-  function proj(x, y, z = 0) { if (!side()) return { x, y }; const a = SWING * K, c = Math.cos(a), s = Math.sin(a), k = slope(); return { x: x * c - y * s, y: (x * s + y * c) * k - (z || 0) * Math.sqrt(1 - k * k) }; }
-  const unproj = (x, y) => { if (!side()) return { x, y }; const a = -SWING * K, c = Math.cos(a), s = Math.sin(a), Y = y / slope(); return { x: x * c - Y * s, y: x * s + Y * c }; };
+  const slope = () => 1 - (1 - SLOPE) * K, side = () => !cluster && !view && (K > 0 || spin !== 0);
+  function proj(x, y, z = 0) { if (!side()) return { x, y }; const a = SWING * K + spin, c = Math.cos(a), s = Math.sin(a), k = slope(); return { x: x * c - y * s, y: (x * s + y * c) * k - (z || 0) * Math.sqrt(1 - k * k) }; }
+  const unproj = (x, y) => { if (!side()) return { x, y }; const a = -SWING * K - spin, c = Math.cos(a), s = Math.sin(a), Y = y / slope(); return { x: x * c - Y * s, y: x * s + Y * c }; };
   const lap = (r, back = false) => { for (let i = 0; i <= 90; i++) { const a = (back ? 90 - i : i) / 90 * TAU, p = scr(Math.cos(a) * r, Math.sin(a) * r); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); } };
   const scr = (X, Y, Z = 0) => { const c = cam(), { x, y } = proj(X, Y, Z); return { x: (W / 2 + (x - c.x) * c.z) * dpr, y: (H / 2 + (y - c.y) * c.z) * dpr }; };
 
@@ -86,7 +87,7 @@ export function createSpace(canvas, light = false) {
     const z = cam().z, o = scr(0, 0), [h0, h1] = habitable().map(squeeze);
     g.beginPath(); lap(h1); lap(h0, true); g.fillStyle = '#5fb08a1c'; g.fill();
     for (const b of roaming()) orbit(b, day, sel === b.id); for (const b of SYS.belts) belt(b, day, sel === b.id);
-    const R = Math.max(9, z * 1.9) * dpr * (SYS.star.radius > 10 ? 1.8 : SYS.star.pair ? 1.25 : 1); const body = (b) => { const p = scr(b.p.x, b.p.y, b.p.z); if (K > 0.05) { const f = scr(b.p.x, b.p.y), c = b.look.c[2]; g.globalAlpha = K; g.strokeStyle = c + '70'; g.lineWidth = dpr; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(f.x, f.y); g.stroke(); g.fillStyle = c + '50'; g.beginPath(); g.ellipse(f.x, f.y, 5 * dpr, 5 * dpr * slope(), 0, 0, TAU); g.fill(); g.globalAlpha = 1; } planet(b, p.x, p.y, sizeOf(b), now, Math.atan2(o.y - p.y, o.x - p.x), sel === b.id); signsAt(w, b.id, p.x, p.y, sizeOf(b), now); };
+    const R = Math.max(9, z * 1.9) * dpr * (SYS.star.radius > 10 ? 1.8 : SYS.star.pair ? 1.25 : 1); const body = (b) => { const p = scr(b.p.x, b.p.y, b.p.z); planet(b, p.x, p.y, sizeOf(b), now, Math.atan2(o.y - p.y, o.x - p.x), sel === b.id); signsAt(w, b.id, p.x, p.y, sizeOf(b), now); };
     const deep = roaming().map((b) => ({ b, y: K ? proj(b.p.x, b.p.y).y : 1 })); if (K) deep.sort((p, q) => p.y - q.y); for (const q of deep) if (q.y < 0) body(q.b); // from the side, some of them are behind the star
     suns(SYS.star, o.x, o.y, R, now, SYS.star.radius > 10 ? 3.4 : 4.5);
     if (sel === SYS.star.id) mark(o.x, o.y, R + 7 * dpr, now);
@@ -119,7 +120,7 @@ export function createSpace(canvas, light = false) {
   function follow(A, B, f, bow) {
     const c = course(A, B, { bow, clear: 4.2 }), high = (k) => (A.z || 0) + ((B.z || 0) - (A.z || 0)) * k, spot = (k) => { const q = c.at(k); return scr(q.x, q.y, high(k)); }, at = { ...c.at(f), z: high(f) }, p = scr(at.x, at.y, at.z), end = scr(B.x, B.y, B.z);
     const near = Math.min(0.99, Math.max(0.01, f)), a = spot(near - 0.01), b = spot(near + 0.01);
-    return { ...p, at, turn: K ? Math.atan2(b.y - a.y, b.x - a.x) : c.heading(f), end, draw() { g.beginPath(); for (let i = 0; i <= 48; i++) { const v = spot(i / 48); i ? g.lineTo(v.x, v.y) : g.moveTo(v.x, v.y); } g.stroke(); } };
+    return { ...p, at, turn: K || spin ? Math.atan2(b.y - a.y, b.x - a.x) : c.heading(f), end, draw() { g.beginPath(); for (let i = 0; i <= 48; i++) { const v = spot(i / 48); i ? g.lineTo(v.x, v.y) : g.moveTo(v.x, v.y); } g.stroke(); } };
   }
   const ease = (k) => k * k * (3 - 2 * k), part = (w, x) => Math.max(0, Math.min(1, (w.t + late - x.t) / Math.max(1, x.until - x.t)));
   function moving(w) { const q = w.orbit.going, end = q.until / 1440; return follow(shipSpot(w, q.t / 1440, q.from), q.to === 'star' ? shipSpot(w, end, null) : meet(w, q.to, q.until, q.t), ease(part(w, q)), 0.1); }
@@ -251,7 +252,9 @@ export function createSpace(canvas, light = false) {
     hits.sort((a, b) => a[0] - b[0]); return hits[0]?.[0] < 22 ? hits[0][1] : null;
   }
   return {
-    draw, pick, lean(on, now = false) { tilted = !!on; if (now) K = lean = tilted ? 1 : 0; }, get view() { return cluster ? 'cluster' : view?.id || null; },
+    draw, pick, lean(on, now = false) { tilted = !!on; if (now) K = lean = tilted ? 1 : 0; },
+    // Turns the system about its star, as if it were on a table. Only the whole system can be turned.
+    turn(by) { if (cluster || view) return false; spin = (spin + by) % TAU; return true; }, get view() { return cluster ? 'cluster' : view?.id || null; },
     // A place, to go close to it; nothing, for the whole system; or `cluster`, for the nearest stars.
     look(id) { cluster = id === 'cluster'; const b = !cluster && id && placeById(id); view = b && here(id) ? b : null; const c = cam(); if (cluster || view) c.x = c.y = c.z = 0; if (cluster) atHome(); },
     pan(dx, dy) { const c = cam(); c.x -= dx / c.z; c.y -= dy / c.z; clamp(); },

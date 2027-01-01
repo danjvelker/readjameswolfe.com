@@ -3,7 +3,7 @@
 // the wings stand off from that on walkways, at least two each, so that nobody can be cut off by one
 // bad day. Its plan is drawn by tools/wheel.js.
 // See data/ship.js for how a layout is written; the shape of each room comes from the plan.
-import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=70777495eb';
+import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=da99e6ce42';
 
 // Where each wing's name is written, from the middle of the ship.
 const wings = [

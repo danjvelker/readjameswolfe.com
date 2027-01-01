@@ -1,14 +1,14 @@
 // Everything that the commander has asked for, in one list: see sim/jobs.js. The small button at the top of
 // the screen says how many are done; this is what it opens. HTML only; no state lives here.
-import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=70777495eb';
-import { tallyOf, openJobs } from '../sim/jobs.js?v=70777495eb';
-import { canCallOff } from '../sim/commands.js?v=70777495eb';
-import { clock, dayOf } from '../sim/util.js?v=70777495eb';
-import { esc, tip } from './tips.js?v=70777495eb';
-import { linked } from './links.js?v=70777495eb';
-import { icon, mark } from './icons.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
-import { cmd } from './tradepage.js?v=70777495eb';
+import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=da99e6ce42';
+import { tallyOf, openJobs } from '../sim/jobs.js?v=da99e6ce42';
+import { canCallOff } from '../sim/commands.js?v=da99e6ce42';
+import { clock, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { esc, tip } from './tips.js?v=da99e6ce42';
+import { linked } from './links.js?v=da99e6ce42';
+import { icon, mark } from './icons.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
+import { cmd } from './tradepage.js?v=da99e6ce42';
 
 const PIC = (j) => (j.item && j.kind !== 'gear' ? icon(j.item) : j.kind === 'gear' ? icon('gear') : mark({ attend: j.sort === 'fix' ? 'wrench' : 'eye', flight: 'nav-ship', orbit: 'orbit', jump: 'ship', restore: 'pin' }[j.kind] || 'once'));
 export const taskButton = (w) => { const t = tallyOf(w); return `${mark(t.all && t.done === t.all ? 'tick' : 'list')}${t.all ? `<b>${t.done}/${t.all}</b>` : ''}`; };
@@ -38,4 +38,4 @@ export function jobsView(w) {
 }
 // What to say when something has just been asked for, and when it is over.
 export const asked = (w, j) => { const s = jobState(w, j); return { text: `${jobTitle(w, j)}. ${s.state === 'stuck' ? `${s.text}` : 'Added to your tasks.'}`, short: s.short, bad: s.state === 'stuck' }; };
-export const ended = (w, j) => (j.end === 'done' ? { text: `Done: ${jobTitle(w, j)}.`, good: true } : { text: `Not done: ${jobTitle(w, j)}. ${j.note}`, bad: true });
+export const ended = (w, j) => (j.end === 'done' ? { text: `Done: ${jobTitle(w, j)}.${j.note ? ` ${j.note}` : ''}`, good: true } : { text: `Not done: ${jobTitle(w, j)}. ${j.note}`, bad: true });

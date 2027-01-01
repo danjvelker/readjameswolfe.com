@@ -1,20 +1,20 @@
 // The Quests page: what is under way, what has been offered, and what has come of the rest.
 // HTML only; everything it shows is worked out in sim/quests.js.
-import { QUEST_KINDS, BOONS } from '../data/quests.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { ROOM } from '../sim/map.js?v=70777495eb';
-import { COMPONENTS } from '../data/materials.js?v=70777495eb';
-import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, MOST } from '../sim/quests.js?v=70777495eb';
-import { status } from '../sim/missions.js?v=70777495eb';
-import { cap, clock, dayOf } from '../sim/util.js?v=70777495eb';
-import { tabbed } from './tabs.js?v=70777495eb';
-import { building, canBegin, wholeDone } from '../sim/androids.js?v=70777495eb';
-import { esc, tip, link } from './tips.js?v=70777495eb';
-import { tripBox, chip } from './spacepage.js?v=70777495eb';
-import { STAR_SYSTEM, systemOf, placesIn } from '../data/starsystem.js?v=70777495eb';
-import { isKnown } from '../sim/probes.js?v=70777495eb';
-import { mark } from './icons.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
+import { QUEST_KINDS, BOONS } from '../data/quests.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { ROOM } from '../sim/map.js?v=da99e6ce42';
+import { COMPONENTS } from '../data/materials.js?v=da99e6ce42';
+import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, MOST } from '../sim/quests.js?v=da99e6ce42';
+import { status } from '../sim/missions.js?v=da99e6ce42';
+import { cap, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { tabbed } from './tabs.js?v=da99e6ce42';
+import { building, canBegin, wholeDone } from '../sim/androids.js?v=da99e6ce42';
+import { esc, tip, link } from './tips.js?v=da99e6ce42';
+import { tripBox, chip } from './spacepage.js?v=da99e6ce42';
+import { STAR_SYSTEM, systemOf, placesIn } from '../data/starsystem.js?v=da99e6ce42';
+import { isKnown } from '../sim/probes.js?v=da99e6ce42';
+import { mark } from './icons.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
 
 export const chances = (p) => (p >= 1 ? 'Certain to work' : p >= 0.8 ? 'Very likely to work' : p >= 0.62 ? 'Likely to work' : p >= 0.42 ? 'Could go either way' : 'A long shot');
 const ship = (html) => html.replace(/\*([^*]+)\*/g, '<i>$1</i>'); // the names of ships

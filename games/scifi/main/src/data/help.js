@@ -4,6 +4,7 @@ export const HELP = [
     'The game is meant to be played at 1×. A day lasts about a quarter of an hour. Zoom in, and watch.',
     'Nobody takes direct orders about where to stand. You assign people to departments, set priorities and policies, and decide who may go where. The crew work a shift, break in the middle, eat dinner, have an evening and go to bed, unless something gets into them.',
     'Four things keep everyone alive: the reactor, the hull, water and air, and food. Each has its own two or three mechanics. Watch them most closely: they get bored and tired like anybody else, and they know what they are worth.',
+    'Somebody checks the reactor every 12 hours. You can have it done more often or less, or not at all, in the Reactor Room. If whoever goes finds something wrong, you are told.',
     'Tap a person to see what they are doing and why. Rows of tabs can be slid sideways: the last one, Mind, shows every option they considered. Any underlined word can be tapped for an explanation.',
     'From far away, a tap picks a room. Zoom in to pick people.',
     'Keys: space to pause, 1 to 4 for speed, Escape to close.',
@@ -49,9 +50,9 @@ export const HELP = [
     'Under Settings you can make supplies last longer, disasters rarer and tempers longer, or the other way about, whenever you like. Without quest timers, only quests that have no time limit turn up.',
   ]],
   ['data', 'The graphs', [
-    'Each tab under <b>Data</b> begins with everything of that kind at once: is there more coming in than going out? Below that are its two halves, such as materials and meals, and then each thing by itself.',
+    'Each tab under <b>Data</b> begins with everything of that kind at once: is there more coming in than going out? Below that are its parts, such as materials and meals, and then each thing by itself.',
     'Whatever nobody makes or uses is left out, so that it does not drag the rest down. On its own page you can count it anyway, or leave out something that is counted.',
-    '<b>My graph</b> is yours. Put up to six things on it, of any kind: star fuel, all food, silver, morale. Each line is a share of its own highest point, so that they can be seen together, or each can have a graph to itself.',
+    '<b>Custom</b> is yours, and there are three graphs in it. Put up to six things on each, of any kind: star fuel, all food, silver, morale. Each line is a share of its own highest point, so that they can be seen together, or each can have a graph to itself.',
   ]],
   ['growing', 'Growing up', [
     'Everybody has a <b>rarity</b>, which they were born with, and a <b>level</b>, which they earn. Grey is common, green uncommon, blue rare, purple epic and gold legendary. The rarer somebody is, the faster they learn, and the more callings they can make their own.',

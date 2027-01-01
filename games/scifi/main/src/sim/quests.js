@@ -1,22 +1,22 @@
 // Quests: long jobs with steps, choices and an ending. The rows are in data/quests.js, and nothing
 // in here knows about any one of them. A quest leans on what is there already: flights home from a
 // place, work that people pick up like any other, stores handed over, and the state of the ship.
-import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=70777495eb';
-import { SCALE, ROOMS } from '../data/ship.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { skill, bestSkill } from './crew.js?v=70777495eb';
-import { add, use, hurt, setHazard, CAPS } from './systems.js?v=70777495eb';
-import { find, chartName } from './missions.js?v=70777495eb';
-import { hasBoon } from './boons.js?v=70777495eb';
-import { slacken } from './troubles.js?v=70777495eb';
-import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=70777495eb';
-import { woe } from './settings.js?v=70777495eb';
-import { GEAR } from '../data/gear.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { stow } from './stores.js?v=70777495eb';
-import { outbreak, afflict, patients, illsOf } from './health.js?v=70777495eb';
-import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=70777495eb';
+import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=da99e6ce42';
+import { SCALE, ROOMS } from '../data/ship.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { skill, bestSkill } from './crew.js?v=da99e6ce42';
+import { add, use, hurt, setHazard, CAPS } from './systems.js?v=da99e6ce42';
+import { find, chartName } from './missions.js?v=da99e6ce42';
+import { hasBoon } from './boons.js?v=da99e6ce42';
+import { slacken } from './troubles.js?v=da99e6ce42';
+import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
+import { woe } from './settings.js?v=da99e6ce42';
+import { GEAR } from '../data/gear.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { stow } from './stores.js?v=da99e6ce42';
+import { outbreak, afflict, patients, illsOf } from './health.js?v=da99e6ce42';
+import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=da99e6ce42';
 
 const HOUR = 60;
 export const MOST = 4; // under way at once, not counting anything urgent

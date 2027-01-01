@@ -1,10 +1,10 @@
 // Shown in the menu. Keep in step with package.json and CHANGELOG.md.
-export const VERSION = '0.285';
+export const VERSION = '0.286';
 export const CHANGES = [
-  'There are ten star systems now. Nothing is known of nine of them until you turn the telescope that way, and leave it for a day or two.',
-  'A scan says what sort of star it is, how many planets there are, and what can be had there. It costs nothing, and the ship cannot go anywhere without one.',
-  'The stars stand on a wide plane, and can be explored in every direction.',
-  'Journeys gather speed, take longer, and slow down again. Tap the planet behind the ship to open its page.',
-  'The hull can be mended when you say so: tap Hull at the top, or look in Minor alerts. Frozen rooms have a button to thaw them.',
-  'The name of a room takes up one line, the ship view zooms out further, and the stores at the top no longer flicker.',
+  'Star systems are seen from one side. Press the system button again to look straight down, and turn the whole thing with two fingers or the right mouse button.',
+  'The reactor is checked every 12 hours. How often is up to you, in the Reactor Room.',
+  'When you ask for something, a message over the map says how it went.',
+  'A culture needs two people before it is a culture. Sealed wings no longer have one.',
+  'Data begins with Custom: three graphs of your own. Parts and raw materials each have one tab.',
+  'Tabs within a page no longer send you back to the top, and the zoom buttons are gone.',
 ];

@@ -1,7 +1,7 @@
 // What a machine is for: in general, or one of them in particular. Consoles all look alike, and no two do the same thing.
-import { MACHINE_DOES } from '../data/compendium.js?v=70777495eb';
-import { CONSOLES, PLACED } from '../data/consoles.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, baseOf } from '../sim/map.js?v=70777495eb';
+import { MACHINE_DOES } from '../data/compendium.js?v=da99e6ce42';
+import { CONSOLES, PLACED } from '../data/consoles.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, baseOf } from '../sim/map.js?v=da99e6ce42';
 
 const anywhere = (type) => MACHINE_DOES[type] || 'It has a job, and does it.';
 export function machineNote(type, id = null) {

@@ -3,22 +3,22 @@
 // lines: what it is made up of, when that is more than one thing (see linesOf in attention.js).
 // state: 'busy' (somebody is at it), 'going' (somebody is on the way), 'wait' (nobody yet), 'stuck' (passed over until
 // something turns up), or how it ended. short: what it is waiting for. at: where to look, { room, equip, craft, site or wing }.
-import { PRODUCTS } from '../data/products.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { GEAR } from '../data/gear.js?v=70777495eb';
-import { KINDS } from '../data/missions.js?v=70777495eb';
-import { ROOM, shut, barred } from './map.js?v=70777495eb';
-import { lacking, placeOf, itemOf, able, MOST as ORDERS } from './queue.js?v=70777495eb';
-import { linesOf, refOf, sees, shareOf, single, left, eyeOn, wants, MARK, HULL, SOUND } from './attention.js?v=70777495eb';
-import { whyNot } from './relief.js?v=70777495eb';
-import { equipName } from './systems.js?v=70777495eb';
-import { PROJECTS, titleOf, stageOf, share, active, keyTo, gateOf } from './restore.js?v=70777495eb';
-import { status, placeName, tripById, along } from './missions.js?v=70777495eb';
-import { orbitName } from './orbit.js?v=70777495eb';
-import { scanPart, scanHours } from './scans.js?v=70777495eb';
-import { spoolLeft, spoolPart, stageOfJump } from './travel.js?v=70777495eb';
-import { SYSTEMS } from '../data/starsystem.js?v=70777495eb';
-import { alive, cap, clamp } from './util.js?v=70777495eb';
+import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { GEAR } from '../data/gear.js?v=da99e6ce42';
+import { KINDS } from '../data/missions.js?v=da99e6ce42';
+import { ROOM, shut, barred } from './map.js?v=da99e6ce42';
+import { lacking, placeOf, itemOf, able, MOST as ORDERS } from './queue.js?v=da99e6ce42';
+import { linesOf, refOf, sees, shareOf, single, left, eyeOn, wants, MARK, HULL, SOUND } from './attention.js?v=da99e6ce42';
+import { whyNot } from './relief.js?v=da99e6ce42';
+import { equipName } from './systems.js?v=da99e6ce42';
+import { PROJECTS, titleOf, stageOf, share, active, keyTo, gateOf } from './restore.js?v=da99e6ce42';
+import { status, placeName, tripById, along } from './missions.js?v=da99e6ce42';
+import { orbitName } from './orbit.js?v=da99e6ce42';
+import { scanPart, scanHours } from './scans.js?v=da99e6ce42';
+import { spoolLeft, spoolPart, stageOfJump } from './travel.js?v=da99e6ce42';
+import { SYSTEMS } from '../data/starsystem.js?v=da99e6ce42';
+import { alive, cap, clamp } from './util.js?v=da99e6ce42';
 
 const plain = (n, k) => `${n} ${n === 1 ? RES_NAMES[k].replace(/(?<!a)s$/, '') : RES_NAMES[k]}`;
 export const andList = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] || '');

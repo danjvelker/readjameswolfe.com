@@ -1,14 +1,14 @@
 // The cultures aboard, and the crews the ship cannot do without. Cargo drifts toward
 // being a kingdom, and the scientists toward being a priesthood. Nothing stops either for
 // good: they can be pushed back, and it always hurts somebody's feelings.
-import { WING, SIDES, DECREES, WANTS, VITAL, CURBS, QUIRKS, OMENS } from '../data/wings.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { ROOM, baseOf } from './map.js?v=70777495eb';
-import { skill } from './crew.js?v=70777495eb';
-import { use, add } from './systems.js?v=70777495eb';
-import { turnOut } from './trade.js?v=70777495eb';
-import { reputation, precedent } from './strain.js?v=70777495eb';
-import { clamp, chance, pick, int, log, think, remember, alive, byId, cap, lower, DAY } from './util.js?v=70777495eb';
+import { WING, SIDES, DECREES, WANTS, VITAL, CURBS, QUIRKS, OMENS } from '../data/wings.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { ROOM, baseOf, shut } from './map.js?v=da99e6ce42';
+import { skill } from './crew.js?v=da99e6ce42';
+import { use, add } from './systems.js?v=da99e6ce42';
+import { turnOut } from './trade.js?v=da99e6ce42';
+import { reputation, precedent } from './strain.js?v=da99e6ce42';
+import { clamp, chance, pick, int, log, think, remember, alive, byId, cap, lower, DAY } from './util.js?v=da99e6ce42';
 
 export const wingsState = () => ({
   wings: Object.fromEntries(Object.keys(WING).map((k) => [k, { pride: WING[k].start, lead: null, title: null, customs: 0, slack: 0, free: false, omens: k === 'arcana' ? 8 : 0, told: 0, hoard: { food: 0, parts: 0 }, curbed: -9999, sore: 0 }])),
@@ -18,6 +18,14 @@ const among = (d, c) => !d.not?.includes(c.occ) && !!(d.occs?.includes(c.occ) ||
 export const wingOf = (c) => Object.keys(WING).find((k) => among(WING[k], c)) || null;
 export const wingAt = (room) => Object.keys(WING).find((k) => WING[k].rooms.includes(baseOf(room))) || null;
 export const wingMembers = (w, k) => alive(w).filter((c) => wingOf(c) === k);
+// A culture wants two people in it. Until there are, there is nothing there to drift, or to put up with. Once it has
+// begun, whatever the Circle keeps shut goes on working loose even if they are all gone: `woke` is when it did.
+export const FEW = 2;
+export const stirring = (w, k) => wingMembers(w, k).length >= FEW || (k === 'arcana' && !!w.wings.arcana.woke && !shut('thaumic'));
+// Cultures that had begun to grow in an empty wing, before 0.286, are put back to nothing, and what they had put aside is given back.
+export function wakeUp(w) {
+  for (const k in WING) { const g = w.wings[k]; if (g.woke != null) continue; if (wingMembers(w, k).length >= FEW || (k === 'arcana' && !w.restore)) { g.woke = w.t; continue; } g.pride = 0; if (!w.restore) continue; for (const r in g.hoard) if (g.hoard[r] >= 1) add(w, r, g.hoard[r]); Object.assign(g, wingsState().wings[k], { pride: 0 }); }
+}
 export const crewMembers = (w, k) => alive(w).filter((c) => among(VITAL[k], c));
 export const sideOf = (c) => Object.keys(SIDES).find((k) => SIDES[k].occs.includes(c.occ)) || null;
 export const learned = (c) => wingOf(c) === 'science';
@@ -32,14 +40,15 @@ const mood = (w, c, label, v, hours, loyal = 0) => { think(w, c, label, v, hours
 
 export function wingsHour(w) {
   for (const k in WING) {
-    const g = w.wings[k], d = WING[k], l = wingMembers(w, k), was = stage(w, k); if (l.length < (d.few || 2)) { g.pride = Math.max(0, g.pride - 0.3); continue; }
+    const g = w.wings[k], d = WING[k], l = wingMembers(w, k), was = stage(w, k); if (l.length < FEW) { g.pride = g.woke != null ? Math.max(0, g.pride - 0.3) : 0; continue; }
+    if (g.woke == null) { g.woke = w.t; g.pride = Math.max(g.pride, d.start); if (k === 'arcana') g.omens = 8; }
     // It always goes the same way. How fast depends on how they are being treated.
     const push = 0.55 + mean(l, (c) => c.psych.stress) * 0.009 + mean(l, (c) => c.psych.boredom) * 0.005 + (60 - mean(l, (c) => c.psych.loyalty)) * 0.009 + reputation(w, 'harsh') * 0.03;
     if (g.pride < d.ceiling) shift(w, k, d.insular * clamp(push, 0.3, 2)); else shift(w, k, -0.1);
     if (chance(w, 0.12)) for (const a of l) for (const b of l) if (a !== b && a.rel[b.id].aff < 60 && !(k === 'science' && sideOf(a) !== sideOf(b))) a.rel[b.id].aff += g.pride * 0.008;
     settle(w, k, was, l);
   }
-  kingdom(w); faculty(w); rivalry(w); circle(w);
+  if (stirring(w, 'cargo')) kingdom(w); if (stirring(w, 'science')) { faculty(w); rivalry(w); } if (stirring(w, 'arcana')) circle(w);
 }
 function settle(w, k, was, l) {
   const g = w.wings[k], d = WING[k], now = stage(w, k), room = d.rooms[0], place = d.name;
@@ -104,7 +113,7 @@ export const settleOmens = (w, n) => { const g = w.wings.arcana; g.omens = clamp
 // --- what the commander can do about it -------------------------------------
 export const curbReady = (w, k) => w.t - w.wings[k].curbed >= DAY * 1.5;
 export function curb(w, k, key) {
-  const d = CURBS[k]?.[key], g = w.wings[k], l = k && wingMembers(w, k); if (!d || !curbReady(w, k) || !l.length) return;
+  const d = CURBS[k]?.[key], g = w.wings[k], l = k && wingMembers(w, k); if (!d || !curbReady(w, k) || !l.length || !stirring(w, k)) return;
   for (const r in d.cost || {}) if (w.res[r] < d.cost[r]) return; for (const r in d.cost || {}) use(w, r, d.cost[r]);
   g.curbed = w.t; const boss = leader(w, k), say = (text, why = '') => log(w, 'command', text, { sev: 3, room: WING[k].rooms[0], chars: boss ? [boss.id] : [], why }), others = alive(w).filter((c) => !l.includes(c));
   if (key === 'tea') { shift(w, k, -18); settleOmens(w, g.omens - 40); for (const c of l) { mood(w, c, 'The commander came to tea', 9, 72, 5); c.psych.stress = clamp(c.psych.stress - 12, 0, 100); } say('You had tea with the Circle. Somebody mentioned the thing in the middle of the floor, and once it had been mentioned, somebody got up and saw to it.', 'The cups were already out when you arrived.'); }

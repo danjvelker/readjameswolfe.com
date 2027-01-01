@@ -1,14 +1,14 @@
-import { dietFor } from './table.js?v=70777495eb';
-import { ATTRIBUTES, ALL_SKILLS, SKILL_ATTRIBUTE, MAX_SKILL } from '../data/skills.js?v=70777495eb';
-import { TRAITS, DRIVES } from '../data/traits.js?v=70777495eb';
-import { SPECIES, wariness } from '../data/species.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { INTERESTS, INTEREST_IDS } from '../data/interests.js?v=70777495eb';
-import { SHIP } from '../data/ship.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, alike, roomDistance, shut, stead } from './map.js?v=70777495eb';
-import { RARITIES, ROLE, TEENS } from '../data/ranks.js?v=70777495eb';
-import { pace, earn, rollRarity, xpFor } from './growth.js?v=70777495eb';
-import { rnd, range, int, pick, gauss, weighted, shuffle, chance, clamp } from './util.js?v=70777495eb';
+import { dietFor } from './table.js?v=da99e6ce42';
+import { ATTRIBUTES, ALL_SKILLS, SKILL_ATTRIBUTE, MAX_SKILL } from '../data/skills.js?v=da99e6ce42';
+import { TRAITS, DRIVES } from '../data/traits.js?v=da99e6ce42';
+import { SPECIES, wariness } from '../data/species.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { INTERESTS, INTEREST_IDS } from '../data/interests.js?v=da99e6ce42';
+import { SHIP } from '../data/ship.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, alike, roomDistance, shut, stead } from './map.js?v=da99e6ce42';
+import { RARITIES, ROLE, TEENS } from '../data/ranks.js?v=da99e6ce42';
+import { pace, earn, rollRarity, xpFor } from './growth.js?v=da99e6ce42';
+import { rnd, range, int, pick, gauss, weighted, shuffle, chance, clamp } from './util.js?v=da99e6ce42';
 
 export const NEEDS = {
   hunger: { label: 'Hunger', rate: 0.105 }, thirst: { label: 'Thirst', rate: 0.13 }, rest: { label: 'Rest', rate: 0.083 },

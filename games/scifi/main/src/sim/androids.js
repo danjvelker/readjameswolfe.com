@@ -1,18 +1,18 @@
 // Building an android, putting it to work, and what happens on the rare day that one goes wrong.
 // The pieces and the words are in data/androids.js. How it walks, charges and is taught is in sim/hands.js.
-import { woe } from './settings.js?v=70777495eb';
-import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=70777495eb';
-import { PRODUCTS } from '../data/products.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { add, use, hurt, equipName, whereIs } from './systems.js?v=70777495eb';
-import { batch, itemOf, lacking, setOrder } from './queue.js?v=70777495eb';
-import { fit, partsFor, renew } from './stores.js?v=70777495eb';
-import { mended } from './capacity.js?v=70777495eb';
-import { quelled } from './alarms.js?v=70777495eb';
-import { make, handsOf, roomFor } from './hands.js?v=70777495eb';
-import { duty } from './duties.js?v=70777495eb';
-import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=70777495eb';
+import { woe } from './settings.js?v=da99e6ce42';
+import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=da99e6ce42';
+import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { add, use, hurt, equipName, whereIs } from './systems.js?v=da99e6ce42';
+import { batch, itemOf, lacking, setOrder } from './queue.js?v=da99e6ce42';
+import { fit, partsFor, renew } from './stores.js?v=da99e6ce42';
+import { mended } from './capacity.js?v=da99e6ce42';
+import { quelled } from './alarms.js?v=da99e6ce42';
+import { make, handsOf, roomFor } from './hands.js?v=da99e6ce42';
+import { duty } from './duties.js?v=da99e6ce42';
+import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=da99e6ce42';
 
 export const androidsState = () => ({ project: { began: null, pace: 1, auto: true, pieces: {} } });
 const LAB = 'androids', KEYS = Object.keys(PIECES);
@@ -91,7 +91,7 @@ export const JOBS = {
 };
 for (const k of ['firefight', 'seal', 'decon']) JOBS[k] = (w, h, t, q) => {
   const z = w.rooms[t.room].hazard; if (!z) return; z.sev -= 30 * q; h.cond = Math.max(5, h.cond - 3); if (z.hold) z.sev = Math.max(8, z.sev); if (z.sev > 0) return;
-  w.rooms[t.room].hazard = null; quelled(w, t.room, z, h); log(w, 'ship', `${h.name} went into the ${ROOM[t.room].name} by itself, and ${{ fire: 'put out the fire', breach: 'sealed the breach', toxin: 'cleaned up what was in there' }[z.type] || 'dealt with it'}.`, { room: t.room, sev: 2, why: 'It does not need to breathe, and nobody had to ask.' });
+  w.rooms[t.room].hazard = null; quelled(w, t.room, z, h); log(w, 'ship', `${h.name} went into the ${ROOM[t.room].name} by itself, and ${{ fire: 'put out the fire', breach: 'sealed the breach', toxin: 'cleaned up what was in there' }[z.type] || 'dealt with it'}.`, { mine: !!z.called, room: t.room, sev: 2, why: 'It does not need to breathe, and nobody had to ask.' });
   for (const c of alive(w)) if (c.room === t.room) think(w, c, `${h.name} was not afraid`, 5, 30);
 };
 

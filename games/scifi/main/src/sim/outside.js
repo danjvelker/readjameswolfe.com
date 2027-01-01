@@ -1,11 +1,11 @@
 // The outside of the ship: panels, radiators, dishes, masts, thrusters and plating. They wear
 // like any other machine, but somebody has to put a suit on, leave by a hatch,
 // and go along a line to reach them. What they are for is worked out here from their condition.
-import { OUTSIDE, outdoors } from './map.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { clamp, chance, range, log, think } from './util.js?v=70777495eb';
-import { hurt, equipName } from './systems.js?v=70777495eb';
-import { duty } from './duties.js?v=70777495eb';
+import { OUTSIDE, outdoors } from './map.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { clamp, chance, range, log, think } from './util.js?v=da99e6ce42';
+import { hurt, equipName } from './systems.js?v=da99e6ce42';
+import { duty } from './duties.js?v=da99e6ce42';
 
 export const isOut = (c) => c.status === 'ok' && c.act && outdoors(c.x, c.y);
 export const outNow = (w) => w.crew.filter(isOut);

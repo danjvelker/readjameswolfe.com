@@ -1,13 +1,13 @@
 // Rarity, level and calling, wherever somebody is shown: a badge, the box on their own page, the choice of a
 // calling, whom an apprentice follows, and the card of whoever is asking to come aboard. HTML only.
-import { RARITIES, TEENS, YOUNG, ROLE, TOP } from '../data/ranks.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { SPECIES } from '../data/species.js?v=70777495eb';
-import { nextLevel, growing, settled, placesLeft, callings, seasoned } from '../sim/growth.js?v=70777495eb';
-import { alive } from '../sim/util.js?v=70777495eb';
-import { esc, tip, maybe } from './tips.js?v=70777495eb';
-import { cmd } from './tradepage.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
+import { RARITIES, TEENS, YOUNG, ROLE, TOP } from '../data/ranks.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { SPECIES } from '../data/species.js?v=da99e6ce42';
+import { nextLevel, growing, settled, placesLeft, callings, seasoned } from '../sim/growth.js?v=da99e6ce42';
+import { alive } from '../sim/util.js?v=da99e6ce42';
+import { esc, tip, maybe } from './tips.js?v=da99e6ce42';
+import { cmd } from './tradepage.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
 
 const of = (c) => RARITIES[c.rarity] || RARITIES.common, lower = (s) => s[0].toLowerCase() + s.slice(1);
 export const hueOf = (c) => of(c).color;

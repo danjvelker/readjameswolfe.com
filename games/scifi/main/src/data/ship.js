@@ -9,9 +9,9 @@
 // `outside` lists what is fixed to the hull, in ship coordinates, and `hatches` are the ways out to it.
 // `ring` is a long curved passage, from one angle to another. `sealed` are the areas that begin behind a door.
 // `crew` changes how many of each job come aboard, and `craft` how many small craft there are.
-import medium from './ship-medium.js?v=70777495eb';
-import large from './ship-large.js?v=70777495eb';
-import lantern from './ship-lantern.js?v=70777495eb';
+import medium from './ship-medium.js?v=da99e6ce42';
+import large from './ship-large.js?v=da99e6ce42';
+import lantern from './ship-lantern.js?v=da99e6ce42';
 
 export const SHIPS = { medium, large, lantern };
 const FIELDS = ['id', 'name', 'dept', 'group', 'x', 'y', 'w', 'h', 'doors', 'power', 'floor', 'fit', 'props', 'desc', 'shape', 'like'];

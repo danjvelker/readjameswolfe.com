@@ -1,34 +1,34 @@
 // The page about whatever is selected on the star map. HTML only; no state lives here.
-import { capacityOf, allOf } from '../sim/capacity.js?v=70777495eb';
-import { WRECKS } from '../data/restore.js?v=70777495eb';
-import { active as work, stageOf, share } from '../sim/restore.js?v=70777495eb';
-import { projectBox } from './stationpage.js?v=70777495eb';
-import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placesIn, systemOf, lightYears, massOf, derive, starLuminosity, moonPeriod, hill, roche, habitable, placeOf } from '../data/starsystem.js?v=70777495eb';
-import { TRIPS, KINDS, MODELS } from '../data/missions.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { GEAR, PERSON } from '../data/gear.js?v=70777495eb';
-import { have } from '../sim/stores.js?v=70777495eb';
-import { loadOf, roomIn, trained } from '../sim/landings.js?v=70777495eb';
-import { probeWhy, probeHours, isKnown, depositsAt, signalAt, signalOf, riches, PROBES, LAYERS, bestProbe, levelOf, depthAt, dangersAt } from '../sim/probes.js?v=70777495eb';
-import { inOrbit, canOrbit, canMove, orbitChecks, orbitFuel, orbitHours, orbitBest, orbitName, shipAU, shipPos, legOf } from '../sim/orbit.js?v=70777495eb';
-import { scanned, scanHours, scanPart, scanWhy, facility, outline } from '../sim/scans.js?v=70777495eb';
-import { checks, canJump, jumpFuel, jumpHours, jumpBest, progress, spoolPart, spoolLeft, spoolHours, stageOfJump, STAGES } from '../sim/travel.js?v=70777495eb';
-import { icon, mark, tiles, pips, fromSpace, nameFor, shipPic } from './icons.js?v=70777495eb';
-import { trips, windowOf, status, along, askOf, askOptions, askText, rescuers, haulText, placeName, chartName, tripById, rotaFor, EVERY, volunteers, grounded, handLevel } from '../sim/missions.js?v=70777495eb';
-import { cap, clock, dayOf } from '../sim/util.js?v=70777495eb';
-import { esc, tip, link } from './tips.js?v=70777495eb';
-import { barred, EQUIP_SPOTS, ROOM } from '../sim/map.js?v=70777495eb';
-import { equipName } from '../sim/systems.js?v=70777495eb';
-import { eyeOn } from '../sim/attention.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
-import { wanted } from '../sim/quests.js?v=70777495eb';
-import { wantedBox } from './questpage.js?v=70777495eb';
-import { tabbed, picks } from './tabs.js?v=70777495eb';
-import { cmd } from './tradepage.js?v=70777495eb';
-import { called, starCalled, systemName } from './names.js?v=70777495eb';
-import { STATIONS } from '../data/trade.js?v=70777495eb';
-import { plainly, stationOf } from '../sim/trade.js?v=70777495eb';
+import { capacityOf, allOf } from '../sim/capacity.js?v=da99e6ce42';
+import { WRECKS } from '../data/restore.js?v=da99e6ce42';
+import { active as work, stageOf, share } from '../sim/restore.js?v=da99e6ce42';
+import { projectBox } from './stationpage.js?v=da99e6ce42';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placesIn, systemOf, lightYears, massOf, derive, starLuminosity, moonPeriod, hill, roche, habitable, placeOf } from '../data/starsystem.js?v=da99e6ce42';
+import { TRIPS, KINDS, MODELS } from '../data/missions.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { GEAR, PERSON } from '../data/gear.js?v=da99e6ce42';
+import { have } from '../sim/stores.js?v=da99e6ce42';
+import { loadOf, roomIn, trained } from '../sim/landings.js?v=da99e6ce42';
+import { probeWhy, probeHours, isKnown, depositsAt, signalAt, signalOf, riches, PROBES, LAYERS, bestProbe, levelOf, depthAt, dangersAt } from '../sim/probes.js?v=da99e6ce42';
+import { inOrbit, canOrbit, canMove, orbitChecks, orbitFuel, orbitHours, orbitBest, orbitName, shipAU, shipPos, legOf } from '../sim/orbit.js?v=da99e6ce42';
+import { scanned, scanHours, scanPart, scanWhy, facility, outline } from '../sim/scans.js?v=da99e6ce42';
+import { checks, canJump, jumpFuel, jumpHours, jumpBest, progress, spoolPart, spoolLeft, spoolHours, stageOfJump, STAGES } from '../sim/travel.js?v=da99e6ce42';
+import { icon, mark, tiles, pips, fromSpace, nameFor, shipPic } from './icons.js?v=da99e6ce42';
+import { trips, windowOf, status, along, askOf, askOptions, askText, rescuers, haulText, placeName, chartName, tripById, rotaFor, EVERY, volunteers, grounded, handLevel } from '../sim/missions.js?v=da99e6ce42';
+import { cap, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { esc, tip, link } from './tips.js?v=da99e6ce42';
+import { barred, EQUIP_SPOTS, ROOM } from '../sim/map.js?v=da99e6ce42';
+import { equipName } from '../sim/systems.js?v=da99e6ce42';
+import { eyeOn } from '../sim/attention.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
+import { wanted } from '../sim/quests.js?v=da99e6ce42';
+import { wantedBox } from './questpage.js?v=da99e6ce42';
+import { tabbed, picks } from './tabs.js?v=da99e6ce42';
+import { cmd } from './tradepage.js?v=da99e6ce42';
+import { called, starCalled, systemName } from './names.js?v=da99e6ce42';
+import { STATIONS } from '../data/trade.js?v=da99e6ce42';
+import { plainly, stationOf } from '../sim/trade.js?v=da99e6ce42';
 
 const num = (v, d = 2) => (v == null ? '' : v >= 1000 ? Math.round(v).toLocaleString('en-GB') : v >= 100 ? String(Math.round(v)) : v >= 0.01 || !v ? String(+v.toFixed(d)) : v.toExponential(1).replace(/e-0?(\d+)/, ' × 10⁻$1').replace(/⁻(\d+)/, (_, n) => '⁻' + [...n].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')));
 const fact = (term, v, label = term) => `<div><span>${term ? tip('term:' + term, label) : esc(label)}</span><span>${v}</span></div>`, plain = (label, v) => `<div><span>${esc(label)}</span><span>${v}</span></div>`;
@@ -176,9 +176,9 @@ function starPage(w, id) {
 }
 // Which distance is being looked from: the only thing over the map, and as small as it can be. Everything
 // else is on the page of whatever has been tapped.
-export function levels(w, view, sel, side = false) {
+export function levels(w, view, sel, side = true) {
   const b = view && view !== 'cluster' && placeById(view);
-  return `<div class="levels" role="group" aria-label="How far out to look"><button data-a="spaceview:cluster" aria-pressed="${view === 'cluster'}" aria-label="The nearest stars">${mark('near')}</button><button data-a="spaceview:" aria-pressed="${!view}" aria-label="The whole system"${w.jump ? ' disabled' : ''}>${mark('nav-space')}</button>${view || w.jump ? '' : `<button data-a="tilt:" aria-pressed="${side}" aria-label="${side ? 'Look from straight above' : 'Look from one side'}">${mark('tilt')}</button>`}${b ? `<button data-a="body:${b.id}" aria-pressed="true">${esc(called(b))}</button>` : ''}<button data-a="body:list" aria-pressed="${sel === 'list'}" aria-label="List of places, probes and craft">${mark('list')}</button></div>`;
+  return `<div class="levels" role="group" aria-label="How far out to look"><button data-a="spaceview:cluster" aria-pressed="${view === 'cluster'}" aria-label="The nearest stars">${mark('near')}</button><button data-a="${view || w.jump ? 'spaceview:' : 'tilt:'}" aria-pressed="${!view}" aria-label="${view || w.jump ? 'The whole system' : `The whole system. ${side ? 'Look from straight above' : 'Look from one side'}`}"${w.jump ? ' disabled' : ''}>${mark('nav-space')}</button>${b ? `<button data-a="body:${b.id}" aria-pressed="true">${esc(called(b))}</button>` : ''}<button data-a="body:list" aria-pressed="${sel === 'list'}" aria-label="List of places, probes and craft">${mark('list')}</button></div>`;
 }
 
 // --- what there is to do at a place ------------------------------------------------------------------

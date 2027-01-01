@@ -1,7 +1,7 @@
 // Everything that is made aboard, where, and out of what. One table for the workshop, the kitchens
 // and the laboratories, so that every one of them can be run from the same kind of queue
 // (see sim/queue.js). What each thing is for is in `CHEMICALS` and `DISHES` here, and in data/materials.js.
-import { COMPONENTS } from './materials.js?v=70777495eb';
+import { COMPONENTS } from './materials.js?v=da99e6ce42';
 
 // Gases and elements that cannot be made aboard, and compounds that can. `short`: what is said when
 // there is none left, and what comes of it.

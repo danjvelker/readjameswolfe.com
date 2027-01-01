@@ -5,17 +5,17 @@
 // more are sent until there are enough. Coming quickly is rewarded, and not coming is paid for in machines.
 //   a hazard is { type, sev, since }, and then: called (when you called), came (when the first person got there),
 //   lost (machines it has broken), leapt (it has spread already, or came from somewhere that had)
-import { ROOM, outdoors, roomDistance, unsealed, lit } from './map.js?v=70777495eb';
-import { AREAS } from '../data/ship.js?v=70777495eb';
-import { bestSkill } from './crew.js?v=70777495eb';
-import { troubles, areaOf, slacken } from './troubles.js?v=70777495eb';
-import { sceneTitle } from './scenes.js?v=70777495eb';
-import { goneWrong, stageOf } from './androids.js?v=70777495eb';
-import { equipName, setHazard, use } from './systems.js?v=70777495eb';
-import { afflict } from './health.js?v=70777495eb';
-import { isMachine } from './capacity.js?v=70777495eb';
-import { send } from './attention.js?v=70777495eb';
-import { alive, chance, clamp, log, pick, range, think } from './util.js?v=70777495eb';
+import { ROOM, outdoors, roomDistance, unsealed, lit } from './map.js?v=da99e6ce42';
+import { AREAS } from '../data/ship.js?v=da99e6ce42';
+import { bestSkill } from './crew.js?v=da99e6ce42';
+import { troubles, areaOf, slacken } from './troubles.js?v=da99e6ce42';
+import { sceneTitle } from './scenes.js?v=da99e6ce42';
+import { goneWrong, stageOf } from './androids.js?v=da99e6ce42';
+import { equipName, setHazard, use } from './systems.js?v=da99e6ce42';
+import { afflict } from './health.js?v=da99e6ce42';
+import { isMachine } from './capacity.js?v=da99e6ce42';
+import { send } from './attention.js?v=da99e6ce42';
+import { alive, chance, clamp, log, pick, range, think } from './util.js?v=da99e6ce42';
 
 export const GRACE = 90; // minutes: anything put out within this was dealt with promptly
 const MAJOR = { fire: 'Fire', breach: 'Hull breach', toxin: 'Contamination' };

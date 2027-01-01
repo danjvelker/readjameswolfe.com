@@ -4,19 +4,20 @@
 // can be struck out. People who are free are sent to it, so that it does get done: one thing within
 // hours, a whole room within a day or two. Only so much is on at once (`on`); the rest wait their turn, and
 // whatever cannot be got on with for want of parts is passed over (`stuck`), and looked at again every few minutes.
-import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=70777495eb';
-import { equipName } from './systems.js?v=70777495eb';
-import { buildTasks } from './tasks.js?v=70777495eb';
-import { note, finish, made } from './jobs.js?v=70777495eb';
-import { partsFor } from './stores.js?v=70777495eb';
-import { isMachine, stepsOf } from './capacity.js?v=70777495eb';
-import { bestSkill } from './crew.js?v=70777495eb';
-import { DUTIES } from '../data/duties.js?v=70777495eb';
-import { dutiesIn } from './duties.js?v=70777495eb';
-import { mayGo, staffed, STRICT } from './roles.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { begin } from './activities.js?v=70777495eb';
-import { alive, log, clamp } from './util.js?v=70777495eb';
+import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=da99e6ce42';
+import { equipName } from './systems.js?v=da99e6ce42';
+import { buildTasks } from './tasks.js?v=da99e6ce42';
+import { note, finish, made } from './jobs.js?v=da99e6ce42';
+import { partsFor } from './stores.js?v=da99e6ce42';
+import { isMachine, stepsOf } from './capacity.js?v=da99e6ce42';
+import { bestSkill } from './crew.js?v=da99e6ce42';
+import { DUTIES } from '../data/duties.js?v=da99e6ce42';
+import { dutiesIn } from './duties.js?v=da99e6ce42';
+import { mayGo, staffed, STRICT } from './roles.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { begin } from './activities.js?v=da99e6ce42';
+import { dueRound } from './reactor.js?v=da99e6ce42';
+import { alive, log, clamp } from './util.js?v=da99e6ce42';
 
 // A whole room is only seen to where it is below this, out of 100. One thing by itself is seen to whatever its state.
 export const MARK = 60;
@@ -175,6 +176,11 @@ export function attentionStep(w) { // every 5 minutes, after the work has been l
     else { const n = `${l.length} ${l.length === 1 ? 'thing' : 'things'}`; log(w, 'work', `People have stopped fussing over ${name}, with ${n} still to do.`, { room: e.room, sev: 2, why: `They gave it ${HOURS * TURNS} hours. Nobody with the skill for the rest of it was free.` }); finish(w, 'attend', refOf(e), 'failed', `${n} left. Nobody with the skill was free.`); }
     for (const c of alive(w)) if (c.act?.task?.pointed && c.act.phase === 'travel' && sees(e, c.act.task)) c.act = null;
   }
+}
+// The reactor is checked by the clock (see reactor.js): when it is time, somebody is sent, as if they had been asked.
+export function roundsStep(w) { // every 5 minutes
+  if (!dueRound(w)) return; const t = Object.values(w.tasks).find((x) => x.type === 'monitor'); if (!t || t.claims) return;
+  const c = spare(w, t, (w.t - w.rounds.next) / 60 + 3, w.t - w.rounds.next < 60); if (c) send(w, c, t, 'It is time the reactor was checked');
 }
 // What a room would be seen to for, if anybody asked.
 export const wants = (w, room, only) => listOf(w, { room, only });

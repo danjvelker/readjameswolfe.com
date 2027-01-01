@@ -1,5 +1,5 @@
 // Small pixel-drawing vocabulary shared by the furniture and the ship itself.
-import { shade } from './sprites.js?v=70777495eb';
+import { shade } from './sprites.js?v=da99e6ce42';
 export const OUT = '#1c1424', S = 32; // outline colour, pixels per tile
 export const hash = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 

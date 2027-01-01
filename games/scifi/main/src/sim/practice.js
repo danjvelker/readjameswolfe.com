@@ -1,8 +1,8 @@
 // Getting better at a job by doing it. `c.prac` is hours of work, by trade: see data/practice.js.
-import { TRADES, GRADES } from '../data/practice.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { ROOM, baseOf } from './map.js?v=70777495eb';
-import { log, think } from './util.js?v=70777495eb';
+import { TRADES, GRADES } from '../data/practice.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { ROOM, baseOf } from './map.js?v=da99e6ce42';
+import { log, think } from './util.js?v=da99e6ce42';
 
 const BY_TYPE = {}, BY_ROOM = {};
 for (const k in TRADES) { for (const r of TRADES[k].rooms) BY_ROOM[r] = k; for (const t of TRADES[k].types || []) BY_TYPE[t] = k; }

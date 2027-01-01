@@ -1,28 +1,28 @@
 // Work is never created by the player. Every few minutes the state of the ship is
 // read and turned into a list of things that plainly need doing. Tasks are plain
 // objects with a stable key, so crew can hold on to one while the list is rebuilt.
-import { WORK } from '../data/work.js?v=70777495eb';
-import { SCALE, SHIP } from '../data/ship.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=70777495eb';
-import { restoreTasks } from './restore.js?v=70777495eb';
-import { equipName, CAPS } from './systems.js?v=70777495eb';
-import { clamp } from './util.js?v=70777495eb';
-import { duty, dutyTasks } from './duties.js?v=70777495eb';
-import { handTasks } from './hands.js?v=70777495eb';
-import { questTasks } from './quests.js?v=70777495eb';
-import { storeTasks } from './stores.js?v=70777495eb';
-import { queueStep, queueTasks } from './queue.js?v=70777495eb';
-import { larder } from './table.js?v=70777495eb';
-import { healthTasks } from './health.js?v=70777495eb';
-import { tradeTasks } from './trade.js?v=70777495eb';
-import { pull } from './priority.js?v=70777495eb';
-import { pointed, GAUGED } from './attention.js?v=70777495eb';
-import { tidiers } from './roles.js?v=70777495eb';
-import { drain, unwell } from './reactor.js?v=70777495eb';
-import { weightOf } from './triage.js?v=70777495eb';
-import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=70777495eb';
+import { WORK } from '../data/work.js?v=da99e6ce42';
+import { SCALE, SHIP } from '../data/ship.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=da99e6ce42';
+import { restoreTasks } from './restore.js?v=da99e6ce42';
+import { equipName, CAPS } from './systems.js?v=da99e6ce42';
+import { clamp } from './util.js?v=da99e6ce42';
+import { duty, dutyTasks } from './duties.js?v=da99e6ce42';
+import { handTasks } from './hands.js?v=da99e6ce42';
+import { questTasks } from './quests.js?v=da99e6ce42';
+import { storeTasks } from './stores.js?v=da99e6ce42';
+import { queueStep, queueTasks } from './queue.js?v=da99e6ce42';
+import { larder } from './table.js?v=da99e6ce42';
+import { healthTasks } from './health.js?v=da99e6ce42';
+import { tradeTasks } from './trade.js?v=da99e6ce42';
+import { pull } from './priority.js?v=da99e6ce42';
+import { pointed, GAUGED } from './attention.js?v=da99e6ce42';
+import { tidiers } from './roles.js?v=da99e6ce42';
+import { drain, dueRound, unwell } from './reactor.js?v=da99e6ce42';
+import { weightOf } from './triage.js?v=da99e6ce42';
+import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=da99e6ce42';
 
 // Who looks after the machines in each room. Everywhere else belongs to the engineers,
 // who also step in when a specialist cannot.
@@ -69,7 +69,7 @@ export function buildTasks(w) {
 
   const x = w.reactor;
   if (!x.online && R.fuel > 0) { const ready = drain(w) <= 0; add('restart', 'reactor', ready ? 100 : 70, { slots: ready ? 3 : 1, crisis: true, why: ready ? 'The reactor is offline.' : 'The reactor is offline, and would soon stop again unless it is mended first.' }); }
-  else if (x.attention < 82 || ask('monitor')) add('monitor', ROOM.control ? 'control' : 'reactor', 20 + (82 - x.attention) * 0.85, { why: `Last properly watched some time ago (${Math.round(x.attention)}%).` });
+  else if (x.attention < 82 || ask('monitor') || dueRound(w)) add('monitor', ROOM.control ? 'control' : 'reactor', Math.max(dueRound(w) ? 82 : 0, 20 + (82 - x.attention) * 0.85), { why: `Last properly watched some time ago (${Math.round(x.attention)}%).` });
   if (w.hull < 92) { const l = unsealed(SEAMS), room = l[Math.floor(w.t / 480) % l.length]; add('shore', room, 24 + (92 - w.hull) * 0.9, { occ: hullOcc(), alt: 'hullmech', slots: w.hull < 60 || ask('shore') ? 2 : 1, label: `${w.hull < 75 ? 'Patching' : 'Checking'} the hull by the ${ROOM[room].name}`, why: `Hull integrity ${Math.round(w.hull)}%.` }); }
   if (R.fuel < 900 * SCALE) add('scoop', 'engine', (w.restore && R.fuel < 260 * SCALE ? 34 : 12) + low('fuel', 600) * 0.6, { crisis: R.fuel < (w.restore ? 90 : 40) * SCALE, why: `Fuel at ${Math.round((R.fuel / CAPS.fuel) * 100)}%.` });
   if (R.ore >= 8 && (R.parts < CAPS.parts - 10 || R.copper < CAPS.copper * 0.6)) add('smelt', smeltery(), 24 + low('parts', 110) * 0.7, { why: `${Math.round(R.ore)} units of ore ${smeltery() === 'foundry' ? 'waiting for the foundry' : 'on the hangar floor'}.` });

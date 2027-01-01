@@ -1,30 +1,30 @@
 // The tabs of every room that makes things (Tasks, Materials and so on), and Production, which is all of them at once.
 // A queue has one-time orders at the top and loops under them. HTML only; no state lives here.
-import { PRODUCTS, CHEMICALS, DISHES, DIETS, OWN_DISH, EVERY } from '../data/products.js?v=70777495eb';
-import { RES_NAMES, costText, METALS } from '../data/materials.js?v=70777495eb';
-import { GEAR, GEAR_KINDS } from '../data/gear.js?v=70777495eb';
-import { TRIPS, KINDS } from '../data/missions.js?v=70777495eb';
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { WORK } from '../data/work.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, baseOf, alike, barred } from '../sim/map.js?v=70777495eb';
-import { madeIn, makers, placeOf, loopOf, lacking, plenty, below, shortOf, itemOf, MOST } from '../sim/queue.js?v=70777495eb';
-import { tableOf, tired, ailing } from '../sim/table.js?v=70777495eb';
-import { rates } from '../sim/forecast.js?v=70777495eb';
-import { adviceFor, anyAdvice, balanced, settling } from '../sim/rebalance.js?v=70777495eb';
-import { BENCH, faultOf } from '../sim/stores.js?v=70777495eb';
-import { CAPS, equipName } from '../sim/systems.js?v=70777495eb';
-import { flights, status, chartName, tripById } from '../sim/missions.js?v=70777495eb';
-import { alive, cap, clock, dayOf, DAY } from '../sim/util.js?v=70777495eb';
-import { rotaBox, craftRow, cargo } from './spacepage.js?v=70777495eb';
-import { policy, meter, cmd } from './tradepage.js?v=70777495eb';
-import { esc, tip } from './tips.js?v=70777495eb';
-import { tabbed, allOf } from './tabs.js?v=70777495eb';
-import { needs, sourceOf } from './links.js?v=70777495eb';
-import { PROBES } from '../sim/probes.js?v=70777495eb';
-import { icon, mark, nameFor } from './icons.js?v=70777495eb';
-import { probesBox } from './spacepage.js?v=70777495eb';
-import { STAR_SYSTEM, systemOf } from '../data/starsystem.js?v=70777495eb';
-import { stillNeeds } from '../sim/androids.js?v=70777495eb';
+import { PRODUCTS, CHEMICALS, DISHES, DIETS, OWN_DISH, EVERY } from '../data/products.js?v=da99e6ce42';
+import { RES_NAMES, costText, METALS } from '../data/materials.js?v=da99e6ce42';
+import { GEAR, GEAR_KINDS } from '../data/gear.js?v=da99e6ce42';
+import { TRIPS, KINDS } from '../data/missions.js?v=da99e6ce42';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { WORK } from '../data/work.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, baseOf, alike, barred } from '../sim/map.js?v=da99e6ce42';
+import { madeIn, makers, placeOf, loopOf, lacking, plenty, below, shortOf, itemOf, MOST } from '../sim/queue.js?v=da99e6ce42';
+import { tableOf, tired, ailing } from '../sim/table.js?v=da99e6ce42';
+import { rates } from '../sim/forecast.js?v=da99e6ce42';
+import { adviceFor, anyAdvice, balanced, settling } from '../sim/rebalance.js?v=da99e6ce42';
+import { BENCH, faultOf } from '../sim/stores.js?v=da99e6ce42';
+import { CAPS, equipName } from '../sim/systems.js?v=da99e6ce42';
+import { flights, status, chartName, tripById } from '../sim/missions.js?v=da99e6ce42';
+import { alive, cap, clock, dayOf, DAY } from '../sim/util.js?v=da99e6ce42';
+import { rotaBox, craftRow, cargo } from './spacepage.js?v=da99e6ce42';
+import { policy, meter, cmd } from './tradepage.js?v=da99e6ce42';
+import { esc, tip } from './tips.js?v=da99e6ce42';
+import { tabbed, allOf } from './tabs.js?v=da99e6ce42';
+import { needs, sourceOf } from './links.js?v=da99e6ce42';
+import { PROBES } from '../sim/probes.js?v=da99e6ce42';
+import { icon, mark, nameFor } from './icons.js?v=da99e6ce42';
+import { probesBox } from './spacepage.js?v=da99e6ce42';
+import { STAR_SYSTEM, systemOf } from '../data/starsystem.js?v=da99e6ce42';
+import { stillNeeds } from '../sim/androids.js?v=da99e6ce42';
 
 const nameOf = (k) => PRODUCTS[k]?.name || CHEMICALS[k]?.name || METALS[k]?.name || cap(RES_NAMES[k]);
 const list = (l) => l.map((k) => RES_NAMES[k]).join(' and '), costs = costText;
@@ -154,6 +154,7 @@ export function productionView(w) {
   ['balance', 'Balance', () => rebalanceBox(w, 'all')],
   ['rooms', 'Rooms', () => `
   <h3>Where things are made</h3>${makers().map(place).join('')}${simple('hydroponics', `${w.leafy} of ${w.equip.filter((e) => 'leaf' in e).length} trays for vegetables.`)}${simple('hangar', `${w.rota.length} regular ${w.rota.length === 1 ? 'flight' : 'flights'}${w.sorties.length ? `, ${w.sorties.length} waiting to go once` : ''}.`)}
+  <button class="row live" data-a="roomtab:reactor/room"><div><b>${esc(ROOM.reactor.name)}</b><em>${w.rounds.every ? `Checked every ${w.rounds.every} hours.` : 'Not checked regularly.'}</em></div><span>›</span></button>
   <button class="wide" data-a="tab:charts">Open the data</button>`],
   ['gear', 'Equipment', () => `<h3>${tip('term:Equipment', 'Equipment')} in the lockers</h3>${gear.map((g) => `<div class="row"><div>${esc(GEAR[g].name)}<em>${esc(GEAR[g].note)} Helps with ${esc(GEAR[g].skills.join(', ').toLowerCase())}.</em></div><span>${w.gear[g]}</span></div>`).join('') || '<p class="sub">The lockers are empty.</p>'}<button class="wide" data-a="roomtab:workshop/gear">Have some made</button>`]], 'inner');
 }

@@ -1,23 +1,23 @@
 // Ship systems. Runs every STEP minutes. Everything here is a consequence of
 // equipment condition, power, stock levels and whether anyone turned up to work.
-import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=70777495eb';
-import { factor } from './boons.js?v=70777495eb';
-import { usage, woe } from './settings.js?v=70777495eb';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=70777495eb';
-import { ROOMS, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=70777495eb';
-import { dark } from './dark.js?v=70777495eb';
-import { soundness } from './outside.js?v=70777495eb';
-import { strain } from './capacity.js?v=70777495eb';
-import { fester, quelled, ruin } from './alarms.js?v=70777495eb';
-import { duty, dutiesStep, foreseen } from './duties.js?v=70777495eb';
-import { show, clamp, chance, range, log, alive, think } from './util.js?v=70777495eb';
-import { notice } from './phenomena.js?v=70777495eb';
-import { STARTING, wornPart, faultText } from './stores.js?v=70777495eb';
-import { supply as draw } from './queue.js?v=70777495eb';
-import { afflict, shock } from './health.js?v=70777495eb';
-import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=70777495eb';
+import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=da99e6ce42';
+import { factor } from './boons.js?v=da99e6ce42';
+import { usage, woe } from './settings.js?v=da99e6ce42';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
+import { ROOMS, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=da99e6ce42';
+import { dark } from './dark.js?v=da99e6ce42';
+import { soundness } from './outside.js?v=da99e6ce42';
+import { strain } from './capacity.js?v=da99e6ce42';
+import { fester, quelled, ruin } from './alarms.js?v=da99e6ce42';
+import { duty, dutiesStep, foreseen } from './duties.js?v=da99e6ce42';
+import { show, clamp, chance, range, log, alive, think } from './util.js?v=da99e6ce42';
+import { notice } from './phenomena.js?v=da99e6ce42';
+import { STARTING, wornPart, faultText } from './stores.js?v=da99e6ce42';
+import { supply as draw } from './queue.js?v=da99e6ce42';
+import { afflict, shock } from './health.js?v=da99e6ce42';
+import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=da99e6ce42';
 
 const PUSH = new Set(['mainengine', 'drive']); // these wear on a journey, and hardly at all in between
 export const STEP = 5;
@@ -184,7 +184,7 @@ function hazardStep(w, r, q) {
     h.sev += 0.35 * STEP;
     for (const e of ROOM[r.id].equip) if (EQUIPMENT[e.type].machine) { const q2 = w.equip[e.id]; q2.cond = Math.max(0, q2.cond - h.sev * 0.006 * STEP); }
     fester(w, r.id);
-    if (h.sev >= 85) { ruin(w, r.id, w.restore ? 1 : 2); q.hazard = null; quelled(w, r.id, h); q.dirt = 100; use(w, 'oxygen', 8, 'Venting'); log(w, 'ship', `${r.name} was vented to kill the fire.`, { room: r.id, sev: 3, fx: 'vent', why: 'Nobody put it out in time, so the automatic system did, at a cost in air.' }); }
+    if (h.sev >= 85) { ruin(w, r.id, w.restore ? 1 : 2); q.hazard = null; quelled(w, r.id, h); q.dirt = 100; use(w, 'oxygen', 8, 'Venting'); log(w, 'ship', `${r.name} was vented to kill the fire.`, { mine: !!h.called, room: r.id, sev: 3, fx: 'vent', why: 'Nobody put it out in time, so the automatic system did, at a cost in air.' }); }
   } else if (h.type === 'toxin') { h.sev -= 0.05 * STEP; fester(w, r.id); }
   else if (h.type === 'haunt') { h.sev -= 0.12 * STEP; for (const c of inside) { c.psych.stress = Math.min(100, c.psych.stress + 0.25 * STEP * (1 - c.drives.stoicism * 0.6)); } }
   else {
@@ -200,7 +200,7 @@ function hazardStep(w, r, q) {
     if (harm) hurt(w, c, harm * range(w, 0.4, 1.2), { fire: 'burned in the fire', toxin: 'poisoned by contamination', breach: 'half-suffocated in a pressure leak' }[h.type]);
     if (h.type === 'fire' && chance(w, 0.05)) afflict(w, c, 'burn', range(w, 16, 40), 'in the fire'); if (h.type === 'toxin' && ['reactor', 'engine'].includes(baseOf(r.id)) && chance(w, 0.05)) afflict(w, c, 'rays', range(w, 14, 34));
   }
-  if (h.sev <= 0) { q.hazard = null; log(w, h.type === 'haunt' ? 'odd' : 'ship', h.type === 'haunt' ? `The disturbance in the ${r.name} has faded.` : `The ${r.name} is safe again.`, { room: r.id }); }
+  if (h.sev <= 0) { q.hazard = null; log(w, h.type === 'haunt' ? 'odd' : 'ship', h.type === 'haunt' ? `The disturbance in the ${r.name} has faded.` : `The ${r.name} is safe again.`, { room: r.id, mine: !!h.called }); }
 }
 
 export function hurt(w, c, amount, how) {

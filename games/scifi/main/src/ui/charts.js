@@ -1,19 +1,19 @@
 // Graphs and charts for nerds. Every chart is a string of HTML: the lines are an SVG that
 // stretches, and the words are ordinary text laid over it, so they stay sharp at any width.
 // Moving over a chart reads it off (see `readout`), and every one has a table underneath.
-import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=70777495eb';
-import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=70777495eb';
-import { cap, clock, dayOf, DAY } from '../sim/util.js?v=70777495eb';
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=70777495eb';
-import { COMPONENTS, METALS } from '../data/materials.js?v=70777495eb';
-import { placeOf, loopOf, below } from '../sim/queue.js?v=70777495eb';
-import { ROOM } from '../sim/map.js?v=70777495eb';
-import { cmd } from './tradepage.js?v=70777495eb';
-import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=70777495eb';
-import { esc, link, maybe, tip } from './tips.js?v=70777495eb';
-import { icon, mark, hasIcon } from './icons.js?v=70777495eb';
-import { myPage } from './mygraph.js?v=70777495eb';
+import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=da99e6ce42';
+import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=da99e6ce42';
+import { cap, clock, dayOf, DAY } from '../sim/util.js?v=da99e6ce42';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=da99e6ce42';
+import { COMPONENTS, METALS } from '../data/materials.js?v=da99e6ce42';
+import { placeOf, loopOf, below } from '../sim/queue.js?v=da99e6ce42';
+import { ROOM } from '../sim/map.js?v=da99e6ce42';
+import { cmd } from './tradepage.js?v=da99e6ce42';
+import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=da99e6ce42';
+import { esc, link, maybe, tip } from './tips.js?v=da99e6ce42';
+import { icon, mark, hasIcon } from './icons.js?v=da99e6ce42';
+import { myPage } from './mygraph.js?v=da99e6ce42';
 
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 
@@ -25,7 +25,7 @@ const ABOUT = {
   larder: ['Meals', 'Everything that can be eaten as it is: what is packed, and what is already on a plate.'],
   allfood: ['All food', 'Everything that can be eaten, and everything that will be.'], stuff: ['Food materials', 'What comes out of the trays and the vats, before anybody has cooked it.'],
   allparts: ['All parts', 'Everything that machines are mended with, or made of.'], plain: ['Plain parts', 'Metal, in the shapes that it is wanted in.'], works: ['Clever parts', 'Whatever turns, or thinks, or is sent out to look at things.'],
-  allraw: ['All raw materials', 'Whatever parts and chemicals are made from.'], metal: ['Metals', 'Smelted from ore, or bought.'], rest: ['Other materials', 'Ore that has not been smelted yet, and what is left when it has been.'],
+  allraw: ['All raw materials', 'Metals, ore and chemicals: whatever everything else is made from.'], metal: ['Metals', 'Smelted from ore, or bought.'], rest: ['Other materials', 'Ore that has not been smelted yet, and what is left when it has been.'],
   allchem: ['All chemicals', 'What the chemists keep, and what they make of it.'], gases: ['Chemicals', 'As they come: mostly gases, in tanks, with labels.'], products: ['Chemical products', 'What chemicals are for: tablets, plant food, foam, and gas for the stoves.'], allfine: ['All precision parts', 'Made to order, and mostly for androids.'], water: ['Clean water', 'For drinking, washing, the trays and the chemists. Most of it goes round and comes back.'], fuel: ['Star fuel', 'Burned by the reactor, by the engines that hold the orbit, and by every flight.'],
   oxygen: ['Air', 'Kept up by the processors and the plants. It reads 100 when the ship is full of it.'], parts: ['Spare parts', 'Every repair needs some, and every service uses a few.'], medical: ['Medicine', 'Made from crops, in the Medical Laboratory.'], crops: ['Staple crops', 'Picked, but not yet pressed into food or medicine.'], greens: ['Vegetables', 'Straight from the trays to the Kitchen.'],
   food: ['Pressed food', 'Pressed and packed, waiting to be cooked.'], nutri: ['Nutrient paste', 'Grown in the vats. It goes into dinners, and into the vat meat.'], meat: ['Vat meat', 'Grown in the vats, from nutrient paste. It was never an animal, and does not wish to discuss it.'],
@@ -35,12 +35,12 @@ export const named = (k) => { const d = DISHES[k] || CHEMICALS[k] || COMPONENTS[
 // Every chart, by the tab it is under.
 // The first of each is the whole shelf at once. `HALVES` are what it divides into: [id, name, the half at once, what is in it].
 export const HALVES = {
-  food: [['stuff', 'Materials', 'stuff', STOCKS.stuff], ['meals', 'Meals', 'larder', STOCKS.larder]], parts: [['plain', 'Plain', 'plain', STOCKS.plain], ['works', 'Clever', 'works', STOCKS.works]], raw: [['metal', 'Metals', 'metal', STOCKS.metal], ['rest', 'Other', 'rest', [...STOCKS.rest, 'waste']]],
-  chem: [['gases', 'Chemicals', 'gases', STOCKS.gases], ['products', 'Products', 'products', STOCKS.products]], life: [['air', 'Air and water', null, ['oxygen', 'water', 'grey']], ['energy', 'Energy', null, ['fuel', 'battery', 'power']]],
+  food: [['stuff', 'Materials', 'stuff', STOCKS.stuff], ['meals', 'Meals', 'larder', STOCKS.larder]], parts: [['plain', 'Plain', 'plain', STOCKS.plain], ['works', 'Clever', 'works', STOCKS.works], ['fine', 'Precision', 'allfine', STOCKS.allfine]],
+  raw: [['metal', 'Metals', 'metal', STOCKS.metal], ['rest', 'Ore and other', 'rest', [...STOCKS.rest, 'waste']], ['gases', 'Chemicals', 'gases', STOCKS.gases], ['products', 'Products', 'products', STOCKS.products]], life: [['air', 'Air and water', null, ['oxygen', 'water', 'grey']], ['energy', 'Energy', null, ['fuel', 'battery', 'power']]],
 };
 const shelve = (k, all) => [all, ...HALVES[k].flatMap(([, , whole, l]) => [whole, ...l])].filter(Boolean);
 export const SHELVES = {
-  food: ['Food', shelve('food', 'allfood')], parts: ['Parts', shelve('parts', 'allparts')], raw: ['Raw', shelve('raw', 'allraw')], chem: ['Chemicals', shelve('chem', 'allchem')], fine: ['Precision', ['allfine', ...STOCKS.allfine]], life: ['Vitals', shelve('life', 'vitals')], ship: ['Ship', ['ship', 'broken', 'dirt']], crew: ['Crew', ['crew', 'crewsize']], mine: ['My graph', ['mine']],
+  mine: ['Custom', ['mine']], food: ['Food', shelve('food', 'allfood')], parts: ['Parts', shelve('parts', 'allparts')], raw: ['Raw materials', shelve('raw', 'allraw')], life: ['Vitals', shelve('life', 'vitals')], ship: ['Ship', ['ship', 'broken', 'dirt']], crew: ['Crew', ['crew', 'crewsize']],
 };
 export const shelfOf = (k) => Object.keys(SHELVES).find((g) => SHELVES[g][1].includes(k));
 const g = (name, unit, note, series, top) => ({ name, unit, note, series, top });
@@ -184,7 +184,7 @@ function verdict(w, k) {
   return `<b class="${flat ? '' : o.net > 0 ? 'pos' : 'soon'}">${flat ? 'About as much is coming in as going out.' : o.net > 0 ? `More is coming in than going out: ${signed(o.net)} a day.` : `More is going out than coming in: ${signed(o.net)} a day.`}</b>${last != null && last < 40 ? ` What there is would last ${hours(last * DAY)} by itself.` : ''}`;
 }
 export function chartsView(w, id, days, more = '') {
-  if (!shelfOf(id)) id = firstOn('food'); const shelf = shelfOf(id), d = GROUPS[id], whole = !!STOCKS[id], mine = id === 'mine'; plots.clear();
+  if (!shelfOf(id)) id = 'mine'; const shelf = shelfOf(id), d = GROUPS[id], whole = !!STOCKS[id], mine = id === 'mine'; plots.clear();
   const range = `<div class="tabs range" role="group" aria-label="How far back">${RANGES.map(([n, t]) => `<button id="rg-${n}" data-a="range:${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>`;
   const shelves = `<div class="tabs scrolls shelf-tabs" role="group" aria-label="Which charts">${Object.entries(SHELVES).map(([k, [n]]) => `<button id="sh-${k}" data-a="shelf:${k}" aria-pressed="${k === shelf}">${n}</button>`).join('')}</div>`;
   if (mine) return myPage(w, days, shelves, range);
@@ -193,7 +193,7 @@ export function chartsView(w, id, days, more = '') {
   const chart = d ? (() => { const c = groupSeries(w, id, days); return plot('main', c) + legend(c.series); })() : pairOf(w, id, days, 'main'), at = d ? null : roomOf(id);
   const all = half ? half[3] : halves ? halves.flatMap((h) => h[3]) : SHELVES[shelf][1].slice(1), cards = half ? [half[2], ...half[3]].filter(Boolean) : halves && shelf !== 'life' ? halves.map((h) => h[2]) : SHELVES[shelf][1], off = all.filter((k) => !shown(k));
   const low = !half && halves ? all.filter((k) => shown(k) && !GROUPS[k] && w.control[k] != null && w.res[k] < w.control[k]) : [];
-  const two = halves ? `<div class="tabs inner scrolls" role="group" aria-label="${esc(SHELVES[shelf][0])}"><button id="hf-all" data-a="chart:${firstOn(shelf)}" aria-pressed="${!half}">All</button>${halves.map((h) => `<button id="hf-${h[0]}" data-a="chart:${h[2] || h[3][0]}" aria-pressed="${h === half}">${h[1]}</button>`).join('')}</div>` : '';
+  const two = halves ? `<div class="tabs inner even scrolls" role="group" aria-label="${esc(SHELVES[shelf][0])}"><button id="hf-all" data-a="chart:${firstOn(shelf)}" aria-pressed="${!half}">All</button>${halves.map((h) => `<button id="hf-${h[0]}" data-a="chart:${h[2] || h[3][0]}" aria-pressed="${h === half}">${h[1]}</button>`).join('')}</div>` : '';
   // What is left out, and a way to have it back; and, on anything's own page, a way to leave it out.
   const set = w.data?.show?.[id], one = !d && !whole && shelf !== 'life' && id !== 'waste' ? `<div class="asides"><span>${inUse(w, id) ? 'Counted with the rest.' : moving(w, id) ? 'Left out, because you said so.' : 'Left out: nobody is making it or using it.'}</span><button ${cmd('showing', { k: id, on: !inUse(w, id) })}>${inUse(w, id) ? 'Leave it out' : 'Count it'}</button>${set != null ? `<button ${cmd('showing', { k: id, on: null })}>Decide for me</button>` : ''}</div>` : '';
   const gone = off.length ? `<details id="left-out" class="left-out"><summary>Left out: ${off.length}</summary><p class="sub">Nobody is making these or using them, or you have put them aside.</p><div class="chips">${off.map((k) => `<button data-a="chart:${k}">${hasIcon(k) ? icon(k) + ' ' : ''}${esc(named(k)[0])}</button>`).join('')}</div></details>` : '';

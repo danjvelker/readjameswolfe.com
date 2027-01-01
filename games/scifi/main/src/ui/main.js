@@ -1,33 +1,33 @@
 // Glue: the clock that drives the simulation, input, and which screen is showing.
-import { createWorld, tick, serialise, deserialise } from '../sim/world.js?v=70777495eb';
-import { command } from '../sim/commands.js?v=70777495eb';
-import { suggest } from '../sim/missions.js?v=70777495eb';
-import { alive, clock, dayOf } from '../sim/util.js?v=70777495eb';
-import { placeById } from '../data/starsystem.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, shut as closed } from '../sim/map.js?v=70777495eb';
-import { AREAS } from '../data/ship.js?v=70777495eb';
-import { areaOf } from '../sim/troubles.js?v=70777495eb';
-import { majors } from '../sim/alarms.js?v=70777495eb';
-import { fold } from './jobspage.js?v=70777495eb';
-import { openIncident } from '../sim/incidents.js?v=70777495eb';
-import { createRenderer, padOf } from './renderer.js?v=70777495eb';
-import { createSpace } from './space.js?v=70777495eb';
-import { spacePage, spaceList, levels } from './spacepage.js?v=70777495eb';
-import { createSky } from './menusky.js?v=70777495eb';
-import { PLAIN } from './menupage.js?v=70777495eb';
-import { useGiven } from './names.js?v=70777495eb';
-import { mark } from './icons.js?v=70777495eb';
-import { refused, jobState } from '../sim/jobstate.js?v=70777495eb';
-import { placeOf } from '../sim/queue.js?v=70777495eb';
-import { PROJECTS } from '../sim/restore.js?v=70777495eb';
-import { needs, lead } from './links.js?v=70777495eb';
-import { SLIDERS, LEVELS } from '../sim/settings.js?v=70777495eb';
-import { tipFor, esc } from './tips.js?v=70777495eb';
-import { pageFor } from './compendium.js?v=70777495eb';
-import * as P from './panels.js?v=70777495eb';
-import { suggest as advise, cover, stockOf, ours, takes, traderBy } from '../sim/trade.js?v=70777495eb';
-import { autopack } from '../sim/landings.js?v=70777495eb';
-import { pick, picks, spoken, TONES } from './tabs.js?v=70777495eb';
+import { createWorld, tick, serialise, deserialise } from '../sim/world.js?v=da99e6ce42';
+import { command } from '../sim/commands.js?v=da99e6ce42';
+import { suggest } from '../sim/missions.js?v=da99e6ce42';
+import { alive, clock, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { placeById } from '../data/starsystem.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, shut as closed } from '../sim/map.js?v=da99e6ce42';
+import { AREAS } from '../data/ship.js?v=da99e6ce42';
+import { areaOf } from '../sim/troubles.js?v=da99e6ce42';
+import { majors } from '../sim/alarms.js?v=da99e6ce42';
+import { fold } from './jobspage.js?v=da99e6ce42';
+import { openIncident } from '../sim/incidents.js?v=da99e6ce42';
+import { createRenderer, padOf } from './renderer.js?v=da99e6ce42';
+import { createSpace } from './space.js?v=da99e6ce42';
+import { spacePage, spaceList, levels } from './spacepage.js?v=da99e6ce42';
+import { createSky } from './menusky.js?v=da99e6ce42';
+import { PLAIN } from './menupage.js?v=da99e6ce42';
+import { useGiven } from './names.js?v=da99e6ce42';
+import { mark } from './icons.js?v=da99e6ce42';
+import { refused, jobState } from '../sim/jobstate.js?v=da99e6ce42';
+import { placeOf } from '../sim/queue.js?v=da99e6ce42';
+import { PROJECTS } from '../sim/restore.js?v=da99e6ce42';
+import { needs, lead } from './links.js?v=da99e6ce42';
+import { SLIDERS, LEVELS } from '../sim/settings.js?v=da99e6ce42';
+import { tipFor, esc } from './tips.js?v=da99e6ce42';
+import { pageFor } from './compendium.js?v=da99e6ce42';
+import * as P from './panels.js?v=da99e6ce42';
+import { suggest as advise, cover, stockOf, ours, takes, traderBy } from '../sim/trade.js?v=da99e6ce42';
+import { autopack } from '../sim/landings.js?v=da99e6ce42';
+import { pick, picks, spoken, TONES } from './tabs.js?v=da99e6ce42';
 
 const $ = (id) => document.getElementById(id), KEY = 'colony-ship-save-v14' + (document.documentElement.dataset.build ? '-' + document.documentElement.dataset.build : ''); // a test build keeps its own voyage
 // Steps per second; a step is two minutes aboard. 1× is what the game is made for: people walk
@@ -41,12 +41,12 @@ let w, canSave = true, kept = false; // kept: there is a voyage to go back to
 try { const s = localStorage.getItem(KEY); w = s ? deserialise(s) : null; kept = !!w; } catch { w = null; }
 const conf = { ...PLAIN }; try { Object.assign(conf, JSON.parse(localStorage.getItem('colony-ship-settings') || '{}')); } catch { /* the usual ones will do */ }
 if (!w) w = createWorld((Date.now() % 1e9) | 0, 'medium', conf); // it waits behind the main menu
-const ui = { tab: wide.matches ? 'crew' : 'ship', home: 'menu', speed: 0, sel: null, plan: null, follow: false, sort: 'dept', sift: {}, sifting: false, filter: 'big', menu: 'ship', book: '', q: '', confirm: false, order: null, alert: null, held: null, atab: 'act', event: null, news: 0, known: new Set(), flash: false, froze: null, shownAlarm: null, crew: 'people', command: 'quests', quest: null, dropping: null, barter: null, land: null, left: {}, dire: 0, chart: P.firstOn('food'), shelf: {}, once: null, trip: null, graph: null, big: null, range: 8, stock: 'parts', stores: false, jobs: false, told: null, space: { sel: null, tab: 'about', moons: 'major', moon: null } };
+const ui = { tab: wide.matches ? 'crew' : 'ship', home: 'menu', speed: 0, sel: null, plan: null, follow: false, sort: 'dept', sift: {}, sifting: false, filter: 'big', menu: 'ship', book: '', q: '', confirm: false, order: null, alert: null, held: null, atab: 'act', event: null, news: 0, known: new Set(), flash: false, froze: null, shownAlarm: null, crew: 'people', command: 'quests', quest: null, dropping: null, barter: null, land: null, left: {}, dire: 0, chart: 'mine', shelf: {}, once: null, trip: null, graph: null, big: null, range: 8, stock: 'parts', stores: false, jobs: false, told: null, space: { sel: null, tab: 'about', moons: 'major', moon: null } };
 // If the last launch never got going, the device probably ran out of memory: draw less this time.
 let light = false;
 try { light = conf.light || localStorage.getItem('colony-ship-light') === '1' || localStorage.getItem('colony-ship-booting') === '1'; localStorage.setItem('colony-ship-booting', '1'); if (light) { localStorage.setItem('colony-ship-light', '1'); conf.light = true; } setTimeout(() => localStorage.removeItem('colony-ship-booting'), 12000); } catch { /* storage is unavailable */ }
 const R = createRenderer($('map'), light), X = createSpace($('map'), light), sky = createSky($('sky'), light), GAP = 1000 / (light ? 15 : 30) - 3; // ms between drawings
-X.lean(conf.side, true);
+X.lean(!conf.flat, true);
 window.colony = { get world() { return w; }, get view() { return R; }, ui, command: (n, a) => command(w, n, a) }; // for tinkering in the console
 
 function keepConf() { try { localStorage.setItem('colony-ship-settings', JSON.stringify(conf)); } catch { /* storage is unavailable */ } }
@@ -130,14 +130,19 @@ function put(el, html) {
 let pressing = false;
 // The list is sorted when it is opened or a sort is chosen, never while it is being read.
 const crewOrder = () => (ui.order ||= P.sortCrew(w, ui.sort, ui.sift));
-// News hangs over the map for a moment and fades, and only when time runs slowly enough to read it.
-let fading = 0;
+// How things went hangs over the map for a moment, and fades: whatever the commander sent somebody to do. One at a time, and
+// each for long enough to be read. Where the map is out of sight, it is said at the bottom of the screen instead.
+let fading = 0; const results = [];
 function news() {
-  const el = $('ticker'), e = w.log.findLast((x) => x.sev >= 2), slow = conf.news && (ui.speed === 1 || ui.speed === 2);
-  if (!alive(w).length) { put(el, 'The ship is silent. Everyone aboard is dead. Open the menu to launch another.'); el.className = 'show'; return; }
-  if (!slow) { el.className = ''; clearTimeout(fading); if (e) ui.news = e.id; return; }
-  if (!e || e.id === ui.news) return; const first = !ui.news; ui.news = e.id; if (first) return;
-  put(el, P.esc(e.text)); el.className = 'show'; clearTimeout(fading); fading = setTimeout(() => { el.className = 'fade'; }, 1500);
+  const el = $('ticker'); if (!alive(w).length) { put(el, 'The ship is silent. Everyone aboard is dead. Open the menu to launch another.'); el.className = 'show'; return; }
+  if (ui.mine?.w !== w) { ui.mine = { w, id: w.nextId }; results.length = 0; }
+  for (let i = w.log.length - 1; i >= 0 && w.log[i].id >= ui.mine.id; i--) if (w.log[i].mine) results.splice(0, 0, { text: w.log[i].text, room: w.log[i].room, id: w.log[i].id }); ui.mine.id = w.nextId;
+  while (results.length > 4) results.shift(); if (!conf.news) { results.length = 0; if (!fading) el.className = ''; } else if (!fading) say();
+}
+function say() {
+  const r = results.shift(), el = $('ticker'); fading = 0; if (!r) return; if (ui.tab === 'space' || (ui.tab !== 'ship' && !wide.matches)) { if (!hush) toast(r); fading = setTimeout(say, 5000); return; }
+  put(el, P.esc(r.text)); el.dataset.a = r.go || (r.room ? `room:${r.room}` : 'tab:command/log'); el.className = `show${r.good ? ' good' : r.bad ? ' bad' : ''}`; const ms = Math.min(9000, 3000 + r.text.length * 45);
+  setTimeout(() => { el.className = el.className.replace('show', 'fade'); }, ms); fading = setTimeout(say, ms + 700);
 }
 function refresh(force) {
   useGiven(conf.names);
@@ -154,7 +159,7 @@ function refresh(force) {
   if (!force && (pressing || ['SELECT', 'INPUT'].includes(document.activeElement?.tagName))) return;
   const panel = $('panel'), sheet = $('sheet'), ev = ui.event != null && w.scenes.find((s) => s.id === ui.event), tab = ui.tab, q = ui.space, land = P.landingOf(w, ui.land); if (ui.land != null && !land) { ui.land = null; release(); } if (ui.event != null && !ev) { ui.event = null; release(); }
   panel.hidden = !ev && !land && (tab === 'ship' || (tab === 'space' && !wide.matches)); panel.classList.toggle('takeover', !!ev || !!land); panel.classList.toggle('ashore', !!land); panel.style.cssText = land ? P.tint(land) : ''; $('app').classList.toggle('space', tab === 'space');
-  put($('over'), tab !== 'space' ? '' : levels(w, X.view, q.sel, conf.side)); panel.classList.toggle('full', tab === 'alerts');
+  put($('over'), tab !== 'space' ? '' : levels(w, X.view, q.sel, !conf.flat)); panel.classList.toggle('full', tab === 'alerts');
   const v = {
     crew: () => P.crewTabs(w, ui.crew) + { people: () => P.crewView(w, ui.sort, crewOrder(), ui.sift, ui.sifting), health: () => P.healthView(w), wings: () => P.wingsView(w), society: () => P.societyView(w) }[ui.crew](),
     command: () => P.commandTabs(w, ui.command) + { station: () => P.stationView(w), quests: () => P.questsView(w, ui.quest, ui.dropping), trade: () => P.tradeView(w, ui.barter), stores: () => P.productionView(w), inventory: () => P.inventoryView(w, ui.stock), orders: () => P.ordersView(w), policies: () => P.policiesView(w), systems: () => P.systemsView(w), log: () => P.logView(w, ui.filter) }[ui.command](),
@@ -223,14 +228,14 @@ function restore(s) {
 let hush = 0;
 function toast({ text, short = [], go, bad, good }) {
   const el = $('toast'); el.innerHTML = `${esc(text)}${short.length ? ` <span class="sub">Make more: ${needs(short)}</span>` : ''}${go ? ` ${lead(`project:${go}`, 'Show me')}` : ''}`;
-  el.className = `show${bad ? ' bad' : ''}${good ? ' good' : ''}`; clearTimeout(hush); hush = setTimeout(() => { el.className = ''; }, bad ? 5200 : 2800);
+  el.className = `show${bad ? ' bad' : ''}${good ? ' good' : ''}`; clearTimeout(hush); hush = setTimeout(() => { el.className = ''; hush = 0; }, bad ? 5200 : 2800);
 }
 function nudge() { const b = $('tasks'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); }
 // Whatever has finished since the last look is said once.
 function tell() {
   if (ui.told?.w !== w) { ui.told = { w, ids: new Set(w.jobs.filter((j) => j.end).map((j) => j.id)) }; return; }
   const fresh = w.jobs.filter((j) => j.end && j.end !== 'dropped' && !ui.told.ids.has(j.id)); if (!fresh.length) return;
-  for (const j of fresh) ui.told.ids.add(j.id); toast(P.ended(w, fresh.at(-1))); nudge();
+  for (const j of fresh) { ui.told.ids.add(j.id); const r = P.ended(w, j); if (conf.news) results.push({ ...r, room: j.room || null, go: `job:${j.id}` }); else toast(r); } nudge();
 }
 // A command from a button. Anything that comes of it goes on the list, and is said; anything that does not, says why.
 function order(name, args) {
@@ -248,7 +253,7 @@ const ACTIONS = {
   jobs() { unfold(!ui.jobs); }, fold(id) { fold(+id); },
   // The sign in the corner. Pressed again, it goes on to the next one.
   alarm() { const l = majorsNow(); if (!l.length) return; const i = l.findIndex((x) => x.k === ui.shownAlarm), m = ui.flash ? l[0] : l[(i + 1) % l.length]; ui.flash = false; ui.shownAlarm = m.k; if (ui.jobs) unfold(false); ui.event = null; if (m.incident) { ui.tab = 'ship'; ACTIONS.tab('alerts'); } else if (m.event != null) ACTIONS.event(m.event); else select({ type: 'room', id: m.room }, true); }, job(id) { const x = w.jobs.find((j) => j.id === +id); if (!x) return; unfold(false); go(P.goTo(jobState(w, x))); },
-  stores() { ui.stores = !ui.stores; }, stock(k) { if (ui.tab !== 'command' || ui.command !== 'inventory') ACTIONS.tab('command/inventory'); ui.stock = k; $('panel').scrollTop = 0; },
+  stores() { ui.stores = !ui.stores; }, stock(k) { if (ui.tab !== 'command' || ui.command !== 'inventory') ACTIONS.tab('command/inventory'); ui.stock = k; },
   // To where a thing is made, with that thing already chosen; and to a piece of restoring, wherever it is.
   makeit(k) { ui.once = k; ACTIONS.queue(placeOf(k)); }, project(id) { const p = PROJECTS[id]; if (p.kind === 'wing' && w.sealed.includes(id)) ACTIONS.wing(id); else ACTIONS.tab('command/station'); },
   resolve(s) { const [id, option] = s.split(':'); command(w, 'resolve', { id: +id, option }); release(); thaw(); $('panel').scrollTop = 0; },
@@ -260,14 +265,14 @@ const ACTIONS = {
     if (k !== 'space') ui.plan = null; if (k === 'alerts' && ui.tab === k) k = wide.matches ? 'crew' : 'ship'; release(); ui.event = null; if (k === 'alerts') { if (openIncident(w)) { hold(); ui.atab = 'major'; } else if (majors(w).length) ui.atab = 'major'; else if (ui.atab === 'major') ui.atab = 'act'; } ui.order = null; ui.tab = wide.matches && k === 'ship' ? 'crew' : k; ui.confirm = false; $('panel').scrollTop = 0; $('sheet').scrollTop = 0; if (wide.matches) select(null); },
   // the star map
   body(id) { const q = ui.space; if (id && id !== 'list' && ui.tab !== 'space') { ui.tab = 'space'; refresh(true); R.resize(); X.look(null); } q.moon = null; if (q.sel !== id) q.tab = 'about'; q.sel = id || null; $('sheet').scrollTop = $('panel').scrollTop = 0; X.draw(w, q.sel, performance.now()); if (id && id !== 'list') { if (X.view && X.view !== 'cluster' && X.view !== id) X.look(X.view && id !== 'ship' && !id.startsWith('craft:') && placeById(id)?.radius ? id : null); X.show(id, wide.matches ? 0 : X.size().H * 0.28); } },
-  travel(s) { const i = s.indexOf('/'), k = 'drop' + s.slice(0, i), id = s.slice(i + 1); pick(k, picks[k] === id ? 'no' : id); $('sheet').scrollTop = $('panel').scrollTop = 0; }, tilt() { conf.side = !conf.side; keepConf(); X.lean(conf.side); },
+  travel(s) { const i = s.indexOf('/'), k = 'drop' + s.slice(0, i), id = s.slice(i + 1); pick(k, picks[k] === id ? 'no' : id); $('sheet').scrollTop = $('panel').scrollTop = 0; }, tilt() { conf.flat = !conf.flat; keepConf(); X.lean(!conf.flat); },
   star(id) { ACTIONS.spaceview('cluster'); ACTIONS.body(id); },
   spacetab(k) { ui.space.tab = k; ui.space.moon = null; $('sheet').scrollTop = $('panel').scrollTop = 0; }, moontab(k) { ui.space.moons = k; }, moon(n) { ui.space.moon = n || null; if (!n) ui.space.tab = 'moons'; $('sheet').scrollTop = $('panel').scrollTop = 0; if (n && X.view !== ui.space.sel) ACTIONS.spaceview(ui.space.sel); },
   spaceview(id) { if (ui.tab !== 'space') { ui.tab = 'space'; refresh(true); R.resize(); } if (id === 'cluster' || X.view === 'cluster') ui.space.sel = null; X.look(id || null); X.draw(w, null, performance.now()); if (!id) ui.space.moon = null; X.fit(); if (id === 'cluster') return; if (id && ui.space.sel && !wide.matches) X.show(id, X.size().H * 0.28); },
   // Charts have a tab of their own. The one that was last looked at stays up.
-  chart(k) { ui.big = null; if (ui.tab !== 'charts') { ACTIONS.tab('charts'); if (wide.matches) select(null); } ui.chart = k || ui.chart; $('panel').scrollTop = 0; }, shelf(k) { ui.chart = P.firstOn(k); },
+  chart(k) { ui.big = null; if (ui.tab !== 'charts') { ACTIONS.tab('charts'); if (wide.matches) select(null); } ui.chart = k || ui.chart; }, shelf(k) { ui.chart = P.firstOn(k); },
   // A tab of any page. `roomtab` goes straight to one tab of a room, and `queue` to where its loops are.
-  pick(s, el) { const i = s.indexOf('/'); pick(s.slice(0, i), s.slice(i + 1)); const box = el.closest('#sheet,#panel'); if (box && !s.startsWith('drop')) box.scrollTop = 0; },
+  pick(s, el) { const i = s.indexOf('/'); pick(s.slice(0, i), s.slice(i + 1)); const box = el.closest('#sheet,#panel'); if (box && !s.startsWith('drop') && !el.closest('.inner')) box.scrollTop = 0; },
   roomtab(s) { const [id, k] = s.split('/'); ui.big = null; select({ type: 'room', id }, true); pick('room', k); $('sheet').scrollTop = 0; }, queue(id) { ACTIONS.roomtab(`${id}/queue`); },
   graph(k) { ui.graph = k; }, big(id) { ui.big = id || null; if (id) $('big').scrollTop = 0; queueMicrotask(() => (id ? $('big-close') : $('sheet').querySelector('[data-a^="big:"]'))?.focus({ preventScroll: true })); },
   // Quests. With no number it goes back to the list.
@@ -329,8 +334,15 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#tip') || e.target.closest('[data-a]')) hideTip();
   const el = e.target.closest('[data-a]'); if (!el) return;
   const s = el.dataset.a, name = s.split(':')[0];
-  go(s, el, true); if (name !== 'copy') refresh(true);
+  const spot = held(s, el); go(s, el, true); if (name !== 'copy') refresh(true); spot?.();
 });
+// A tab within a page, or anything else that changes a part of one, stays under the finger, however much longer or shorter
+// whatever is above it has become. Only a whole new page starts at the top.
+function held(s, el) {
+  const box = el.closest('#panel,#sheet'), name = s.split(':')[0]; if (!box || !(['shelf', 'range', 'graph', 'moontab', 'sort', 'sift', 'cmd'].includes(name) || (name === 'chart' && ui.tab === 'charts') || (name === 'stock' && ui.tab === 'command' && ui.command === 'inventory') || (name === 'pick' && el.closest('.inner')))) return null;
+  const top = el.getBoundingClientRect().top, at = box.scrollTop, page = box.id === 'panel' ? ui.tab : JSON.stringify(ui.sel);
+  return () => { if (page !== (box.id === 'panel' ? ui.tab : JSON.stringify(ui.sel))) return; const now = (el.id && $(el.id)) || [...box.querySelectorAll('[data-a]')].find((x) => x.dataset.a === s); box.scrollTop = at; if (now && (el.id || name !== 'cmd')) box.scrollTop += now.getBoundingClientRect().top - top; box.held = null; };
+}
 // Does what a button says, and remembers the page that it was on if that leads to another.
 function go(s, el, pressed = false) {
   const i = s.indexOf(':'), name = i < 0 ? s : s.slice(0, i), was = ui.home ? null : spot(); if (pressed && ui.jobs && !['jobs', 'job', 'fold', 'alarm', 'cmd', 'none', 'speed'].includes(name)) unfold(false);
@@ -379,14 +391,19 @@ addEventListener('keydown', (e) => {
 });
 
 // --- map gestures: drag, pinch, wheel, tap ---
-const map = $('map'), ptr = new Map(); let moved = 0, pinch = 0;
+const map = $('map'), ptr = new Map(); let moved = 0, pinch = 0, twist = null, wrung = 0, turning = false;
+// The system can be turned about its star: with two fingers, or by dragging with the right button of a mouse.
+const turnable = () => ui.tab === 'space' && !X.view;
+map.addEventListener('contextmenu', (e) => e.preventDefault());
 const at = (e) => { const r = map.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-map.addEventListener('pointerdown', (e) => { map.setPointerCapture(e.pointerId); if (!ptr.size) moved = 0; ptr.set(e.pointerId, at(e)); pinch = 0; });
+map.addEventListener('pointerdown', (e) => { map.setPointerCapture(e.pointerId); if (!ptr.size) moved = 0; ptr.set(e.pointerId, at(e)); pinch = 0; twist = null; wrung = 0; turning = e.button === 2; if (turning) moved = 99; });
 map.addEventListener('pointermove', (e) => {
   const p = ptr.get(e.pointerId); if (!p) return; const q = at(e);
-  if (ptr.size === 1) { moved += Math.hypot(q.x - p.x, q.y - p.y); if (moved > 7) { ui.follow = false; V().pan(q.x - p.x, q.y - p.y); } }
+  if (ptr.size === 1) { moved += Math.hypot(q.x - p.x, q.y - p.y); if (turning && turnable()) X.turn((p.x - q.x) * 0.008); else if (moved > 7) { ui.follow = false; V().pan(q.x - p.x, q.y - p.y); } }
   ptr.set(e.pointerId, q);
-  if (ptr.size === 2) { moved = 99; const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch && V().zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch)) turned(); pinch = d; }
+  if (ptr.size === 2) { moved = 99; const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch && V().zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch)) turned(); pinch = d;
+    // A pinch is never quite straight, so a small turn does not count until it is plainly meant.
+    const k = Math.atan2(b.y - a.y, b.x - a.x), by = twist == null ? 0 : Math.atan2(Math.sin(k - twist), Math.cos(k - twist)); twist = k; if (Math.abs(wrung) < 0.14) wrung += by; else if (turnable()) X.turn(by); }
 });
 // Zooming has carried on into the next view.
 function turned() { ui.space.sel = ui.space.moon = null; refresh(true); }
@@ -396,7 +413,7 @@ function tapSpace(q) {
   else if (here && id && id !== here) { s.sel = here; s.moon = id; $('sheet').scrollTop = $('panel').scrollTop = 0; } else if (here) { s.sel = id; s.moon = null; } else ACTIONS.body(id || '');
   if (here && here !== 'cluster' && s.sel && !wide.matches) X.show(here, X.size().H * 0.28);
 }
-const lift = (e) => { const tap = ptr.size === 1 && moved <= 7 && e.type === 'pointerup', q = at(e); ptr.delete(e.pointerId); pinch = 0; if (tap && ui.tab === 'space') tapSpace(q); else if (tap) { trail.length = 0; const sel = R.pick(w, q.x, q.y, alpha, ui.sel), out = !sel && !w.jump && R.beyond(q.x, q.y); if (out) { hideTip(); ACTIONS.body(out); refresh(true); return; } const s = sel?.type === 'room' ? P.hotIn(w, sel.id) : sel?.type === 'wing' && P.hotWing(w, sel.id); select(sel); if (s && s.level === 'red' && !s.result && !s.help && !s.left) { hold(); ui.event = s.id; $('panel').scrollTop = 0; } } if (tap) { hideTip(); refresh(true); } };
+const lift = (e) => { const tap = ptr.size === 1 && moved <= 7 && e.type === 'pointerup', q = at(e); ptr.delete(e.pointerId); pinch = 0; twist = null; if (tap && ui.tab === 'space') tapSpace(q); else if (tap) { trail.length = 0; const sel = R.pick(w, q.x, q.y, alpha, ui.sel), out = !sel && !w.jump && R.beyond(q.x, q.y); if (out) { hideTip(); ACTIONS.body(out); refresh(true); return; } const s = sel?.type === 'room' ? P.hotIn(w, sel.id) : sel?.type === 'wing' && P.hotWing(w, sel.id); select(sel); if (s && s.level === 'red' && !s.result && !s.help && !s.left) { hold(); ui.event = s.id; $('panel').scrollTop = 0; } } if (tap) { hideTip(); refresh(true); } };
 map.addEventListener('pointerup', lift); map.addEventListener('pointercancel', lift);
 map.addEventListener('wheel', (e) => { e.preventDefault(); const q = at(e); if (V().zoomAt(q.x, q.y, Math.exp(-e.deltaY * 0.0015))) turned(); }, { passive: false });
 

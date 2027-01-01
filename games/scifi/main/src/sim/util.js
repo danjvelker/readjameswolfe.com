@@ -38,14 +38,15 @@ const LOG_CAP = 1200;
 // `key` + `cool` suppress repeats of the same story for `cool` minutes.
 // Some rooms do not take an article.
 export const tidy = (s) => s.replace(/\b([Tt])he (Water Treatment|Waste Processing|Food Processing|Maintenance Storage|Crew Quarters|Xenobiology\b(?! Lab))/g, '$2');
+// `mine`: this is how something went that the commander sent somebody to do. It is shown over the map.
 // `fx` names something to be seen in the room for a while (see ui/shows.js).
-export function log(w, cat, text, { chars = [], room = null, why = '', sev = 1, key = null, cool = 0, fx = null } = {}) {
+export function log(w, cat, text, { chars = [], room = null, why = '', sev = 1, key = null, cool = 0, fx = null, mine = false } = {}) {
   if (key) {
     if (w.logKeys[key] > w.t) return null;
     w.logKeys[key] = w.t + cool;
   }
   if (fx && room) show(w, fx, room, chars.length && ON.has(fx) ? { who: chars[0] } : {});
-  const e = { id: w.nextId++, t: w.t, cat, text: tidy(text), chars, room, why: tidy(why), sev };
+  const e = { id: w.nextId++, t: w.t, cat, text: tidy(text), chars, room, why: tidy(why), sev }; if (mine) e.mine = true;
   w.log.push(e);
   if (w.log.length > LOG_CAP) {
     // Forget trivia first; keep the ship's history.

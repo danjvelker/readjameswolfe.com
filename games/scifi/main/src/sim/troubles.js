@@ -5,21 +5,21 @@
 // urgent by itself. What does the harm is a habit of never looking: that wears down the
 // ship’s standards (`slack`), and everything that is run by people runs a little worse. The
 // rows, and the ways, are in data/troubles.js, and what each way means for each trouble is in data/answers.js.
-import { TROUBLES, WAYS, SELF, CLOSE } from '../data/troubles.js?v=70777495eb';
-import { ANSWERS } from '../data/answers.js?v=70777495eb';
-import { SCENES } from '../data/scenes.js?v=70777495eb';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=70777495eb';
-import { ARTIFACTS } from '../data/beliefs.js?v=70777495eb';
-import { AREAS } from '../data/ship.js?v=70777495eb';
-import { ROOM, alike, baseOf, shut } from './map.js?v=70777495eb';
-import { skill } from './crew.js?v=70777495eb';
-import { isClown } from './clown.js?v=70777495eb';
-import { use } from './systems.js?v=70777495eb';
-import { begin } from './activities.js?v=70777495eb';
-import { precedent } from './strain.js?v=70777495eb';
-import { wingOf, learned, stage } from './wings.js?v=70777495eb';
-import { fill, finish, apply, sceneData, sceneTitle, sceneOf } from './scenes.js?v=70777495eb';
-import { clamp, chance, int, range, pick, weighted, log, think, alive, byId, cap, DAY } from './util.js?v=70777495eb';
+import { TROUBLES, WAYS, SELF, CLOSE } from '../data/troubles.js?v=da99e6ce42';
+import { ANSWERS } from '../data/answers.js?v=da99e6ce42';
+import { SCENES } from '../data/scenes.js?v=da99e6ce42';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=da99e6ce42';
+import { ARTIFACTS } from '../data/beliefs.js?v=da99e6ce42';
+import { AREAS } from '../data/ship.js?v=da99e6ce42';
+import { ROOM, alike, baseOf, shut } from './map.js?v=da99e6ce42';
+import { skill } from './crew.js?v=da99e6ce42';
+import { isClown } from './clown.js?v=da99e6ce42';
+import { use } from './systems.js?v=da99e6ce42';
+import { begin } from './activities.js?v=da99e6ce42';
+import { precedent } from './strain.js?v=da99e6ce42';
+import { wingOf, learned, stage } from './wings.js?v=da99e6ce42';
+import { fill, finish, apply, sceneData, sceneTitle, sceneOf } from './scenes.js?v=da99e6ce42';
+import { clamp, chance, int, range, pick, weighted, log, think, alive, byId, cap, DAY } from './util.js?v=da99e6ce42';
 
 const POOL = [...TROUBLES, ...SCENES.filter((d) => d.tone === 'risk' || d.tone === 'row')];
 export const troublesState = () => ({ yellowAt: 360 + 600, redAt: 360 + 1.8 * DAY, leads: {}, ignored: 0, handled: 0, slack: 0, killer: null });
@@ -166,7 +166,7 @@ export function interveneTrouble(w, s, key) {
 function dispatch(w, s, c, o, self) { const cost = ANSWERS[s.kind][o.n].cost || {}; for (const r in cost) use(w, r, cost[r]); s.help = { who: c.id, way: o.key, n: o.n, odds: o.odds, t: w.t, at: null, self }; send(w, c, s, `Off to ${doing(w, s, o.n)}`, 40); c.mind.note = self ? 'Nobody else was going to' : 'You asked them to'; }
 function helping(w, s) {
   const h = s.help, c = byId(w, h.who);
-  if (!fit(c) || w.t - h.t > 240) { s.help = null; s.next = Math.max(s.next, w.t + 60); s.opts = offers(w, s); log(w, 'command', `${c.name} never got there. “${sceneTitle(w, s)}” still needs somebody.`, { chars: [c.id], room: s.room, sev: 2 }); return; }
+  if (!fit(c) || w.t - h.t > 240) { s.help = null; s.next = Math.max(s.next, w.t + 60); s.opts = offers(w, s); log(w, 'command', `${c.name} never got there. “${sceneTitle(w, s)}” still needs somebody.`, { chars: [c.id], room: s.room, sev: 2, mine: !h.self }); return; }
   if (c.act?.kind !== 'attend' && !c.act?.task?.emergency) { if (c.act?.kind !== 'sleep' || w.t - h.t < 60) send(w, c, s, `Off to ${doing(w, s, h.n)}`, 40); return; }
   if (c.room !== s.room || c.act.phase !== 'do') return;
   if (h.at == null) { h.at = w.t; s.at = w.t; return; } if (w.t - h.at < (sceneData(s).area ? 44 : s.level === 'red' ? 28 : 16)) return;
@@ -186,7 +186,7 @@ function outcome(w, s, c, h, ok) {
     if (h.self && learned(c) && h.way === 'fix' && h.odds < 0.3) { finish(w, s, `${said} ${c.name} was never asked, and was not qualified.`, 90); s.ended = 'bad'; return ruin(w, s, 0.6); }
     settle(w, s, h.self ? 0.35 : 0.65, h.self ? 0 : s.level === 'red' ? 6 : 2.5); finish(w, s, `${said} It did not go well, but it did break the spell. Whatever was going to happen here is not going to happen now.`, 90); s.ended = 'so';
   }
-  w.handled++; log(w, 'command', s.result, { chars: [c.id, ...s.who], room: s.room, sev: s.level === 'red' ? 3 : 1, why: `${h.self ? `${c.name} stepped in without being asked` : `You sent ${c.name} to ${doing(w, s, h.n)}`}: ${sceneTitle(w, s)}.` });
+  w.handled++; log(w, 'command', s.result, { chars: [c.id, ...s.who], room: s.room, sev: s.level === 'red' ? 3 : 1, mine: !h.self, why: `${h.self ? `${c.name} stepped in without being asked` : `You sent ${c.name} to ${doing(w, s, h.n)}`}: ${sceneTitle(w, s)}.` });
   if (c.act?.kind === 'attend') c.act.left = Math.min(c.act.left, 6); for (const x of p) if (x.act?.kind === 'attend') x.act.left = Math.min(x.act.left, 10);
 }
 // The large correction: everybody sees that things get dealt with, and whatever is in the

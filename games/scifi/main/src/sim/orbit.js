@@ -3,12 +3,12 @@
 // near by is quick to get to, and so is the star if the planet is one of the inner ones.
 //   w.orbit = { at: null or a planet, going: null or { to, from, t, until }, wait: null or { to, t } }
 // Nobody is left behind: with a craft out, it waits until they are all home, and nothing else leaves.
-import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=70777495eb';
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { use } from './systems.js?v=70777495eb';
-import { slower, thirstier } from './capacity.js?v=70777495eb';
-import { note, finish } from './jobs.js?v=70777495eb';
-import { alive, clamp, log, think } from './util.js?v=70777495eb';
+import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=da99e6ce42';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { use } from './systems.js?v=da99e6ce42';
+import { slower, thirstier } from './capacity.js?v=da99e6ce42';
+import { note, finish } from './jobs.js?v=da99e6ce42';
+import { alive, clamp, log, think } from './util.js?v=da99e6ce42';
 
 const HOUR = 60, HOME = 'star'; // the usual orbit, round the star
 export const orbitState = () => ({ orbit: { at: null, going: null, wait: null } });

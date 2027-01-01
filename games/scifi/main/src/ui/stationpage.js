@@ -1,22 +1,22 @@
 // Taking a derelict back: the Station page, and one project wherever it is shown (there, on a shut
 // wing, on a wreck, and in the room that it would be built in). HTML only; no state lives here.
-import { SHIP, ROOMS, AREAS, CORRIDORS, HUB, MAP_W, MAP_H } from '../data/ship.js?v=70777495eb';
-import { WINGS_SHUT, UPGRADES, DEEDS } from '../data/restore.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { TRADES, GRADES } from '../data/practice.js?v=70777495eb';
-import { PROJECTS, nameOf, titleOf, needsOf, whyNot, active, done, share, stageOf, creep, startable, deedsLeft, wingPower, spare } from '../sim/restore.js?v=70777495eb';
-import { gloom } from '../sim/dark.js?v=70777495eb';
-import { grade, progress, tradesOf } from '../sim/practice.js?v=70777495eb';
-import { ROOM } from '../sim/map.js?v=70777495eb';
-import { alive, cap, dayOf } from '../sim/util.js?v=70777495eb';
-import { bunks } from '../sim/hires.js?v=70777495eb';
-import { esc, tip } from './tips.js?v=70777495eb';
-import { icon, mark } from './icons.js?v=70777495eb';
-import { sourceOf, linked } from './links.js?v=70777495eb';
-import { cmd, meter } from './tradepage.js?v=70777495eb';
-import { tabbed } from './tabs.js?v=70777495eb';
-import { faceURL } from './sprites.js?v=70777495eb';
-import { trim } from './wingshape.js?v=70777495eb';
+import { SHIP, ROOMS, AREAS, CORRIDORS, HUB, MAP_W, MAP_H } from '../data/ship.js?v=da99e6ce42';
+import { WINGS_SHUT, UPGRADES, DEEDS } from '../data/restore.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { TRADES, GRADES } from '../data/practice.js?v=da99e6ce42';
+import { PROJECTS, nameOf, titleOf, needsOf, whyNot, active, done, share, stageOf, creep, startable, deedsLeft, wingPower, spare } from '../sim/restore.js?v=da99e6ce42';
+import { gloom } from '../sim/dark.js?v=da99e6ce42';
+import { grade, progress, tradesOf } from '../sim/practice.js?v=da99e6ce42';
+import { ROOM } from '../sim/map.js?v=da99e6ce42';
+import { alive, cap, dayOf } from '../sim/util.js?v=da99e6ce42';
+import { bunks } from '../sim/hires.js?v=da99e6ce42';
+import { esc, tip } from './tips.js?v=da99e6ce42';
+import { icon, mark } from './icons.js?v=da99e6ce42';
+import { sourceOf, linked } from './links.js?v=da99e6ce42';
+import { cmd, meter } from './tradepage.js?v=da99e6ce42';
+import { tabbed } from './tabs.js?v=da99e6ce42';
+import { faceURL } from './sprites.js?v=da99e6ce42';
+import { trim } from './wingshape.js?v=da99e6ce42';
 
 const where = (p) => (p.kind === 'wing' ? 'No air' : ROOM[p.room].name);
 const helpers = (w, id) => alive(w).filter((c) => c.act?.taskKey === `restore:${id}`);

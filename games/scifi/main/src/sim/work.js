@@ -1,36 +1,37 @@
 // What happens when somebody finishes a piece of work - well, badly, or strangely.
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { DISHES, PLANTS, ARTIFACTS, MANIFESTATIONS } from '../data/beliefs.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { EQUIP_SPOTS, ROOM } from './map.js?v=70777495eb';
-import { bestSkill, skill } from './crew.js?v=70777495eb';
-import { add, gain, use, blame, equipName, whereIs, hurt, setHazard } from './systems.js?v=70777495eb';
-import { soundness, cameBack } from './outside.js?v=70777495eb';
-import { mended } from './capacity.js?v=70777495eb';
-import { fresh, quelled } from './alarms.js?v=70777495eb';
-import { notice, expose, skepticism } from './phenomena.js?v=70777495eb';
-import { slip } from './breaks.js?v=70777495eb';
-import { skim, result } from './wings.js?v=70777495eb';
-import { endParty } from './gatherings.js?v=70777495eb';
-import { duty, dutyOf, dutyDone } from './duties.js?v=70777495eb';
-import { handWork } from './hands.js?v=70777495eb';
-import { questWork } from './quests.js?v=70777495eb';
-import { factor } from './boons.js?v=70777495eb';
-import { METALS, RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { fit, partsFor, renew, craft, faultOf, fitting } from './stores.js?v=70777495eb';
-import { made } from './jobs.js?v=70777495eb';
-import { batch, produce, supply, itemOf, lacking } from './queue.js?v=70777495eb';
-import { PRODUCTS } from '../data/products.js?v=70777495eb';
-import { vigour, treatIll, learn } from './health.js?v=70777495eb';
-import { receive } from './trade.js?v=70777495eb';
-import { WORK } from '../data/work.js?v=70777495eb';
-import { restoreWork } from './restore.js?v=70777495eb';
-import { knack } from './practice.js?v=70777495eb';
-import { worked } from './attention.js?v=70777495eb';
-import { desks } from './capacity.js?v=70777495eb';
-import { thrift } from './growth.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { rnd, range, int, pick, gauss, chance, clamp, log, remember, think, alive, byId, cap, lower, DAY } from './util.js?v=70777495eb';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { DISHES, PLANTS, ARTIFACTS, MANIFESTATIONS } from '../data/beliefs.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { EQUIP_SPOTS, ROOM } from './map.js?v=da99e6ce42';
+import { bestSkill, skill } from './crew.js?v=da99e6ce42';
+import { add, gain, use, blame, equipName, whereIs, hurt, setHazard } from './systems.js?v=da99e6ce42';
+import { soundness, cameBack } from './outside.js?v=da99e6ce42';
+import { mended } from './capacity.js?v=da99e6ce42';
+import { fresh, quelled } from './alarms.js?v=da99e6ce42';
+import { checked } from './reactor.js?v=da99e6ce42';
+import { notice, expose, skepticism } from './phenomena.js?v=da99e6ce42';
+import { slip } from './breaks.js?v=da99e6ce42';
+import { skim, result } from './wings.js?v=da99e6ce42';
+import { endParty } from './gatherings.js?v=da99e6ce42';
+import { duty, dutyOf, dutyDone } from './duties.js?v=da99e6ce42';
+import { handWork } from './hands.js?v=da99e6ce42';
+import { questWork } from './quests.js?v=da99e6ce42';
+import { factor } from './boons.js?v=da99e6ce42';
+import { METALS, RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { fit, partsFor, renew, craft, faultOf, fitting } from './stores.js?v=da99e6ce42';
+import { made } from './jobs.js?v=da99e6ce42';
+import { batch, produce, supply, itemOf, lacking } from './queue.js?v=da99e6ce42';
+import { PRODUCTS } from '../data/products.js?v=da99e6ce42';
+import { vigour, treatIll, learn } from './health.js?v=da99e6ce42';
+import { receive } from './trade.js?v=da99e6ce42';
+import { WORK } from '../data/work.js?v=da99e6ce42';
+import { restoreWork } from './restore.js?v=da99e6ce42';
+import { knack } from './practice.js?v=da99e6ce42';
+import { worked } from './attention.js?v=da99e6ce42';
+import { desks } from './capacity.js?v=da99e6ce42';
+import { thrift } from './growth.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { rnd, range, int, pick, gauss, chance, clamp, log, remember, think, alive, byId, cap, lower, DAY } from './util.js?v=da99e6ce42';
 
 const hasInterest = (c, id) => c.interests.find((i) => i.id === id);
 export const errorChance = (c, sk) => clamp(0.09 - sk * 0.008, 0, 0.1) + (c.psych.stress > 70 ? 0.04 : 0) + (c.psych.fatigue > 75 ? 0.04 : 0) + c.drives.impulse * 0.03 - c.drives.caution * 0.02;
@@ -83,7 +84,7 @@ function finishing(w, c, t, hobby) {
       if (w.party?.room === t.room) endParty(w, 'Security cleared the room.', true);
       for (const v of w.violations) if (!v.resolved && v.room === t.room && w.t - v.t < 180) v.reported = true;
       for (const o of alive(w)) if (o.room === t.room && o !== c) o.needs.safety = Math.min(100, o.needs.safety + 20);
-      w.calls = w.calls.filter((x) => x.room !== t.room); log(w, 'security', `${c.name} answered your call to the ${room.name}. Order has been restored, or was there already.`, { chars: [c.id], room: t.room, key: 'resp' + t.room, cool: 120 }); break;
+      w.calls = w.calls.filter((x) => x.room !== t.room); log(w, 'security', `${c.name} answered your call to the ${room.name}. Order has been restored, or was there already.`, { chars: [c.id], room: t.room, key: 'resp' + t.room, cool: 120, mine: true }); break;
     case 'restore': restoreWork(w, c, t, q, botched); break;
     case 'quest': questWork(w, c, t, q, botched); break;
     case 'make': case 'fabricate': case 'synth': case 'vat': case 'pharma': produce(w, c, t, q, botched); break;
@@ -104,7 +105,7 @@ function finishing(w, c, t, hobby) {
     }
     case 'note': if (w.noting) delete w.noting[t.target]; break;
     case 'assay': assay(w, c, q); break;
-    case 'monitor': w.reactor.attention = Math.min(100, w.reactor.attention + 45 * q); w.reactor.stability = Math.min(100, w.reactor.stability + 6 * q); break;
+    case 'monitor': w.reactor.attention = Math.min(100, w.reactor.attention + 45 * q); checked(w, c); w.reactor.stability = Math.min(100, w.reactor.stability + 6 * q); break;
     case 'restart':
       w.reactor.restart = (w.reactor.restart || 0) + q;
       if (w.reactor.restart >= 1.3) { Object.assign(w.reactor, { online: true, stability: 55, attention: 80 }); log(w, 'ship', `${c.name} brought the reactor back online.`, { chars: [c.id], room: 'reactor', sev: 3 }); for (const o of alive(w)) if (o !== c) o.rel[c.id].aff = Math.min(100, o.rel[c.id].aff + 6); }
@@ -154,7 +155,7 @@ function finishing(w, c, t, hobby) {
       if (h.sev <= 0) {
         w.rooms[t.room].hazard = null; quelled(w, t.room, h, c);
         const what = { fire: 'put out the fire', breach: 'sealed the breach', toxin: 'cleaned up the contamination', haunt: 'sent the manifestation away' }[h.type];
-        log(w, 'ship', `${c.name} ${what} in the ${room.name}.`, { chars: [c.id], room: t.room, sev: 2 });
+        log(w, 'ship', `${c.name} ${what} in the ${room.name}.`, { chars: [c.id], room: t.room, sev: 2, mine: !!h.called });
         think(w, c, 'I kept the ship alive', 12, 48);
         for (const o of alive(w)) if (o !== c && o.room === t.room) o.rel[c.id].aff = Math.min(100, o.rel[c.id].aff + 8);
       }

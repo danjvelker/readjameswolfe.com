@@ -1,14 +1,14 @@
 // The main menu, choosing a ship, and the settings. HTML only.
-import { SHIPS } from '../data/ship.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=70777495eb';
-import { esc } from './tips.js?v=70777495eb';
+import { SHIPS } from '../data/ship.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=da99e6ce42';
+import { esc } from './tips.js?v=da99e6ce42';
 
 // Settings of this device rather than of a voyage. They are kept with the others.
-export const OURS = { large: false, news: true, stop: true, slow: true, light: false, names: false, side: false };
+export const OURS = { large: false, news: true, stop: true, slow: true, light: false, names: false, flat: false };
 export const PLAIN = { ...DEFAULTS, ...OURS };
 const CHECKS = {
-  timers: ['Quest timers', 'Off: only quests with no time limit turn up.'], stop: ['Stop for major events', 'A fire, a breach, or a decision that only you can make. Time stops, and a sign flashes in the corner.'], slow: ['Slow down for the rest', 'Fast time drops to 1× for an urgent quest.'], news: ['News over the map', 'A line of news now and then.'],
+  timers: ['Quest timers', 'Off: only quests with no time limit turn up.'], stop: ['Stop for major events', 'A fire, a breach, or a decision that only you can make. Time stops, and a sign flashes in the corner.'], slow: ['Slow down for the rest', 'Fast time drops to 1× for an urgent quest.'], news: ['Results over the map', 'How it went, whenever you have sent somebody to do something.'],
   names: ['Given names on the star map', 'Off: scientific names, such as Theta g. On: the names that people use, such as Great-Aunt. A page about a place always has both.'], large: ['Larger text', ''], light: ['Light graphics', 'For devices that struggle. Starts the game again.'],
 };
 const slider = (c, k) => { const d = SLIDERS[k]; return `<div class="slide"><label for="set-${k}"><b>${d.name}</b><span class="lv${c[k]}">${LEVELS[c[k]]}</span></label><input type="range" id="set-${k}" data-f="set-${k}" min="0" max="4" step="1" value="${c[k]}" style="--v:${c[k] * 25}" aria-valuetext="${LEVELS[c[k]]}"><div class="ends"><span>${d.low}</span><span>${d.high}</span></div><p class="sub">${d.note}</p></div>`; };

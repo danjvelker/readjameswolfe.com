@@ -2,26 +2,26 @@
 // really happened aboard, offers answers that depend on who is available to carry them
 // out, and pays its consequences into the ordinary systems: moods, ties, loyalty, damage.
 // One at a time, about one a day. Left alone, the crew settle matters themselves.
-import { ROOM, unsealed } from './map.js?v=70777495eb';
-import { EQUIPMENT } from '../data/equipment.js?v=70777495eb';
-import { POLICIES } from '../data/policies.js?v=70777495eb';
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { isClown } from './clown.js?v=70777495eb';
-import { skill } from './crew.js?v=70777495eb';
-import { setHazard, hurt, use } from './systems.js?v=70777495eb';
-import { onShift } from './decide.js?v=70777495eb';
-import { members, active } from './beliefs.js?v=70777495eb';
-import { arrest, CASE } from './security.js?v=70777495eb';
-import { precedent, DAY } from './strain.js?v=70777495eb';
-import { unmask } from './breaks.js?v=70777495eb';
-import { endParty } from './gatherings.js?v=70777495eb';
-import { FESTIVALS, minds } from '../data/festivals.js?v=70777495eb';
-import { SPECIES } from '../data/species.js?v=70777495eb';
-import { celebrate, refuseDay, said, hosts, minders } from './festivals.js?v=70777495eb';
-import { notice, expose } from './phenomena.js?v=70777495eb';
-import { WING, WANTS, VITAL } from '../data/wings.js?v=70777495eb';
-import { settleOmens, wingMembers, crewMembers, sideOf, leader, stage, downTools, wantOf } from './wings.js?v=70777495eb';
-import { show, clamp, chance, range, int, pick, log, think, remember, alive, byId, cap } from './util.js?v=70777495eb';
+import { ROOM, unsealed } from './map.js?v=da99e6ce42';
+import { EQUIPMENT } from '../data/equipment.js?v=da99e6ce42';
+import { POLICIES } from '../data/policies.js?v=da99e6ce42';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { isClown } from './clown.js?v=da99e6ce42';
+import { skill } from './crew.js?v=da99e6ce42';
+import { setHazard, hurt, use } from './systems.js?v=da99e6ce42';
+import { onShift } from './decide.js?v=da99e6ce42';
+import { members, active } from './beliefs.js?v=da99e6ce42';
+import { arrest, CASE } from './security.js?v=da99e6ce42';
+import { precedent, DAY } from './strain.js?v=da99e6ce42';
+import { unmask } from './breaks.js?v=da99e6ce42';
+import { endParty } from './gatherings.js?v=da99e6ce42';
+import { FESTIVALS, minds } from '../data/festivals.js?v=da99e6ce42';
+import { SPECIES } from '../data/species.js?v=da99e6ce42';
+import { celebrate, refuseDay, said, hosts, minders } from './festivals.js?v=da99e6ce42';
+import { notice, expose } from './phenomena.js?v=da99e6ce42';
+import { WING, WANTS, VITAL } from '../data/wings.js?v=da99e6ce42';
+import { settleOmens, wingMembers, crewMembers, sideOf, leader, stage, downTools, wantOf } from './wings.js?v=da99e6ce42';
+import { show, clamp, chance, range, int, pick, log, think, remember, alive, byId, cap } from './util.js?v=da99e6ce42';
 
 const HOUR = 60, first = (c) => c.name.split(' ')[0];
 const fit = (c) => c.status === 'ok' && c.needs.health > 35;
@@ -485,7 +485,7 @@ export function raise(w, kind, data) { if (w.t >= w.nextAlert && rested(w, kind)
 
 function close(w, i, result, choice = null) {
   KINDS[i.kind].end?.(w, i); i.result = result; i.choice = choice; i.closed = w.t;
-  log(w, 'command', result, { chars: i.chars, room: i.room, sev: 3, why: choice ? `You chose: ${choice}.` : '' });
+  log(w, 'command', result, { chars: i.chars, room: i.room, sev: 3, mine: !!choice, why: choice ? `You chose: ${choice}.` : '' });
 }
 export function answer(w, id, key) {
   const i = w.incidents.find((x) => x.id === +id); if (!i || i.result) return;

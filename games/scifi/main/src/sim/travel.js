@@ -5,18 +5,18 @@
 // the ship goes. If the reactor falters the count is held, and goes on from where it was.
 //   w.spool = { to, t, need, done, why } while it gets ready: how many hours, how many are done, and what it is held up by
 //   w.system: which one the ship is at   w.jump = { to, t, until } while it is between two of them
-import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=70777495eb';
-import { SCALE } from '../data/ship.js?v=70777495eb';
-import { FIRST_ROTA } from '../data/products.js?v=70777495eb';
-import { isOut } from './outside.js?v=70777495eb';
-import { use } from './systems.js?v=70777495eb';
-import { slower, thirstier } from './capacity.js?v=70777495eb';
-import { lookAhead } from './probes.js?v=70777495eb';
-import { scanned, learn } from './scans.js?v=70777495eb';
-import { note, openJobs, finish } from './jobs.js?v=70777495eb';
-import { holding, orbitState } from './orbit.js?v=70777495eb';
-import { notice, expose } from './phenomena.js?v=70777495eb';
-import { alive, chance, clamp, log, think } from './util.js?v=70777495eb';
+import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=da99e6ce42';
+import { SCALE } from '../data/ship.js?v=da99e6ce42';
+import { FIRST_ROTA } from '../data/products.js?v=da99e6ce42';
+import { isOut } from './outside.js?v=da99e6ce42';
+import { use } from './systems.js?v=da99e6ce42';
+import { slower, thirstier } from './capacity.js?v=da99e6ce42';
+import { lookAhead } from './probes.js?v=da99e6ce42';
+import { scanned, learn } from './scans.js?v=da99e6ce42';
+import { note, openJobs, finish } from './jobs.js?v=da99e6ce42';
+import { holding, orbitState } from './orbit.js?v=da99e6ce42';
+import { notice, expose } from './phenomena.js?v=da99e6ce42';
+import { alive, chance, clamp, log, think } from './util.js?v=da99e6ce42';
 
 const HOUR = 60;
 export const travelState = () => ({ system: 'theta', jump: null, spool: null, rotas: {}, visited: ['theta'] });

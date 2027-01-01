@@ -1,22 +1,22 @@
 // People who turn up. Nobody is sent: they knock, or they are found, or they are asleep in a drawer. Each
 // of them is a decision, and each needs somewhere to sleep. The ways are in data/recruits.js.
 // `w.hires` is { next, met: [ways that happened], last, n: how many have asked }.
-import { OCCUPATIONS } from '../data/jobs.js?v=70777495eb';
-import { SPECIES } from '../data/species.js?v=70777495eb';
-import { WINGS_SHUT } from '../data/restore.js?v=70777495eb';
-import { RECRUITS, HIDING } from '../data/recruits.js?v=70777495eb';
-import { SHIP } from '../data/ship.js?v=70777495eb';
-import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=70777495eb';
-import { makeOne, COVER, onHand } from './crew.js?v=70777495eb';
-import { personState } from './strain.js?v=70777495eb';
-import { practiceState } from './practice.js?v=70777495eb';
-import { rollRarity } from './growth.js?v=70777495eb';
-import { teach, openIncident } from './incidents.js?v=70777495eb';
-import { apply } from './restore.js?v=70777495eb';
-import { use, add, hurt } from './systems.js?v=70777495eb';
-import { afflict } from './health.js?v=70777495eb';
-import { RES_NAMES } from '../data/materials.js?v=70777495eb';
-import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=70777495eb';
+import { OCCUPATIONS } from '../data/jobs.js?v=da99e6ce42';
+import { SPECIES } from '../data/species.js?v=da99e6ce42';
+import { WINGS_SHUT } from '../data/restore.js?v=da99e6ce42';
+import { RECRUITS, HIDING } from '../data/recruits.js?v=da99e6ce42';
+import { SHIP } from '../data/ship.js?v=da99e6ce42';
+import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=da99e6ce42';
+import { makeOne, COVER, onHand } from './crew.js?v=da99e6ce42';
+import { personState } from './strain.js?v=da99e6ce42';
+import { practiceState } from './practice.js?v=da99e6ce42';
+import { rollRarity } from './growth.js?v=da99e6ce42';
+import { teach, openIncident } from './incidents.js?v=da99e6ce42';
+import { apply } from './restore.js?v=da99e6ce42';
+import { use, add, hurt } from './systems.js?v=da99e6ce42';
+import { afflict } from './health.js?v=da99e6ce42';
+import { RES_NAMES } from '../data/materials.js?v=da99e6ce42';
+import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=da99e6ce42';
 
 const beds = () => EQUIP_SPOTS.filter((e) => e.type === 'bed' && !shut(e.room)).map((e) => e.id);
 export const bunks = (w) => { const used = new Set(alive(w).map((c) => c.bed)); return beds().filter((b) => !used.has(b)); };
