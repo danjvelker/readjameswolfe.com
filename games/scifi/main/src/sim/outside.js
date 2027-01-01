@@ -1,19 +1,20 @@
 // The outside of the ship: panels, radiators, dishes, masts, thrusters and plating. They wear
 // like any other machine, but somebody has to put a suit on, leave by a hatch,
 // and go along a line to reach them. What they are for is worked out here from their condition.
-import { OUTSIDE, outdoors } from './map.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { clamp, chance, range, log, think } from './util.js?v=e953a77607';
-import { hurt, equipName } from './systems.js?v=e953a77607';
-import { duty } from './duties.js?v=e953a77607';
+import { OUTSIDE, outdoors } from './map.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { clamp, chance, range, log, think } from './util.js?v=6c415b09ab';
+import { hurt, equipName } from './systems.js?v=6c415b09ab';
+import { duty } from './duties.js?v=6c415b09ab';
+import { strong } from './boons.js?v=6c415b09ab';
 
 export const isOut = (c) => c.status === 'ok' && c.act && outdoors(c.x, c.y);
 export const outNow = (w) => w.crew.filter(isOut);
 export const PACE = 8; // tiles in two minutes, on a line with a little gas to push with
-// How well all of one kind are doing, 0 to 1. Anything above two thirds is as good as new.
+// How well all of one kind are doing, 0 to 1, or more than that with upgrades. Anything above two thirds is as good as new.
 export function soundness(w, type) {
   const l = OUTSIDE().filter((s) => s.type === type); if (!l.length) return 1;
-  return l.reduce((n, s) => { const e = w.equip[s.id]; return n + (e.broken ? 0 : clamp(0.35 + e.cond / 100, 0, 1)); }, 0) / l.length;
+  return l.reduce((n, s) => { const e = w.equip[s.id]; return n + (e.broken ? 0 : clamp(0.35 + e.cond / 100, 0, 1)); }, 0) / l.length * strong(w, type);
 }
 export const KINDS_OUT = ['solar', 'radiator', 'dish', 'mast', 'thruster', 'mainengine', 'plating'];
 export const summary = (w) => KINDS_OUT.map((type) => { const l = OUTSIDE().filter((s) => s.type === type).map((s) => w.equip[s.id]); return { type, name: EQUIPMENT[type].name, n: l.length, broken: l.filter((e) => e.broken).length, level: Math.round(soundness(w, type) * 100), worst: l.slice().sort((a, b) => (b.broken - a.broken) || a.cond - b.cond)[0] }; });

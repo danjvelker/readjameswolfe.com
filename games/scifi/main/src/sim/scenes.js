@@ -2,23 +2,23 @@
 // get up to things by themselves, though at any moment most rooms are quiet. The rows are in
 // data/scenes.js. A scene moves on every half hour or so, ends one of several ways, and
 // touches the ordinary systems lightly. What needs somebody’s attention is in troubles.js.
-import { SCENES } from '../data/scenes.js?v=e953a77607';
-import { TROUBLES } from '../data/troubles.js?v=e953a77607';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
-import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { ROOM, baseOf, shut } from './map.js?v=e953a77607';
-import { skill, gainXp } from './crew.js?v=e953a77607';
-import { setHazard, hurt, die, use, add } from './systems.js?v=e953a77607';
-import { begin } from './activities.js?v=e953a77607';
-import { precedent } from './strain.js?v=e953a77607';
-import { expose, notice } from './phenomena.js?v=e953a77607';
-import { onShift, movementOf } from './decide.js?v=e953a77607';
-import { wingAt, wingOf } from './wings.js?v=e953a77607';
-import { arrest } from './security.js?v=e953a77607';
-import { AREAS } from '../data/ship.js?v=e953a77607';
-import { troubleOptions, interveneTrouble } from './troubles.js?v=e953a77607';
-import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=e953a77607';
+import { SCENES } from '../data/scenes.js?v=6c415b09ab';
+import { TROUBLES } from '../data/troubles.js?v=6c415b09ab';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
+import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { ROOM, baseOf, shut } from './map.js?v=6c415b09ab';
+import { skill, gainXp } from './crew.js?v=6c415b09ab';
+import { setHazard, hurt, die, use, add } from './systems.js?v=6c415b09ab';
+import { begin } from './activities.js?v=6c415b09ab';
+import { precedent } from './strain.js?v=6c415b09ab';
+import { expose, notice } from './phenomena.js?v=6c415b09ab';
+import { onShift, movementOf } from './decide.js?v=6c415b09ab';
+import { wingAt, wingOf } from './wings.js?v=6c415b09ab';
+import { arrest } from './security.js?v=6c415b09ab';
+import { AREAS } from '../data/ship.js?v=6c415b09ab';
+import { troubleOptions, interveneTrouble } from './troubles.js?v=6c415b09ab';
+import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=6c415b09ab';
 
 const BY_ID = Object.fromEntries([...SCENES, ...TROUBLES].map((s) => [s.id, s]));
 export const sceneData = (s) => BY_ID[s.kind];
@@ -118,7 +118,7 @@ function resolve(w, s) {
 // --- effects --------------------------------------------------------------
 export function apply(w, s, f) {
   const p = s.who.map((id) => byId(w, id)), [a, b] = p, r = w.rooms[s.room], room = ROOM[s.room], all = (g) => p.forEach(g), sp = s.sp != null && w.specimens[s.sp];
-  const machines = () => room.equip.map((e) => w.equip[e.id]).filter((e, i) => EQUIPMENT[room.equip[i].type].machine && !e.broken);
+  const machines = () => room.equip.map((e) => w.equip[e.id]).filter((e, i) => EQUIPMENT[room.equip[i].type].machine && !e.broken && !e.off);
   if (f.fun) all((c) => { c.needs.recreation = clamp(c.needs.recreation + f.fun * 0.6, 0, 100); c.psych.boredom = clamp(c.psych.boredom - f.fun * 0.45, 0, 100); });
   if (f.stress) all((c) => { c.psych.stress = clamp(c.psych.stress + f.stress, 0, 100); });
   if (f.rest) all((c) => { c.needs.rest = clamp(c.needs.rest + f.rest, 0, 100); });
@@ -156,7 +156,7 @@ export function apply(w, s, f) {
   const wound = (c, n, how) => c && c.status !== 'dead' && hurt(w, c, Math.min(n, Math.max(0, c.needs.health - 6)), how);
   if (f.maim) wound(a, f.maim, 'badly hurt, with nobody there to help'); if (f.maimB) wound(b, f.maimB, 'badly hurt, with nobody there to help'); if (f.hurtB) wound(b, f.hurtB, 'hurt, and not looked after');
   if (f.sick) for (const c of shuffle(w, alive(w)).slice(0, f.sick)) { wound(c, int(w, 7, 16), 'taken ill'); think(w, c, 'Too ill to think', -7, 36); }
-  if (f.breaks) for (const m of shuffle(w, f.breaks > 1 && sceneData(s)?.area ? AREAS[sceneData(s).area].rooms.flatMap((id) => ROOM[id].equip.filter((e) => EQUIPMENT[e.type].machine).map((e) => w.equip[e.id])).filter((e) => !e.broken) : machines()).slice(0, f.breaks)) { m.broken = true; m.cond = Math.min(m.cond, 12); m.faults++; }
+  if (f.breaks) for (const m of shuffle(w, f.breaks > 1 && sceneData(s)?.area ? AREAS[sceneData(s).area].rooms.flatMap((id) => ROOM[id].equip.filter((e) => EQUIPMENT[e.type].machine).map((e) => w.equip[e.id])).filter((e) => !e.broken && !e.off) : machines()).slice(0, f.breaks)) { m.broken = true; m.cond = Math.min(m.cond, 12); m.faults++; }
   if (f.low) a.low = { until: w.t + f.low[1] * 60, why: f.low[0] };
   if (f.snap && a.status === 'ok') begin(w, a, { kind: 'meltdown', label: 'Throwing things', room: s.room, score: 99, payload: {} });
   if (f.feud) for (let i = 0; i < f.feud; i++) { const [x, y] = shuffle(w, alive(w)); if (!y) break; for (const [m, n] of [[x, y], [y, x]]) { m.rel[n.id].aff = clamp(m.rel[n.id].aff - 28, -100, 100); m.rel[n.id].fam = Math.min(100, m.rel[n.id].fam + 10); } }

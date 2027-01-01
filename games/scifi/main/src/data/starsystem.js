@@ -2,8 +2,8 @@
 // Earth units, distances in AU (moons: thousands of km). Whatever can be derived (gravity,
 // period, temperature, Hill sphere...) is computed below, never typed in.
 // `air` is [gas, percent]; `inside` runs from the surface inwards.
-import { HEARTH, DUET } from './neighbours.js?v=e953a77607';
-import { FARTHER } from './farther.js?v=e953a77607';
+import { HEARTH, DUET } from './neighbours.js?v=6c415b09ab';
+import { FARTHER } from './farther.js?v=6c415b09ab';
 const M = (name, mass, radius, distance, note, o = {}) => ({ name, mass, radius, distance, note, group: 'major', albedo: 0.4, ...o });
 
 const THETA = {

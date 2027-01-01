@@ -1,13 +1,13 @@
 // Holidays. Every ten days or so somebody aboard has a day to keep, and asks what is to be done about
 // it. How it goes depends on whose day it is, who else is aboard, and what the commander says.
 // While it lasts it is the ship's party (see gatherings.js), with a name and a guest list.
-import { FESTIVALS, TEMPER, minds } from '../data/festivals.js?v=e953a77607';
-import { SPECIES } from '../data/species.js?v=e953a77607';
-import { ROOM, shut } from './map.js?v=e953a77607';
-import { SCALE } from '../data/ship.js?v=e953a77607';
-import { use, hurt } from './systems.js?v=e953a77607';
-import { recordViolation } from './security.js?v=e953a77607';
-import { clamp, chance, range, int, pick, weighted, log, show, think, remember, alive, byId, DAY } from './util.js?v=e953a77607';
+import { FESTIVALS, TEMPER, minds } from '../data/festivals.js?v=6c415b09ab';
+import { SPECIES } from '../data/species.js?v=6c415b09ab';
+import { ROOM, shut } from './map.js?v=6c415b09ab';
+import { SCALE } from '../data/ship.js?v=6c415b09ab';
+import { use, hurt } from './systems.js?v=6c415b09ab';
+import { recordViolation } from './security.js?v=6c415b09ab';
+import { clamp, chance, range, int, pick, weighted, log, show, think, remember, alive, byId, DAY } from './util.js?v=6c415b09ab';
 
 const HOUR = 60;
 export const festivalState = () => ({ festNext: 0, festPast: {} });

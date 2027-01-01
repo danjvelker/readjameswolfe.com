@@ -3,7 +3,7 @@
 // the wings stand off from that on walkways, at least two each, so that nobody can be cut off by one
 // bad day. Its plan is drawn by tools/wheel.js.
 // See data/ship.js for how a layout is written; the shape of each room comes from the plan.
-import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=e953a77607';
+import { centre, size, hatches, walks, letters, plan, bells, outside, outlines, furniture } from './ship-large-plan.js?v=6c415b09ab';
 
 // Where each wing's name is written, from the middle of the ship.
 const wings = [
@@ -86,6 +86,8 @@ const rooms = [
 });
 
 export default {
+  // Added in 0.3, and numbered after everything else, so that older voyages go on as they were.
+  more: { bridge: 'shieldpost 3 12, helmpost 3 8, jumpdeck 10 8, gunnery 10 12, watcher 1 0', reactor: 'burner 12 0', engine: 'trimmer 1 0', workshop: 'tooler 0 9 n', medbay: 'autodoc 9 20 n', hydroponics: 'sunlamp 6 8', comms: 'deepear 5 1', hangar: 'rail 14 45 n', water: 'sieve 3 0', common: 'organ 1 20 n' },
   id: 'large', name: 'The Harvest Home', ...size, hub: centre, walks, plan, outlines, hatches, outside, corridors: [], wings, areas, bells, rooms,
   about: 'A wheel with a star at the hub, and open space between the rings. A ring of rooms goes round the star, and the wings stand off from that on long walkways: two to live in, one each for command, craft, making things, engines, science and magic, and one for the cargo people, who asked to be left alone. There is more of everything, including things to go wrong.',
   scale: 1.7, reactor: 2560, solar: 330, craft: { shuttle: 4, miner: 3 },

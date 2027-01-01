@@ -1,7 +1,7 @@
 // Everything that is made aboard, where, and out of what. One table for the workshop, the kitchens
 // and the laboratories, so that every one of them can be run from the same kind of queue
 // (see sim/queue.js). What each thing is for is in `CHEMICALS` and `DISHES` here, and in data/materials.js.
-import { COMPONENTS } from './materials.js?v=e953a77607';
+import { COMPONENTS } from './materials.js?v=6c415b09ab';
 
 // Gases and elements that cannot be made aboard, and compounds that can. `short`: what is said when
 // there is none left, and what comes of it.
@@ -9,6 +9,13 @@ export const CHEMICALS = {
   argon: { name: 'Argon', raw: true, from: 'The ramscoops, and scoop flights to the great planets.', use: 'Welding, smelting and hull plate.', note: 'It does nothing at all, very reliably. Hot metal is kept under it so that the air cannot get in.', short: 'Welds are coming out brittle. There is no argon left to keep the air off them.' },
   lithium: { name: 'Lithium', raw: true, from: 'Ice and clay from the Clasp, and a trace in most ore.', use: 'Air salts.', note: 'The lightest metal there is. It floats, and then it catches fire.', short: null },
   xenon: { name: 'Xenon', raw: true, from: 'The great planets and the Magistrate’s moons, a little at a time. A few traders have some.', use: 'Logic cores.', note: 'A rare gas, in both senses. It is heavy, glows blue, and is the only thing that a logic core will sit still in.', short: null },
+  helium: { name: 'Helium', raw: true, from: 'The clouds of any great planet. Scoop flights to the nearest one bring some.', use: 'Cold magnets.', note: 'It will not freeze, whatever is done to it, so it is what other things are frozen in. Also, voices.', short: null },
+  helium3: { name: 'Helium-3', raw: true, from: 'Stars that have only just lit, and ones that never quite did. A little round the Herald.', use: 'A cleaner fire in the reactor.', note: 'Helium with a piece missing. It burns without leaving anything behind, which is more than can be said for most of us.', short: null },
+  neon: { name: 'Neon', raw: true, from: 'The great planets, a long way out from their stars.', use: 'Laser rods.', note: 'It does nothing until it is asked, and then it is a sign over a shop.', short: null },
+  boron: { name: 'Boron', raw: true, from: 'Worlds near a star that flares, and the beds of dried-up lakes. Not here.', use: 'Bell glass.', note: 'No star makes it. It is what is chipped off other things on the way past. Glass with this in it does not mind being hit.', short: null },
+  phosphorus: { name: 'Phosphorus', raw: true, from: 'Living worlds, and a little in comets.', use: 'Plant food: half as much again from one batch.', note: 'It is in every bone and every leaf, and glows when it is upset.', short: null },
+  sulphur: { name: 'Sulphur', raw: true, from: 'Yellow clouds, such as those of Widow’s Veil, and volcanoes.', use: 'Seals: half as many again from one batch.', note: 'It makes rubber behave. Everybody knows when it has been opened.', short: null },
+  chlorine: { name: 'Chlorine', raw: true, from: 'The salt of dry seas, as on Ossuary, and hot clouds.', use: 'Water tablets: half as many again from one batch.', note: 'Green, and not to be trusted. In very small amounts it is a swimming bath.', short: null },
   hydrogen: { name: 'Hydrogen', use: 'Stove gas and plant food.', note: 'Split out of water, with oxygen left over. It leaks through anything, including a promise.', short: null },
   lox: { name: 'Bottled oxygen', use: 'Every flight takes some. It is let into the air when the air runs thin.', note: 'Oxygen, cold enough to pour. It is pale blue, and nobody is to touch it again.', short: 'There is no bottled oxygen in store. Flights are coming home early, and there is nothing to fall back on if the air goes bad.' },
   nitrogen: { name: 'Nitrogen', use: 'Plant food and fire foam.', note: 'Four fifths of a breath, and the part that nobody thanks. It is drawn off the waste vats.', short: null },
@@ -44,17 +51,17 @@ export const STATIONS = {
 const P = (at, work, name, n, of, loop, x = {}) => ({ at, work, name, n, of, with: {}, rich: {}, by: {}, loop, lots: [10, 25, 50], ...x });
 const FINE = { fine: true, lots: [2, 4, 8] }, PART = { lots: [5, 10, 20] }, LOOPS = { wire: [7, 2], circuit: [6, 2], bearing: [6, 2], seal: [9, 2], plate: [4, 3], motor: [6, 3] };
 export const PRODUCTS = {
-  ...Object.fromEntries(Object.entries(COMPONENTS).map(([k, d]) => [k, P(d.nano ? 'nanofab' : 'workshop', 'make', d.name, d.n, d.of, LOOPS[k], { ...PART, skills: d.skills, with: k === 'plate' ? { argon: 1 } : {} })])),
-  parts: P('workshop', 'fabricate', 'Spare parts', 9, { waste: 5 }, [40, 1], { lots: [20, 50, 100], slots: 2, vital: true }),
+  ...Object.fromEntries(Object.entries(COMPONENTS).map(([k, d]) => [k, P(d.nano ? 'nanofab' : 'workshop', 'make', d.name, d.n, d.of, LOOPS[k], { ...PART, skills: d.skills, with: k === 'plate' ? { argon: 1 } : {}, rich: { bearing: { nickel: 0.5 }, seal: { sulphur: 0.5 } }[k] || {} })])),
+  parts: P('workshop', 'fabricate', 'Spare parts', 9, { waste: 5 }, [40, 1], { lots: [20, 50, 100], slots: 2, vital: true, rich: { aluminium: 0.5 } }),
   // chemistry
   hydrogen: P('chem', 'synth', CHEMICALS.hydrogen.name, 8, { water: 7 }, [12, 1], { by: { lox: 2 } }),
   lox: P('chem', 'synth', CHEMICALS.lox.name, 8, { water: 8 }, [8, 2], { by: { hydrogen: 3 } }),
   nitrogen: P('chem', 'synth', CHEMICALS.nitrogen.name, 8, { waste: 6 }, [8, 1]),
   gas: P('chem', 'synth', CHEMICALS.gas.name, 9, { hydrogen: 5, waste: 3 }, [9, 1]),
   salt: P('chem', 'synth', CHEMICALS.salt.name, 9, { water: 5 }, [12, 1]),
-  tablet: P('chem', 'synth', CHEMICALS.tablet.name, 8, { salt: 4 }, [12, 2], { vital: true }),
+  tablet: P('chem', 'synth', CHEMICALS.tablet.name, 8, { salt: 4 }, [12, 2], { vital: true, rich: { chlorine: 0.5 } }),
   scrub: P('chem', 'synth', CHEMICALS.scrub.name, 9, { lithium: 2, water: 4 }, [12, 2], { vital: true }),
-  feed: P('chem', 'synth', CHEMICALS.feed.name, 9, { nitrogen: 5, hydrogen: 2 }, [14, 2]),
+  feed: P('chem', 'synth', CHEMICALS.feed.name, 9, { nitrogen: 5, hydrogen: 2 }, [14, 2], { rich: { phosphorus: 0.5 } }),
   foam: P('chem', 'synth', CHEMICALS.foam.name, 6, { nitrogen: 3, salt: 1 }, [9, 3]),
   // biology
   nutri: P('bio', 'vat', 'Nutrient paste', 12, { water: 5 }, [25, 1], { with: { feed: 1 } }),
@@ -66,6 +73,12 @@ export const PRODUCTS = {
   muscle: P('bio', 'vat', 'Muscle gel', 2, { nutri: 5, salt: 2, lithium: 1 }, null, { ...FINE, note: 'Grown in the vats, and set with lithium. It pulls when it is told to, and twitches when it is not.' }),
   cell: P('chem', 'synth', 'Power cells', 0.8, { lithium: 4, copper: 3, seal: 1 }, null, { ...FINE, rich: { platinum: 0.5 }, note: 'Four days of work in a box that can be lifted with one hand. Do not drop the box.' }),
   logic: P('nanofab', 'make', 'Logic cores', 0.7, { circuit: 3, silicon: 3, rare: 1, xenon: 1 }, null, { ...FINE, rich: { diamond: 0.5 }, skills: ['Nanofabrication', 'Electronics'], note: 'As much thinking as a cat does, in a cube. It takes three to make somebody.' }),
+  // for the larger improvements (data/improvements.js), and for the stations on the bridge. Nothing that keeps the ship going needs one.
+  magnet: P('nanofab', 'make', 'Cold magnets', 1.6, { rare: 2, copper: 3, helium: 4 }, null, { ...FINE, skills: ['Nanofabrication', 'Electrical Engineering', 'Physics'], note: 'A ring of wire, kept so cold that it forgets to stop. It holds very hot things without touching them.' }),
+  alloy: P('workshop', 'make', 'Hot alloy', 2, { nickel: 5, titanium: 1, tungsten: 2 }, null, { ...FINE, with: { argon: 1 }, skills: ['Metallurgy', 'Welding', 'Fabrication'], note: 'For the places where anything else would run down the wall.' }),
+  glass: P('workshop', 'make', 'Bell glass', 2, { silicon: 4, aluminium: 3, boron: 2 }, null, { ...FINE, skills: ['Fabrication', 'Chemical Engineering', 'Machining'], note: 'Clear, thick, and very hard to offend. It rings when it is hit, and that is all that it does.' }),
+  lens: P('nanofab', 'make', 'Laser rods', 1.3, { aluminium: 4, rare: 1, neon: 3 }, null, { ...FINE, rich: { diamond: 0.4 }, skills: ['Nanofabrication', 'Electronics', 'Physics'], note: 'A red stick of something very like ruby, with a light at one end and a worse one at the other.' }),
+  pin: P('chem', 'synth', 'Heat pins', 1.5, { uranium: 3, nickel: 2, carbon: 3 }, null, { ...FINE, note: 'Warm to the hand, for about ninety years. Nobody is to keep one in bed.' }),
   // for the hangar: made to order, and thrown at a planet
   probe: P('workshop', 'make', 'Scout probes', 1.1, { wire: 2, seal: 1, parts: 3 }, null, { ...FINE, lots: [1, 2, 4], level: 1, skills: ['Robotics', 'Electronics', 'Mechanical Engineering'], note: 'A camera, a lamp and a long wire, in a tin. It sees what is lying about on top, and what is likely to bite.' }),
   probe2: P('workshop', 'make', 'Survey probes', 1.1, { circuit: 1, motor: 1, seal: 1 }, null, { ...FINE, lots: [1, 2, 4], level: 2, skills: ['Robotics', 'Electronics', 'Mechanical Engineering'], note: 'It has legs, and a drill, and patience. It finds the good seams, a long way down.' }),

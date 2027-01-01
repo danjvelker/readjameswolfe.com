@@ -7,20 +7,21 @@
 // scout goes down one of them at a time, and no further than the second. The better the probe, the deeper.
 //   w.survey = { site: { t, depth: 1 to 4, deposits: [{ id, res, n, of, moon, lat, lon, fine }] } }   w.mark = { site: deposit id }
 //   w.probes = [{ id, site, kind, t, until }]   w.signals = [{ id, kind, site, t, until }]
-import { STAR_SYSTEM, placeById, placesIn, systemOf, codeOf } from '../data/starsystem.js?v=e953a77607';
-import { SIGNALS, ARRIVALS, LOADS, FOUND_IN, PRIZES, SECRETS, DOWN, FAR_PRIZES } from '../data/signals.js?v=e953a77607';
-import { TRIPS, ENCOUNTERS } from '../data/missions.js?v=e953a77607';
-import { PRODUCTS } from '../data/products.js?v=e953a77607';
-import { barred } from './map.js?v=e953a77607';
-import { note, finish } from './jobs.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { SCALE } from '../data/ship.js?v=e953a77607';
-import { placeName } from './missions.js?v=e953a77607';
-import { surveyed } from './quests.js?v=e953a77607';
-import { shipAU, holding } from './orbit.js?v=e953a77607';
-import { add } from './systems.js?v=e953a77607';
-import { notice, expose } from './phenomena.js?v=e953a77607';
-import { alive, chance, clamp, int, log, pick, range, shuffle, DAY } from './util.js?v=e953a77607';
+import { STAR_SYSTEM, placeById, placesIn, systemOf, codeOf } from '../data/starsystem.js?v=6c415b09ab';
+import { SIGNALS, ARRIVALS, LOADS, FOUND_IN, PRIZES, SECRETS, DOWN, FAR_PRIZES } from '../data/signals.js?v=6c415b09ab';
+import { TRIPS, ENCOUNTERS } from '../data/missions.js?v=6c415b09ab';
+import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
+import { barred } from './map.js?v=6c415b09ab';
+import { note, finish } from './jobs.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { SCALE } from '../data/ship.js?v=6c415b09ab';
+import { placeName } from './missions.js?v=6c415b09ab';
+import { surveyed } from './quests.js?v=6c415b09ab';
+import { shipAU, holding } from './orbit.js?v=6c415b09ab';
+import { stir, ears } from './foe.js?v=6c415b09ab';
+import { add } from './systems.js?v=6c415b09ab';
+import { notice, expose } from './phenomena.js?v=6c415b09ab';
+import { alive, chance, clamp, int, log, pick, range, shuffle, DAY } from './util.js?v=6c415b09ab';
 
 const HOUR = 60, STALE = 8 * DAY, MOST = 2;
 export const knownAtFirst = (sys = STAR_SYSTEM) => [...new Set([sys.star.id, ...Object.values(sys.staples).map((id) => TRIPS.find((t) => t.id === id).site)])];
@@ -64,7 +65,7 @@ export function probeWhy(w, site, kind = null) {
   return depthAt(w, site) >= LAYERS.length ? 'Everything there is known. In a week or so there may be something new.' : `${depthAt(w, site) + 1 > levelOf(use) + 1 ? 'A stronger probe is needed to see any deeper.' : 'A probe has been there lately.'}`;
 }
 export function sendProbe(w, site, kind = null) {
-  if (!placeById(site) || (kind && !PROBES.includes(kind)) || probeWhy(w, site, kind)) return false; kind ||= bestProbe(w, site); w.res[kind] -= 1; const until = w.t + probeHours(w, site) * HOUR; w.probes.push({ id: w.nextId++, site, kind, t: w.t, until, from: w.orbit.at }); note(w, 'probe', w.probes.at(-1).id, { site, item: kind });
+  if (!placeById(site) || (kind && !PROBES.includes(kind)) || probeWhy(w, site, kind)) return false; kind ||= bestProbe(w, site); w.res[kind] -= 1; stir(w, 4); const until = w.t + probeHours(w, site) * HOUR; w.probes.push({ id: w.nextId++, site, kind, t: w.t, until, from: w.orbit.at }); note(w, 'probe', w.probes.at(-1).id, { site, item: kind });
   log(w, 'space', `A ${RES_NAMES[kind].replace(/s$/, '')} has left for ${placeName(site)}.`, { room: 'hangar', sev: 1, why: `It should be there in ${probeHours(w, site)} hours. It does not mind being thrown.` }); return true;
 }
 function deposits(w, site, n) {
@@ -117,5 +118,5 @@ export function probesStep(w) {
     if (was < 4 && now >= 4) reward(w, p.site, pick(w, SECRETS.filter((x) => x.where.includes(sortOf(placeById(p.site)))))); surveyed(w, p.site);
   }
   w.signals = w.signals.filter((s) => w.t < s.until || w.probes.some((p) => p.site === s.site));
-  if (w.t >= w.signalNext) { w.signalNext = w.t + range(w, 1.4, 2.8) * DAY; if (w.signals.length < MOST && !w.jump) appear(w); }
+  if (w.t >= w.signalNext) { w.signalNext = w.t + range(w, 1.4, 2.8) * DAY; if (w.signals.length < MOST && !w.jump && ears(w).on) appear(w); }
 }

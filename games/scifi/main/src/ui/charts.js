@@ -1,19 +1,20 @@
 // Graphs and charts for nerds. Every chart is a string of HTML: the lines are an SVG that
 // stretches, and the words are ordinary text laid over it, so they stay sharp at any width.
 // Moving over a chart reads it off (see `readout`), and every one has a table underneath.
-import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=e953a77607';
-import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=e953a77607';
-import { cap, clock, dayOf, DAY } from '../sim/util.js?v=e953a77607';
-import { SCALE } from '../data/ship.js?v=e953a77607';
-import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=e953a77607';
-import { COMPONENTS, METALS } from '../data/materials.js?v=e953a77607';
-import { placeOf, loopOf, below } from '../sim/queue.js?v=e953a77607';
-import { ROOM } from '../sim/map.js?v=e953a77607';
-import { cmd } from './tradepage.js?v=e953a77607';
-import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=e953a77607';
-import { esc, link, maybe, tip } from './tips.js?v=e953a77607';
-import { icon, mark, hasIcon } from './icons.js?v=e953a77607';
-import { myPage } from './mygraph.js?v=e953a77607';
+import { wantedBy } from './stationpage.js?v=6c415b09ab';
+import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=6c415b09ab';
+import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=6c415b09ab';
+import { cap, clock, dayOf, DAY } from '../sim/util.js?v=6c415b09ab';
+import { SCALE } from '../data/ship.js?v=6c415b09ab';
+import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=6c415b09ab';
+import { COMPONENTS, METALS } from '../data/materials.js?v=6c415b09ab';
+import { placeOf, loopOf, below } from '../sim/queue.js?v=6c415b09ab';
+import { ROOM } from '../sim/map.js?v=6c415b09ab';
+import { cmd } from './tradepage.js?v=6c415b09ab';
+import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=6c415b09ab';
+import { esc, link, maybe, tip } from './tips.js?v=6c415b09ab';
+import { icon, mark, hasIcon } from './icons.js?v=6c415b09ab';
+import { myPage } from './mygraph.js?v=6c415b09ab';
 
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 
@@ -136,10 +137,10 @@ function storePage(w, k, days) {
   <div class="cols"><div><h3>Coming in, each day</h3>${bars(ins, r.in)}</div><div><h3>Going out, each day</h3>${bars(outs, -r.out)}</div></div>
   ${r.flown.length ? `<p class="sub">Flights in the last day: ${r.flown.map((x) => `${x.why.toLowerCase()} ${signed(x.v)}`).join(', ')}.</p>` : ''}
   <h3>At work on it now</h3>${busy.length ? busy.map((b) => `<div class="row"><div>${esc(b.label)}</div><span>${b.n} ${b.who.length === b.n ? (b.n === 1 ? 'person' : 'people') : 'at it'}</span></div>`).join('') : '<p class="sub">Nobody, at the moment.</p>'}
-  ${table(['When', 'In store', 'In', 'Out'], thin(past(w, days), 40).reverse().map((h) => { const s = sums.find((x) => x.t === h.t); return [when(h.t), fmt(level(h, k, w)), s ? fmt(s.up) : '', s ? fmt(s.down) : '']; }))}`;
+  ${table(['When', 'In store', 'In', 'Out'], thin(past(w, days), 40).reverse().map((h) => { const s = sums.find((x) => x.t === h.t); return [when(h.t), fmt(level(h, k, w)), s ? fmt(s.up) : '', s ? fmt(s.down) : '']; }))}${wantedBy(w, k)}`;
 }
 // Things that are not made in a room with a list, and where to look instead.
-const MADE = { crops: ['hydroponics', 'Grown in the trays.'], greens: ['hydroponics', 'Grown in the trays that are set aside for vegetables.'], fuel: ['hangar', 'Brought in by scoop flights, with a trickle from the ramscoops.'], ore: ['hangar', 'Brought in by the mining rigs.'], argon: ['hangar', 'Brought in by scoop flights, and caught by the ramscoops.'], lithium: ['hangar', 'Brought in from the Clasp, with a trace from most ore.'], xenon: ['hangar', 'Brought in by a few of the longer scoop flights. Now and then a trader has some.'], platinum: ['hangar', 'Brought home from the strange systems, a long way out. There is none nearer.'], diamond: ['hangar', 'Brought home from the strange systems, a long way out. There is none nearer.'], water: ['hangar', 'Cleaned by the purifiers, and topped up with ice from the rigs.'], ...Object.fromEntries(['iron', 'copper', 'silicon', 'titanium', 'rare', 'silver'].map((k) => [k, ['hangar', 'Smelted from ore as soon as it arrives. More ore means more of this.']])) };
+const MADE = { crops: ['hydroponics', 'Grown in the trays.'], greens: ['hydroponics', 'Grown in the trays that are set aside for vegetables.'], fuel: ['hangar', 'Brought in by scoop flights, with a trickle from the ramscoops.'], ore: ['hangar', 'Brought in by the mining rigs.'], argon: ['hangar', 'Brought in by scoop flights, and caught by the ramscoops.'], lithium: ['hangar', 'Brought in from the Clasp, with a trace from most ore.'], xenon: ['hangar', 'Brought in by a few of the longer scoop flights. Now and then a trader has some.'], platinum: ['hangar', 'Brought home from the strange systems, a long way out. There is none nearer.'], diamond: ['hangar', 'Brought home from the strange systems, a long way out. There is none nearer.'], water: ['hangar', 'Cleaned by the purifiers, and topped up with ice from the rigs.'], ...Object.fromEntries(Object.entries({ nickel: METALS, aluminium: METALS, tungsten: METALS, uranium: METALS, helium: CHEMICALS, helium3: CHEMICALS, neon: CHEMICALS, boron: CHEMICALS, phosphorus: CHEMICALS, sulphur: CHEMICALS, chlorine: CHEMICALS }).map(([k, l]) => [k, ['hangar', l[k].from]])), ...Object.fromEntries(['iron', 'copper', 'silicon', 'titanium', 'rare', 'silver'].map((k) => [k, ['hangar', 'Smelted from ore as soon as it arrives. More ore means more of this.']])) };
 // The room whose tasks decide how much of something there is.
 const roomOf = (k) => { const r = PRODUCTS[k] ? (PRODUCTS[k].fine ? null : placeOf(k)) : MADE[k]?.[0]; return r && hasBalance(r) ? r : null; };
 function storePlot(w, k, days, id = 'main') {

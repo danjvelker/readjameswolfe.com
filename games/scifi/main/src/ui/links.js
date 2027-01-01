@@ -1,11 +1,11 @@
 // The way from a thing that is wanted to the place where something can be done about it. Wherever a page says
 // that parts are short, the word goes to the room that makes them, with parts already chosen.
-import { PRODUCTS } from '../data/products.js?v=e953a77607';
-import { METALS, RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { ROOM, shut, barred } from '../sim/map.js?v=e953a77607';
-import { able, placeOf } from '../sim/queue.js?v=e953a77607';
-import { keyTo } from '../sim/restore.js?v=e953a77607';
-import { esc } from './tips.js?v=e953a77607';
+import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
+import { METALS, RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { ROOM, shut, barred } from '../sim/map.js?v=6c415b09ab';
+import { able, placeOf } from '../sim/queue.js?v=6c415b09ab';
+import { keyTo } from '../sim/restore.js?v=6c415b09ab';
+import { esc } from './tips.js?v=6c415b09ab';
 
 const FROM = { fuel: 'hangar', water: 'hangar', ore: 'hangar', argon: 'hangar', lithium: 'hangar', xenon: 'hangar', hydrogen: 'hangar', crops: 'hydroponics', greens: 'hydroponics', oxygen: 'water', carbon: 'waste' };
 // { go: what the link does, text: what it says }. Nothing leads to a room that is still shut.

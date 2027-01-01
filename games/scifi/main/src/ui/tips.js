@@ -1,26 +1,27 @@
 // Words that explain themselves when tapped. `tip` marks a word; `tipFor` finds what to say.
-import { GLOSSARY, PRESSURE } from '../data/glossary.js?v=e953a77607';
-import { SKILL_ATTRIBUTE } from '../data/skills.js?v=e953a77607';
-import { OCCUPATIONS, DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
-import { ROOMS } from '../data/ship.js?v=e953a77607';
-import { SPECIES } from '../data/species.js?v=e953a77607';
-import { PRIORITY_NOTES, RESOURCE_FOCUS } from '../data/policies.js?v=e953a77607';
-import { POWER_GROUPS } from '../data/ship.js?v=e953a77607';
-import { WORK } from '../data/work.js?v=e953a77607';
-import { WING } from '../data/wings.js?v=e953a77607';
-import { STAR_SYSTEM, placeById, placesIn } from '../data/starsystem.js?v=e953a77607';
-import { status as flightStatus, craftData } from '../sim/missions.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS } from '../sim/map.js?v=e953a77607';
-import { equipName } from '../sim/systems.js?v=e953a77607';
-import { machineNote } from './machines.js?v=e953a77607';
-import { alive, lower, cap } from '../sim/util.js?v=e953a77607';
-import { stage } from '../sim/wings.js?v=e953a77607';
-import { isOut } from '../sim/outside.js?v=e953a77607';
-import { MACHINE_DOES, MATTERS, MATTER_WORDS, CORE_DOES } from '../data/compendium.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { capacityOf } from '../sim/capacity.js?v=e953a77607';
-import { coreStatus } from '../sim/status.js?v=e953a77607';
-import { holding } from '../sim/reactor.js?v=e953a77607';
+import { GLOSSARY, PRESSURE } from '../data/glossary.js?v=6c415b09ab';
+import { SKILL_ATTRIBUTE } from '../data/skills.js?v=6c415b09ab';
+import { OCCUPATIONS, DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
+import { ROOMS } from '../data/ship.js?v=6c415b09ab';
+import { SPECIES } from '../data/species.js?v=6c415b09ab';
+import { PRIORITY_NOTES, RESOURCE_FOCUS } from '../data/policies.js?v=6c415b09ab';
+import { POWER_GROUPS } from '../data/ship.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { WING } from '../data/wings.js?v=6c415b09ab';
+import { STAR_SYSTEM, placeById, placesIn } from '../data/starsystem.js?v=6c415b09ab';
+import { status as flightStatus, craftData } from '../sim/missions.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS } from '../sim/map.js?v=6c415b09ab';
+import { equipName } from '../sim/systems.js?v=6c415b09ab';
+import { wantsOf } from '../sim/restore.js?v=6c415b09ab';
+import { machineNote } from './machines.js?v=6c415b09ab';
+import { alive, lower, cap } from '../sim/util.js?v=6c415b09ab';
+import { stage } from '../sim/wings.js?v=6c415b09ab';
+import { isOut } from '../sim/outside.js?v=6c415b09ab';
+import { MACHINE_DOES, MATTERS, MATTER_WORDS, CORE_DOES } from '../data/compendium.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { capacityOf } from '../sim/capacity.js?v=6c415b09ab';
+import { coreStatus } from '../sim/status.js?v=6c415b09ab';
+import { holding } from '../sim/reactor.js?v=6c415b09ab';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const tip = (key, text = key.slice(key.indexOf(':') + 1)) => `<span class="tip" role="button" tabindex="0" data-t="${esc(key)}">${esc(text)}</span>`;
@@ -60,7 +61,7 @@ export function tipFor(w, key) { // { title, kind, text, go?: [action, label] }
   if (k === 'stage') { const s = WING[v].stages[stage(w, v)]; return { title: s.name, kind: WING[v].name, text: s.note }; }
   if (k === 'pressure') return { title: v, kind: KIND.pressure, text: PRESSURE[v] || 'The same work, over and over. Moving them to another department for a while helps.' };
   if (k === 'prio') { const [a, b] = v.split('-'); return { title: { dept: DEPARTMENTS[b]?.name, res: RESOURCE_FOCUS[b], power: POWER_GROUPS[b] }[a], kind: PRIO[a], text: PRIORITY_NOTES[a][b] }; }
-  if (k === 'equip') { const s = EQUIP_SPOTS[+v], c = capacityOf(w, s.type); return { title: equipName(w, +v), kind: MATTER_WORDS[MATTERS[s.type] || 1], text: `${machineNote(s.type, +v)}${c && c.all > 1 ? ` ${c.n} of ${c.all} are running, and ${lower(c.what)} is at ${c.level}%.` : ''}` }; }
+  if (k === 'equip') { const s = EQUIP_SPOTS[+v], c = capacityOf(w, s.type); return { title: equipName(w, +v), kind: MATTER_WORDS[MATTERS[s.type] || 1], text: `${machineNote(s.type, +v)}${w.equip[+v].off ? ` Inoperable. ${wantsOf(w, +v)}` : c && c.all > 1 ? ` ${c.n} of ${c.all} are running, and ${lower(c.what)} is at ${c.level}%.` : ''}` }; }
   if (k === 'machine') { const c = capacityOf(w, v); return { title: EQUIPMENT[v].name, kind: MATTER_WORDS[MATTERS[v] || 1], text: `${MACHINE_DOES[v] || 'It has a job, and does it.'}${c ? ` ${c.all > 1 ? `${c.n} of ${c.all} are running, and ${lower(c.what)} is at ${c.level}%.` : `${c.what} is at ${c.level}%.`}` : ''}` }; }
   if (k === 'core') { const c = coreStatus(w).find((x) => x.id === v); if (!c) return null; return { title: c.name, kind: c.vital ? MATTER_WORDS[3] : 'Core system', text: `${CORE_DOES[v]}${v === 'reactor' ? ` ${holding(w).map((x) => x.text).join(' ')}` : ''}` }; }
   if (!GLOSSARY[key]) return null;

@@ -1,22 +1,23 @@
 // The Quests page: what is under way, what has been offered, and what has come of the rest.
 // HTML only; everything it shows is worked out in sim/quests.js.
-import { QUEST_KINDS, BOONS } from '../data/quests.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { ROOM } from '../sim/map.js?v=e953a77607';
-import { COMPONENTS } from '../data/materials.js?v=e953a77607';
-import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, UNTIL, MOST } from '../sim/quests.js?v=e953a77607';
-import { status, chartName } from '../sim/missions.js?v=e953a77607';
-import { cap, clock, dayOf } from '../sim/util.js?v=e953a77607';
-import { tabbed } from './tabs.js?v=e953a77607';
-import { building, canBegin, wholeDone } from '../sim/androids.js?v=e953a77607';
-import { esc, tip, link } from './tips.js?v=e953a77607';
-import { tripBox, chip } from './spacepage.js?v=e953a77607';
-import { STAR_SYSTEM, SYSTEMS, systemOf, placesIn, lightYears } from '../data/starsystem.js?v=e953a77607';
-import { scanPart } from '../sim/scans.js?v=e953a77607';
-import { starCalled } from './names.js?v=e953a77607';
-import { isKnown } from '../sim/probes.js?v=e953a77607';
-import { mark } from './icons.js?v=e953a77607';
-import { faceURL } from './sprites.js?v=e953a77607';
+import { QUEST_KINDS, BOONS } from '../data/quests.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { RARITIES } from '../data/ranks.js?v=6c415b09ab';
+import { ROOM } from '../sim/map.js?v=6c415b09ab';
+import { COMPONENTS } from '../data/materials.js?v=6c415b09ab';
+import { underway, offers, finished, waiting, dataOf, stepOf, need, choices, owed, load, price, resName, words, giver, isUrgent, isStory, byItself, canDrop, STORIES, room, flightOut, chartOf, HOLDS, UNTIL, MOST } from '../sim/quests.js?v=6c415b09ab';
+import { status, chartName } from '../sim/missions.js?v=6c415b09ab';
+import { cap, clock, dayOf } from '../sim/util.js?v=6c415b09ab';
+import { tabbed } from './tabs.js?v=6c415b09ab';
+import { building, canBegin, wholeDone } from '../sim/androids.js?v=6c415b09ab';
+import { esc, tip, link } from './tips.js?v=6c415b09ab';
+import { tripBox, chip } from './spacepage.js?v=6c415b09ab';
+import { STAR_SYSTEM, SYSTEMS, systemOf, placesIn, lightYears } from '../data/starsystem.js?v=6c415b09ab';
+import { scanPart } from '../sim/scans.js?v=6c415b09ab';
+import { starCalled } from './names.js?v=6c415b09ab';
+import { isKnown } from '../sim/probes.js?v=6c415b09ab';
+import { mark } from './icons.js?v=6c415b09ab';
+import { faceURL } from './sprites.js?v=6c415b09ab';
 
 export const chances = (p) => (p >= 1 ? 'Certain to work' : p >= 0.8 ? 'Very likely to work' : p >= 0.62 ? 'Likely to work' : p >= 0.42 ? 'Could go either way' : 'A long shot');
 const ship = (html) => html.replace(/\*([^*]+)\*/g, '<i>$1</i>'); // the names of ships
@@ -24,6 +25,7 @@ const prose = (w, q, s) => ship(link(w, words(w, q, s)));
 const list = (o) => Object.entries(o).map(([k, n]) => `${Math.round(n)} ${resName(k)}`).join(', ');
 const left = (w, t) => { const h = Math.max(0, Math.round((t - w.t) / 60)); return h < 36 ? `${h} ${h === 1 ? 'hour' : 'hours'}` : `${Math.round(h / 24)} days`; };
 const kindOf = (q) => QUEST_KINDS[dataOf(q).kind], cmd = (q, act, more = {}) => `data-a='cmd:quest:${JSON.stringify({ id: q.id, act, ...more })}'`;
+const rank = (q) => { const g = dataOf(q).guest; return g ? `<span class="rank" style="--c:${RARITIES[g.rarity].color}">${tip('term:Rarity', `${RARITIES[g.rarity].name} ${OCCUPATIONS[g.occ].name.toLowerCase()}`)}</span>` : ''; };
 const from = (w, q) => { const c = giver(w, q); return c ? c.name : ship(esc(dataOf(q).from)); };
 const meter = (k, colour = 'var(--teal)') => `<i class="meter" style="--v:${Math.max(0, Math.min(100, k * 100)).toFixed(0)};--c:${colour}"></i>`;
 
@@ -47,7 +49,7 @@ export const pressing = (w) => underway(w).filter((q) => isUrgent(q) && asks(w, 
 const soon = (w, q) => (q.until && q.until - w.t < 2 * 1440);
 function row(w, q) {
   const d = dataOf(q), s = stepOf(q), hot = isUrgent(q) ? ' red' : asks(w, q) ? '' : ' quiet';
-  if (q.state === 'offered') return `<button class="row matter-row quest" data-k="q${q.id}" data-a="quest:${q.id}"><div><b>${ship(esc(d.title))}</b>${q.seen ? '' : ' <span class="new">New</span>'}<em>${kindOf(q)}, from ${from(w, q)}. ${ship(esc(d.reward))}</em></div></button>`;
+  if (q.state === 'offered') return `<button class="row matter-row quest" data-k="q${q.id}" data-a="quest:${q.id}"><div><b>${ship(esc(d.title))}</b>${q.seen ? '' : ' <span class="new">New</span>'}<em>${d.guest ? `<span class="rank" style="--c:${RARITIES[d.guest.rarity].color}">${RARITIES[d.guest.rarity].name}</span> ` : ''}${kindOf(q)}, from ${from(w, q)}. ${ship(esc(d.reward))}</em></div></button>`;
   const [k, text] = along(w, q);
   return `<button class="row matter-row quest${hot}" data-k="q${q.id}" data-a="quest:${q.id}"><div><b>${ship(esc(d.title))}</b><em>${ship(esc(s.name))}. ${esc(text)}.</em>${k == null ? '' : meter(k, isUrgent(q) ? 'var(--coral)' : undefined)}</div>${q.until ? `<span class="${soon(w, q) ? 'warn' : ''}">${left(w, q.until)}</span>` : ''}</button>`;
 }
@@ -81,7 +83,7 @@ const outcome = (q) => (q.end === 'dropped' ? 'Given up' : q.end === 'late' ? 'R
 
 function page(w, q, dropping) {
   const d = dataOf(q), who = giver(w, q), back = '<div class="crumbs"><button data-a="quest:">All quests</button></div>';
-  const top = `${back}<h1>${ship(esc(d.title))}</h1><p class="sub">${kindOf(q)}, from ${from(w, q)}${q.state === 'on' ? `. Begun on day ${dayOf(q.t)}` : ''}${q.state === 'on' && q.until ? `. <span class="${soon(w, q) || isUrgent(q) ? 'warn' : ''}">${left(w, q.until)} left, until ${clock(q.until - q.until % 2)} on day ${dayOf(q.until)}</span>` : ''}</p>`;
+  const top = `${back}<h1>${ship(esc(d.title))}</h1>${rank(q)}<p class="sub">${kindOf(q)}, from ${from(w, q)}${q.state === 'on' ? `. Begun on day ${dayOf(q.t)}` : ''}${q.state === 'on' && q.until ? `. <span class="${soon(w, q) || isUrgent(q) ? 'warn' : ''}">${left(w, q.until)} left, until ${clock(q.until - q.until % 2)} on day ${dayOf(q.until)}</span>` : ''}</p>`;
   const about = `${who && who.status !== 'dead' ? `<button class="row live" data-a="crew:${who.id}"><img class="face" width="12" height="16" alt="" src="${faceURL(who)}"><div>${esc(who.name)}<em>${esc(OCCUPATIONS[who.occ].name)}</em></div></button>` : ''}<p class="quote">${prose(w, q, d.text)}</p>`;
   const terms = `<div class="facts"><div><span>What it may bring</span><span>${ship(esc(d.reward))}</span></div>${d.stakes ? `<div><span>If it is not done</span><span class="warn">${esc(d.stakes)}</span></div>` : ''}<div><span>How long</span><span>${esc(d.takes)}${d.days ? ` ${d.days} days allowed.` : ' No time limit.'}</span></div></div>`;
   if (q.state === 'offered') return `${top}${about}${terms}<h3>First</h3><p><b>${ship(esc(stepOf(q).name))}.</b> ${prose(w, q, stepOf(q).say)}</p>

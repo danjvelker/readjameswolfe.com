@@ -26,6 +26,7 @@ export const WORK = {
   pharma: W('Synthesising medicine', 'medical', ['Pharmacology', 'Chemistry'], 55, { room: 'medlab', focus: 'medical' }),
   culture: W('Studying an illness', 'medical', ['Microbiology', 'Xenomedicine', 'Pharmacology'], 55, { room: 'medlab' }),
   watch: W('Standing bridge watch', 'command', ['Starship Command', 'Sensor Operation', 'Astrogation'], 60, { room: 'bridge' }),
+  station: W('At a station', 'command', ['Starship Command', 'Astrogation', 'Sensor Operation'], 45, { room: 'bridge' }),
   listen: W('Listening to deep space', 'command', ['Sensor Operation', 'Linguistics'], 60, { room: 'comms' }),
   coordinate: W('Coordinating departments', 'command', ['Management', 'Logistics'], 50, { room: 'ops' }),
   research: W('Running experiments', 'science', ['Inorganic Chemistry', 'Physics', 'Anomaly Analysis', 'Astrophysics'], 60, { room: 'genlab' }),

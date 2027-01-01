@@ -1,14 +1,14 @@
 // Everything that the commander has asked for, in one list: see sim/jobs.js. The small button at the top of
 // the screen says how many are done; this is what it opens. HTML only; no state lives here.
-import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=e953a77607';
-import { tallyOf, openJobs } from '../sim/jobs.js?v=e953a77607';
-import { canCallOff } from '../sim/commands.js?v=e953a77607';
-import { clock, dayOf } from '../sim/util.js?v=e953a77607';
-import { esc, tip } from './tips.js?v=e953a77607';
-import { linked } from './links.js?v=e953a77607';
-import { icon, mark } from './icons.js?v=e953a77607';
-import { faceURL } from './sprites.js?v=e953a77607';
-import { cmd } from './tradepage.js?v=e953a77607';
+import { jobList, jobTitle, jobState, away } from '../sim/jobstate.js?v=6c415b09ab';
+import { tallyOf, openJobs } from '../sim/jobs.js?v=6c415b09ab';
+import { canCallOff } from '../sim/commands.js?v=6c415b09ab';
+import { clock, dayOf } from '../sim/util.js?v=6c415b09ab';
+import { esc, tip } from './tips.js?v=6c415b09ab';
+import { linked } from './links.js?v=6c415b09ab';
+import { icon, mark } from './icons.js?v=6c415b09ab';
+import { faceURL } from './sprites.js?v=6c415b09ab';
+import { cmd } from './tradepage.js?v=6c415b09ab';
 
 const PIC = (j) => (j.item && j.kind !== 'gear' ? icon(j.item) : j.kind === 'gear' ? icon('gear') : mark({ attend: j.sort === 'fix' ? 'wrench' : 'eye', flight: 'nav-ship', orbit: 'orbit', jump: 'ship', restore: 'pin', trace: 'signal', dig: 'spade' }[j.kind] || 'once'));
 export const taskButton = (w) => { const t = tallyOf(w); return `${mark(t.all && t.done === t.all ? 'tick' : 'list')}${t.all ? `<b>${t.done}/${t.all}</b>` : ''}`; };

@@ -78,6 +78,8 @@ const rooms = [
 ];
 
 export default {
+  // Added in 0.3, and numbered after everything else, so that older voyages go on as they were.
+  more: { bridge: 'shieldpost 1 7, helmpost 4 7, jumpdeck 9 7, gunnery 12 7, watcher 8 0', reactor: 'burner 3 10 n', engine: 'trimmer 9 0', workshop: 'tooler 3 0', medbay: 'autodoc 8 0', hydroponics: 'sunlamp 3 0', comms: 'deepear 0 0', hangar: 'rail 1 20 n', water: 'sieve 1 1', common: 'organ 2 1' },
   id: 'lantern', name: 'The Cold Lantern', size: 'Derelict', w: 112, h: 110, hub, ring, hatches: [{ x: 83, y: 103, dx: 0, dy: 1 }], outside, corridors, wings, areas, bells, rooms, sealed,
   about: 'A station that somebody left the lights off in. Nine people, a sick reactor, one shuttle that flies, and ten doors that do not open. Begin with almost nothing, and take it back a room at a time.',
   reactor: 830, solar: 150, craft: { shuttle: 3, miner: 0 }, restore: true, paint: '#4a5568', rim: '#8ea4b8',

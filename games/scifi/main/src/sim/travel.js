@@ -5,19 +5,21 @@
 // the ship goes. If the reactor falters the count is held, and goes on from where it was.
 //   w.spool = { to, t, need, done, why } while it gets ready: how many hours, how many are done, and what it is held up by
 //   w.system: which one the ship is at   w.jump = { to, t, until } while it is between two of them
-import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=e953a77607';
-import { SCALE } from '../data/ship.js?v=e953a77607';
-import { FIRST_ROTA } from '../data/products.js?v=e953a77607';
-import { isOut } from './outside.js?v=e953a77607';
-import { use } from './systems.js?v=e953a77607';
-import { slower, thirstier } from './capacity.js?v=e953a77607';
-import { factor } from './boons.js?v=e953a77607';
-import { lookAhead } from './probes.js?v=e953a77607';
-import { scanned, learn } from './scans.js?v=e953a77607';
-import { note, openJobs, finish } from './jobs.js?v=e953a77607';
-import { holding, orbitState } from './orbit.js?v=e953a77607';
-import { notice, expose } from './phenomena.js?v=e953a77607';
-import { alive, chance, clamp, log, think } from './util.js?v=e953a77607';
+import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=6c415b09ab';
+import { SCALE } from '../data/ship.js?v=6c415b09ab';
+import { FIRST_ROTA } from '../data/products.js?v=6c415b09ab';
+import { isOut } from './outside.js?v=6c415b09ab';
+import { use } from './systems.js?v=6c415b09ab';
+import { slower, thirstier, working } from './capacity.js?v=6c415b09ab';
+import { factor, better } from './boons.js?v=6c415b09ab';
+import { arrived, armsWhy } from './foe.js?v=6c415b09ab';
+import { engineWhy } from './engines.js?v=6c415b09ab';
+import { lookAhead } from './probes.js?v=6c415b09ab';
+import { scanned, learn } from './scans.js?v=6c415b09ab';
+import { note, openJobs, finish } from './jobs.js?v=6c415b09ab';
+import { holding, orbitState } from './orbit.js?v=6c415b09ab';
+import { notice, expose } from './phenomena.js?v=6c415b09ab';
+import { alive, chance, clamp, log, think } from './util.js?v=6c415b09ab';
 
 const HOUR = 60;
 export const travelState = () => ({ system: 'theta', jump: null, spool: null, rotas: {}, visited: ['theta'] });
@@ -29,9 +31,12 @@ export const nameOf = (id) => SYSTEMS[id].star.name.replace(/^The /, 'the ');
 export function checks(w, to) {
   if (w.orbit.going || w.orbit.wait) return [{ key: 'still', ok: false, text: 'The ship has to be keeping still first' }];
   const cost = jumpFuel(w, to), away = w.craft.filter((c) => c.flight), out = alive(w).filter((c) => c.status === 'away' || isOut(c));
+  const coils = engineWhy(w, 'starcoil'), arms = armsWhy(w, to);
   return [
+    ...(w.restore ? [{ key: 'coils', ok: !coils, text: coils || 'The jump coils are wound', go: coils ? 'improve:' + (engineWhy(w, 'relight') ? 'relight' : 'starcoil') : null }] : []),
     { key: 'still', ok: true, text: 'The ship is keeping still' },
     { key: 'scan', ok: scanned(w, to), text: scanned(w, to) ? 'The star has been scanned' : 'The star has not been scanned yet' },
+    ...(arms ? [arms] : []),
     { key: 'crew', ok: !away.length && !out.length, text: away.length || out.length ? `${out.length || away.length} ${(out.length || away.length) === 1 ? 'person is' : 'people are'} not aboard` : 'Everybody is aboard' },
     { key: 'fuel', ok: w.res.fuel >= cost, text: `${cost} star fuel. We have ${Math.floor(w.res.fuel)}` },
     { key: 'reactor', ok: w.reactor.online && w.reactor.stability >= 40, text: w.reactor.online ? (w.reactor.stability >= 40 ? 'The reactor is steady' : 'The reactor is unsteady') : 'The reactor is not running' },
@@ -40,7 +45,7 @@ export function checks(w, to) {
 export const canJump = (w, to) => !w.jump && (!w.spool || w.spool.to === to) && to !== w.system && !!SYSTEMS[to] && checks(w, to).every((c) => c.ok);
 // --- getting ready ---------------------------------------------------------------------------------------
 export const STAGES = [{ till: 0.45, name: 'Plotting the course' }, { till: 1, name: 'Charging the jump coils' }];
-export const spoolHours = (w, to) => Math.max(3, Math.round(thirstier(w, 4 + 0.6 * lightYears(w.system, to)))); // worn coils take longer to charge
+export const spoolHours = (w, to) => Math.max(2, Math.round(thirstier(w, 4 + 0.6 * lightYears(w.system, to)) * (working(w, 'jumpdeck') ? 1 : 1.4) * (w.foe?.raid ? 0.6 : 1) * better(w, 'spool'))); // worn coils take longer to charge
 export const spoolPart = (w) => (w.spool ? clamp(w.spool.done / w.spool.need, 0, 1) : 0);
 export const spoolLeft = (w) => (w.spool ? Math.max(1, Math.ceil(w.spool.need - w.spool.done)) : 0);
 export const stageOfJump = (w) => STAGES.find((s) => spoolPart(w) < s.till) || STAGES.at(-1);
@@ -69,4 +74,5 @@ export function travelStep(w) {
   log(w, 'command', `The ship has arrived at ${nameOf(j.to)}.`, { room: 'bridge', sev: 3, why: `${s.star.note} The usual flights have been set up. What else is there will want a probe.` });
   for (const c of alive(w)) think(w, c, first ? 'A new sky' : 'Back to a sky they know', first ? 8 + c.drives.curiosity * 8 : 5, 72);
   if (first) { const p = notice(w, 'astronomical', `the Light of ${s.star.name.replace(/^The /, 'the ')}`, 'observation', { strange: 1.4, desc: `The light in the observation dome is a different colour from the light that everybody is used to. People have come up to stand in it.`, why: `It is a ${s.sort.toLowerCase()}.` }); if (p) for (const c of alive(w)) if (chance(w, 0.35)) expose(w, c, p, 16, 'They went up to the dome to see'); }
+  arrived(w, first);
 }

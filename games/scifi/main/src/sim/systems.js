@@ -1,29 +1,31 @@
 // Ship systems. Runs every STEP minutes. Everything here is a consequence of
 // equipment condition, power, stock levels and whether anyone turned up to work.
-import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=e953a77607';
-import { factor } from './boons.js?v=e953a77607';
-import { usage, woe } from './settings.js?v=e953a77607';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
-import { ROOMS, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=e953a77607';
-import { dark } from './dark.js?v=e953a77607';
-import { soundness } from './outside.js?v=e953a77607';
-import { strain } from './capacity.js?v=e953a77607';
-import { fester, quelled, ruin } from './alarms.js?v=e953a77607';
-import { duty, dutiesStep, foreseen } from './duties.js?v=e953a77607';
-import { show, clamp, chance, range, log, alive, think } from './util.js?v=e953a77607';
-import { notice } from './phenomena.js?v=e953a77607';
-import { STARTING, wornPart, faultText } from './stores.js?v=e953a77607';
-import { supply as draw } from './queue.js?v=e953a77607';
-import { afflict, shock } from './health.js?v=e953a77607';
-import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=e953a77607';
+import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=6c415b09ab';
+import { factor, better, extra, strong, lasts, selfmade } from './boons.js?v=6c415b09ab';
+import { WAKES, BENCHED } from '../data/improvements.js?v=6c415b09ab';
+import { usage, woe } from './settings.js?v=6c415b09ab';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
+import { ROOMS, SHIP, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=6c415b09ab';
+import { dark } from './dark.js?v=6c415b09ab';
+import { soundness } from './outside.js?v=6c415b09ab';
+import { strain } from './capacity.js?v=6c415b09ab';
+import { fester, quelled, ruin } from './alarms.js?v=6c415b09ab';
+import { duty, dutiesStep, foreseen } from './duties.js?v=6c415b09ab';
+import { show, clamp, chance, range, log, alive, think } from './util.js?v=6c415b09ab';
+import { notice } from './phenomena.js?v=6c415b09ab';
+import { STARTING, wornPart, faultText } from './stores.js?v=6c415b09ab';
+import { supply as draw } from './queue.js?v=6c415b09ab';
+import { afflict, shock } from './health.js?v=6c415b09ab';
+import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=6c415b09ab';
 
 const PUSH = new Set(['mainengine', 'drive']); // these wear on a journey, and hardly at all in between
 export const STEP = 5;
 export { CAPS, REACTOR_MAX, SOLAR };
 const LEVELS = { crops: 40, food: 190, meals: 30, ore: 0, water: 780, grey: 100, oxygen: 98, battery: 700, fuel: 720, parts: 90, medical: 45, waste: 60 };
 
+const RUSTED = ['mainengine', 'drive']; // on the derelict they have to be started: see engines.js
 export function makeShip(w) {
   w.res = {}; for (const k in LEVELS) w.res[k] = k === 'oxygen' ? LEVELS[k] : Math.round(LEVELS[k] * SCALE);
   for (const k in STARTING) w.res[k] = Math.round(STARTING[k] * SCALE);
@@ -33,7 +35,7 @@ export function makeShip(w) {
   w.menu = { quality: 8, dish: null, cook: null };
   w.crates = 40;
   let tray = 0; w.leafy = Math.round(TRAYS().length * 0.28); // how many of the trays are given over to vegetables
-  w.equip = EQUIP_SPOTS.map((s) => ({ id: s.id, cond: EQUIPMENT[s.type].machine ? range(w, 60, 98) : 100, broken: false, faults: 0, growth: s.type === 'tray' ? range(w, 10, 95) : 0, health: 90, ...(s.type === 'tray' && !shut(s.room) ? { leaf: tray++ < w.leafy } : {}) }));
+  w.equip = EQUIP_SPOTS.map((s) => ({ id: s.id, cond: EQUIPMENT[s.type].machine ? range(w, 60, 98) : 100, broken: false, faults: 0, growth: s.type === 'tray' ? range(w, 10, 95) : 0, health: 90, ...(WAKES[s.type] || (SHIP.restore && RUSTED.includes(s.type)) ? { off: true, cond: 100 } : {}), ...(s.type === 'tray' && !shut(s.room) ? { leaf: tray++ < w.leafy } : {}) }));
   w.rooms = {};
   for (const r of ROOMS) w.rooms[r.id] = { dirt: range(w, 0, 25), clutter: 8 + (r.id.length * 7) % 14, power: 1, hazard: null, access: ['armory', 'reactor', 'control'].includes(r.id) ? 'staff' : 'open' };
 }
@@ -45,7 +47,7 @@ export const whereIs = (id) => { const s = EQUIP_SPOTS[id]; return s.outside ? '
 export function efficiency(w, roomId, type) {
   let s = 0, n = 0;
   for (const r of alike(roomId)) for (const e of ROOM[r].equip) if (e.type === type) { const q = w.equip[e.id]; n++; s += q.broken ? 0 : clamp(0.35 + q.cond / 100, 0, 1) * w.rooms[r].power; }
-  return n ? s / n : 0;
+  return n ? s / n * strong(w, type) : 0;
 }
 export const TRAYS = () => EQUIP_SPOTS.filter((s) => s.type === 'tray' && !shut(s.room));
 // Every movement of the stores is written down, with what caused it, so that the charts can say
@@ -58,7 +60,7 @@ export function add(w, res, n, why) { const was = w.res[res]; w.res[res] = clamp
 
 // What nobody aboard knows how to hold on to yet goes out with the slag, or off into space.
 export function gain(w, res, n, why) {
-  if (!barred(res)) return add(w, res, n, why);
+  if (!barred(res) || BENCHED.includes(res)) return add(w, res, n, why); // what wants a bench to make can be kept without one
   if (n > 0.4) log(w, 'work', `There was ${RES_NAMES[res]} in that, and it has been lost.`, { room: 'hangar', sev: 1, key: 'lost' + res, cool: 4 * 1440, why: 'Nothing aboard can keep hold of it yet. It wants something building first: see Command, in Station.' });
 }
 export function setHazard(w, roomId, type, sev, text, opts = {}) {
@@ -92,18 +94,19 @@ export function systemsStep(w) {
   const load = strain(w);
   for (const e of w.equip) {
     const s = EQUIP_SPOTS[e.id], d = EQUIPMENT[s.type];
+    if (e.off) { if (e.broken || e.cond < 100) Object.assign(e, { broken: false, cond: 100, down: null, fault: null, faults: 0 }); continue; } // it has never run, and cannot be broken
     if (!d.machine || e.broken || (!s.outside && shut(s.room))) continue;
     const pow = s.outside ? 1 : w.rooms[s.room].power, grime = s.outside ? 0 : w.rooms[s.room].dirt;
-    e.cond = Math.max(0, e.cond - d.decay * wear * dt * (1 + Math.min(e.faults, 6) * 0.06) * (0.5 + pow * 0.5) * (grime > 70 ? 1.4 : 1) * (1 + w.slack / 130) * (1 - w.finds.alloys * 0.03) * (e.bodged ? 1.5 : 1) * (PUSH.has(s.type) ? w.jump || w.orbit.going ? 5 : 0.25 : 1) * load(s.type));
+    e.cond = Math.max(0, e.cond - d.decay * wear * dt * (1 + Math.min(e.faults, 6) * 0.06) * (0.5 + pow * 0.5) * (grime > 70 ? 1.4 : 1) * (1 + w.slack / 130) * (1 - w.finds.alloys * 0.03) * (e.bodged ? 1.5 : 1) * (PUSH.has(s.type) ? w.jump || w.orbit.going ? 5 : 0.25 : 1) * load(s.type) * lasts(w, s.type)); const own = selfmade(w, s); if (own && e.cond < 92) e.cond = Math.min(92, e.cond + own * dt);
     // Wear makes failure likely; nothing makes it impossible.
     if (chance(w, (0.004 + (e.cond < 65 ? ((65 - e.cond) / 65) ** 1.5 * 1.3 : 0)) * dt * often)) breakdown(w, e, s);
   }
 
   // --- reactor & power ---
-  attn.attention = Math.max(0, attn.attention - WATCHED * dt);
+  attn.attention = Math.max(0, attn.attention - WATCHED * better(w, 'watch') * dt);
   const fins = soundness(w, 'radiator'), cool = cooling(w), core = coreOf(w);
   if (attn.online) {
-    attn.stability = clamp(attn.stability - drain(w) * dt, 0, 100);
+    attn.stability = clamp(attn.stability - (drain(w) - extra(w, 'steady')) * dt, 0, 100);
     if (attn.stability < 35) log(w, 'ship', 'The reactor is becoming unstable.', { room: 'reactor', sev: 3, key: 'unstable', cool: 360, why: cool < 0.8 ? (fins < 0.7 ? 'The radiators outside cannot shed the heat.' : 'Too few coolant pumps are running.') : core.broken ? 'The core housing is damaged.' : 'Nobody has been watching it.' });
     if (attn.stability <= 0 || R.fuel <= 0) {
       attn.online = false; attn.restart = 0;
@@ -116,7 +119,7 @@ export function systemsStep(w) {
   // The engines sip a little, to hold the orbit. Careless hands spill some of everything.
   const waste = w.slack / 100, burn = SCALE * dt * (1 + waste * 0.35) * factor(w, 'fuel') * k1; if (attn.online) use(w, 'fuel', 100 * (attn.output / REACTOR_MAX) * burn * (w.restore ? clamp(attn.demand * 1.15 / Math.max(1, attn.output), 0.5, 1) * 0.62 : 1), 'The reactor'); use(w, 'fuel', 10 * (1.6 - 0.6 * soundness(w, 'thruster')) * burn, 'Holding the orbit');
   if (waste > 0.1) { use(w, 'food', 16 * SCALE * waste * dt, 'Carelessness'); use(w, 'water', 110 * SCALE * waste * dt, 'Carelessness'); use(w, 'parts', 7 * SCALE * waste * dt, 'Carelessness'); }
-  attn.solar = Math.round(w.jump ? 0 : SOLAR * STAR_SYSTEM.solar * soundness(w, 'solar')); attn.crystal = w.duties.lattice != null ? Math.round(60 * duty(w, 'lattice')) : 0; attn.power = attn.output + attn.solar + attn.crystal; let supply = attn.power, demand = 0;
+  attn.solar = Math.round(w.jump ? 0 : SOLAR * STAR_SYSTEM.solar * soundness(w, 'solar')); attn.crystal = w.duties.lattice != null ? Math.round(60 * duty(w, 'lattice')) : 0; attn.warm = extra(w, 'always'); attn.power = attn.output + attn.solar + attn.crystal + attn.warm; let supply = attn.power, demand = 0;
   const groups = {};
   for (const r of lit()) { groups[r.group] = (groups[r.group] || 0) + r.power; demand += r.power; }
   attn.demand = demand;
@@ -161,7 +164,7 @@ export function systemsStep(w) {
   if (thirstyTrays) log(w, 'ship', 'The hydroponics trays are drying out.', { room: 'hydroponics', sev: 3, key: 'dry', cool: 720, why: 'The water tanks are empty.' });
 
   // --- attention, wards, dirt ---
-  for (const k in w.attention) w.attention[k] = Math.max(0, w.attention[k] - 70 * dt);
+  for (const k in w.attention) w.attention[k] = Math.max(0, w.attention[k] - 70 * (k === 'bridge' || k === 'comms' ? better(w, 'watch') : 1) * dt);
   w.wards = Math.max(w.restore && shut('thaumic') ? Math.min(w.wards, 34 - w.restore.dark * 0.2) : 0, w.wards - 24 * factor(w, 'wards') * gloom.wards * dt * (1.2 - efficiency(w, 'thaumic', 'wardstone') * 0.5) * (1.18 - 0.36 * duty(w, 'plates')));
   dutiesStep(w, dt);
   w.attune = Math.max(0, w.attune - 15 * dt);

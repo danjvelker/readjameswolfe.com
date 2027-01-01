@@ -1,64 +1,67 @@
 // The world is one plain JSON object. tick() advances it by two minutes.
 // This module and everything it imports knows nothing about any user interface.
-import { SPECIES } from '../data/species.js?v=e953a77607';
-import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
-import { POWER_GROUPS, SHIP } from '../data/ship.js?v=e953a77607';
-import { POLICIES, RESOURCE_FOCUS } from '../data/policies.js?v=e953a77607';
-import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=e953a77607';
-import { STAR_SYSTEM, bearing, useSystem, placeById } from '../data/starsystem.js?v=e953a77607';
-import { probesState, probesStep } from './probes.js?v=e953a77607';
-import { travelState, travelStep } from './travel.js?v=e953a77607';
-import { scanState, scanStep } from './scans.js?v=e953a77607';
-import { digsState, digsOn, digsStep, digsHour } from './digs.js?v=e953a77607';
-import { orbitState, orbitStep } from './orbit.js?v=e953a77607';
-import { tidySettings, woe } from './settings.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, board, shut, unsealed, useShip } from './map.js?v=e953a77607';
-import { restoreState, restoreHour, settleIn } from './restore.js?v=e953a77607';
-import { hiresHour, hiresState } from './hires.js?v=e953a77607';
-import { sagasHour, sagasState } from './sagas.js?v=e953a77607';
-import { growthHour, growthState } from './growth.js?v=e953a77607';
-import { dark } from './dark.js?v=e953a77607';
-import { practiceState } from './practice.js?v=e953a77607';
-import { makeCrew } from './crew.js?v=e953a77607';
-import { makeShip, systemsStep, sampleHistory, setHazard, hurt, use } from './systems.js?v=e953a77607';
-import { buildTasks } from './tasks.js?v=e953a77607';
-import { decide, reconsider, hearOrders } from './decide.js?v=e953a77607';
-import { stepCharacter, liveOneMinute } from './activities.js?v=e953a77607';
-import { socialMinute } from './social.js?v=e953a77607';
-import { beliefsHour } from './beliefs.js?v=e953a77607';
-import { securityStep } from './security.js?v=e953a77607';
-import { chaosState, personState } from './strain.js?v=e953a77607';
-import { breaksHour } from './breaks.js?v=e953a77607';
-import { gatheringsStep } from './gatherings.js?v=e953a77607';
-import { incidentsStep, incidentState } from './incidents.js?v=e953a77607';
-import { notice, expose, decayAwe } from './phenomena.js?v=e953a77607';
-import { manifest } from './work.js?v=e953a77607';
-import { log, show, chance, range, int, pick, alive, clamp, think, DAY, MIN } from './util.js?v=e953a77607';
-import { wingsState, wingsHour, wakeUp } from './wings.js?v=e953a77607';
-import { scenesStep, scenesState } from './scenes.js?v=e953a77607';
-import { troublesOn, troublesStep, troublesState, standardsHour } from './troubles.js?v=e953a77607';
-import { soundness } from './outside.js?v=e953a77607';
-import { dutiesState, duty } from './duties.js?v=e953a77607';
-import { androidsState, madnessHour, order as orderParts, building } from './androids.js?v=e953a77607';
-import { handsState, handsStep, firstHands } from './hands.js?v=e953a77607';
-import { festivalState, festivalsHour } from './festivals.js?v=e953a77607';
-import { roundsState } from './reactor.js?v=e953a77607';
-import { attentionState, attentionStep, roundsStep, listsOn } from './attention.js?v=e953a77607';
-import { alarmsStep } from './alarms.js?v=e953a77607';
-import { nudge } from './priority.js?v=e953a77607';
-import { missionsState, missionsStep, tripById } from './missions.js?v=e953a77607';
-import { jobsState, jobsStep } from './jobs.js?v=e953a77607';
-import { newsHour } from './news.js?v=e953a77607';
-import { questsState, questsStep, questsHour } from './quests.js?v=e953a77607';
-import { boonsState } from './boons.js?v=e953a77607';
-import { storesState, stow } from './stores.js?v=e953a77607';
-import { healthState, healthHour } from './health.js?v=e953a77607';
-import { setTable } from './table.js?v=e953a77607';
-import { queueState, mishapsHour } from './queue.js?v=e953a77607';
-import { tradeState, tradeStep, outfit } from './trade.js?v=e953a77607';
-import { RECRUITS } from '../data/recruits.js?v=e953a77607';
-import { ISSUED } from '../data/gear.js?v=e953a77607';
+import { SPECIES } from '../data/species.js?v=6c415b09ab';
+import { DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
+import { POWER_GROUPS, SHIP } from '../data/ship.js?v=6c415b09ab';
+import { POLICIES, RESOURCE_FOCUS } from '../data/policies.js?v=6c415b09ab';
+import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=6c415b09ab';
+import { STAR_SYSTEM, bearing, useSystem, placeById } from '../data/starsystem.js?v=6c415b09ab';
+import { probesState, probesStep } from './probes.js?v=6c415b09ab';
+import { travelState, travelStep } from './travel.js?v=6c415b09ab';
+import { scanState, scanStep } from './scans.js?v=6c415b09ab';
+import { digsState, digsOn, digsStep, digsHour } from './digs.js?v=6c415b09ab';
+import { orbitState, orbitStep } from './orbit.js?v=6c415b09ab';
+import { tidySettings, woe } from './settings.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, board, shut, unsealed, useShip } from './map.js?v=6c415b09ab';
+import { restoreState, restoreHour, settleIn, feedsOn } from './restore.js?v=6c415b09ab';
+import { hiresHour, hiresState } from './hires.js?v=6c415b09ab';
+import { sagasHour, sagasState } from './sagas.js?v=6c415b09ab';
+import { growthHour, growthState } from './growth.js?v=6c415b09ab';
+import { dark } from './dark.js?v=6c415b09ab';
+import { practiceState } from './practice.js?v=6c415b09ab';
+import { makeCrew } from './crew.js?v=6c415b09ab';
+import { makeShip, systemsStep, sampleHistory, setHazard, hurt, use } from './systems.js?v=6c415b09ab';
+import { buildTasks } from './tasks.js?v=6c415b09ab';
+import { decide, reconsider, hearOrders } from './decide.js?v=6c415b09ab';
+import { stepCharacter, liveOneMinute } from './activities.js?v=6c415b09ab';
+import { socialMinute } from './social.js?v=6c415b09ab';
+import { beliefsHour } from './beliefs.js?v=6c415b09ab';
+import { securityStep } from './security.js?v=6c415b09ab';
+import { chaosState, personState } from './strain.js?v=6c415b09ab';
+import { breaksHour } from './breaks.js?v=6c415b09ab';
+import { gatheringsStep } from './gatherings.js?v=6c415b09ab';
+import { incidentsStep, incidentState } from './incidents.js?v=6c415b09ab';
+import { notice, expose, decayAwe } from './phenomena.js?v=6c415b09ab';
+import { manifest } from './work.js?v=6c415b09ab';
+import { log, show, chance, range, int, pick, alive, clamp, think, DAY, MIN } from './util.js?v=6c415b09ab';
+import { wingsState, wingsHour, wakeUp } from './wings.js?v=6c415b09ab';
+import { scenesStep, scenesState } from './scenes.js?v=6c415b09ab';
+import { troublesOn, troublesStep, troublesState, standardsHour } from './troubles.js?v=6c415b09ab';
+import { soundness } from './outside.js?v=6c415b09ab';
+import { dutiesState, duty } from './duties.js?v=6c415b09ab';
+import { androidsState, madnessHour, order as orderParts, building } from './androids.js?v=6c415b09ab';
+import { handsState, handsStep, firstHands } from './hands.js?v=6c415b09ab';
+import { festivalState, festivalsHour } from './festivals.js?v=6c415b09ab';
+import { roundsState } from './reactor.js?v=6c415b09ab';
+import { attentionState, attentionStep, roundsStep, listsOn } from './attention.js?v=6c415b09ab';
+import { alarmsStep } from './alarms.js?v=6c415b09ab';
+import { nudge } from './priority.js?v=6c415b09ab';
+import { missionsState, missionsStep, tripById } from './missions.js?v=6c415b09ab';
+import { jobsState, jobsStep } from './jobs.js?v=6c415b09ab';
+import { newsHour } from './news.js?v=6c415b09ab';
+import { questsState, questsStep, questsHour } from './quests.js?v=6c415b09ab';
+import { boonsState, better, extra } from './boons.js?v=6c415b09ab';
+import { enginesOn } from './engines.js?v=6c415b09ab';
+import { foeState, foeStep, foeHour, fitted } from './foe.js?v=6c415b09ab';
+import { storesState, stow, NEWER } from './stores.js?v=6c415b09ab';
+import { WAKES } from '../data/improvements.js?v=6c415b09ab';
+import { healthState, healthHour } from './health.js?v=6c415b09ab';
+import { setTable } from './table.js?v=6c415b09ab';
+import { queueState, mishapsHour } from './queue.js?v=6c415b09ab';
+import { tradeState, tradeStep, outfit } from './trade.js?v=6c415b09ab';
+import { RECRUITS } from '../data/recruits.js?v=6c415b09ab';
+import { ISSUED } from '../data/gear.js?v=6c415b09ab';
 
 export const SAVE_VERSION = 14; // a voyage from an older version is not carried over
 const map = (o, f) => Object.fromEntries(Object.keys(o).map((k) => [k, f(k)]));
@@ -67,7 +70,7 @@ export function createWorld(seed = 1, ship = 'medium', settings = null) {
   useShip(ship); useSystem('theta');
   const w = {
     version: SAVE_VERSION, ship, settings: tidySettings(settings), seed, rng: seed | 0, t: 360, nextId: 1, log: [], logKeys: {}, phenomena: [], movements: [], violations: [], orders: [], tasks: {}, patrolled: {}, commandLog: [],
-    ...digsState(), ...incidentState(), ...chaosState(), ...wingsState(), ...scenesState(), ...troublesState(), ...missionsState(seed), ...attentionState(), ...roundsState(), ...dutiesState(), ...handsState(), ...androidsState(), ...festivalState(), ...questsState(), ...boonsState(), ...storesState(), ...queueState(), ...healthState(), ...tradeState(), ...travelState(), ...scanState(), ...orbitState(), ...probesState(), ...restoreState(), ...jobsState(), ...hiresState(), ...sagasState(), hull: 88, authority: 70, safetyUntil: 0, moonshine: 0, powerLevel: {}, skyNext: 360 + 2 * 1440,
+    ...digsState(), ...incidentState(), ...chaosState(), ...wingsState(), ...scenesState(), ...troublesState(), ...missionsState(seed), ...attentionState(), ...roundsState(), ...dutiesState(), ...handsState(), ...androidsState(), ...festivalState(), ...questsState(), ...boonsState(), ...storesState(), ...queueState(), ...foeState(), ...healthState(), ...tradeState(), ...travelState(), ...scanState(), ...orbitState(), ...probesState(), ...restoreState(), ...jobsState(), ...hiresState(), ...sagasState(), hull: 88, authority: 70, safetyUntil: 0, moonshine: 0, powerLevel: {}, skyNext: 360 + 2 * 1440,
     policy: map(POLICIES, (k) => POLICIES[k].def), deptPriority: { ...map(DEPARTMENTS, () => 1), lifesupport: 3, provisions: 2, flight: 2, arcana: 0, logistics: 0 }, finds: { progress: 0, alloys: 0, pasts: 0 }, resPriority: { ...map(RESOURCE_FOCUS, () => 1), food: 2, water: 2, fuel: 3 }, shows: [],
     powerPriority: { ...map(POWER_GROUPS, () => 1), lifesupport: 3, food: 2, medical: 2, comfort: 0 },
   };
@@ -78,14 +81,14 @@ export function createWorld(seed = 1, ship = 'medium', settings = null) {
   for (const s of w.specimens) notice(w, 'specimen', s.name, 'xenolab', { creature: s.id, desc: s.desc, quiet: true });
   if (!shut('archive')) notice(w, 'artifact', pick(w, ARTIFACTS), 'archive', { quiet: true });
   log(w, 'command', `You have command of ${SHIP.name.replace('The', 'the')}. ${w.crew.length} souls aboard, in orbit around ${STAR_SYSTEM.star.code}, which everybody calls ${STAR_SYSTEM.star.name.replace('The', 'the')}. This is ${STAR_SYSTEM.name.replace('The', 'the')}.`, { sev: 3 });
-  if (w.restore) settleIn(w); outfit(w); systemsStep(w); buildTasks(w); sampleHistory(w); scenesStep(w);
+  if (w.restore) settleIn(w); fitted(w); outfit(w); systemsStep(w); buildTasks(w); sampleHistory(w); scenesStep(w);
   return w;
 }
 
 export function tick(w) {
   board(w); useSystem(w.system);
   w.t += MIN; const k = w.t % 10; // t is always even, so “every five minutes” falls at 0 and 4
-  if (k === 0 || k === 4) { systemsStep(w); buildTasks(w); securityStep(w); creatures(w); gatheringsStep(w); incidentsStep(w); troublesStep(w); scenesStep(w); missionsStep(w); probesStep(w); travelStep(w); scanStep(w); digsStep(w); orbitStep(w); tradeStep(w); questsStep(w); alarmsStep(w); attentionStep(w); roundsStep(w); nudge(w); jobsStep(w); }
+  if (k === 0 || k === 4) { systemsStep(w); buildTasks(w); securityStep(w); creatures(w); gatheringsStep(w); incidentsStep(w); troublesStep(w); scenesStep(w); missionsStep(w); probesStep(w); travelStep(w); scanStep(w); digsStep(w); orbitStep(w); foeStep(w); tradeStep(w); questsStep(w); alarmsStep(w); attentionStep(w); roundsStep(w); nudge(w); jobsStep(w); }
   for (const c of w.crew) {
     if (c.status === 'dead') continue;
     for (let i = 0; i < MIN && c.status !== 'dead'; i++) liveOneMinute(w, c, SPECIES[c.species].needs, i === 0 && (w.t / MIN) % 5 === c.id % 5);
@@ -97,7 +100,7 @@ export function tick(w) {
   handsStep(w);
   for (const s of w.specimens) prowl(w, s);
   for (let i = 0; i < MIN; i++) socialMinute(w);
-  if (w.t % 60 === 0) { beliefsHour(w); breaksHour(w); w.precedents = w.precedents.filter((p) => p.until > w.t); decayAwe(w); wingsHour(w); festivalsHour(w); sky(w); misfortune(w); standardsHour(w); questsHour(w); newsHour(w); madnessHour(w); if (building(w) && w.project.pace && w.project.auto && w.t % 240 === 0) orderParts(w); healthHour(w); mishapsHour(w); growthHour(w); hiresHour(w); sagasHour(w); digsHour(w); if (w.restore) restoreHour(w); }
+  if (w.t % 60 === 0) { foeHour(w); beliefsHour(w); breaksHour(w); w.precedents = w.precedents.filter((p) => p.until > w.t); decayAwe(w); wingsHour(w); festivalsHour(w); sky(w); misfortune(w); standardsHour(w); questsHour(w); newsHour(w); madnessHour(w); if (building(w) && w.project.pace && w.project.auto && w.t % 240 === 0) orderParts(w); healthHour(w); mishapsHour(w); growthHour(w); hiresHour(w); sagasHour(w); digsHour(w); if (w.restore) restoreHour(w); }
   if (w.t % 120 === 0) sampleHistory(w);
 }
 
@@ -113,7 +116,7 @@ function creatures(w) {
     if (s.gone) continue; const cell = w.equip[ROOM.xenolab.equip[s.id % 3].id];
     if (!s.escaped) {
       const bad = cell.broken || w.rooms.xenolab.power < 0.3;
-      s.agitation = clamp(s.agitation + (bad ? 1.9 - 0.8 * duty(w, 'worlds') : 0.03 - 0.3 * duty(w, 'worlds')), 0, 100);
+      s.agitation = clamp(s.agitation + (bad ? 1.9 - 0.8 * duty(w, 'worlds') : 0.03 - 0.3 * duty(w, 'worlds') - 0.2 * extra(w, 'soothe')), 0, 100);
       if (bad && chance(w, 0.006 + s.temper * 0.02 * (s.agitation / 100))) {
         s.escaped = true;
         log(w, 'odd', `${s.name} has escaped. It is ${s.desc}.`, { room: 'xenolab', sev: 3, fx: 'loose', why: cell.broken ? 'Its containment vessel was broken and nobody fixed it.' : 'Containment lost power.' });
@@ -123,7 +126,7 @@ function creatures(w) {
     const here = alive(w).filter((c) => c.room === s.room);
     // A frightened animal in a corridor is a problem. A hybrid is a disaster.
     if (here.length && chance(w, s.temper * (s.hybrid ? 0.05 : 0.012))) { const c = pick(w, here); if (c.status === 'ok') hurt(w, c, Math.min(range(w, 8, s.hybrid ? 40 : 18), Math.max(0, c.needs.health - (s.hybrid ? 0 : 6))), `attacked by ${s.name}`); }
-    if (chance(w, s.temper * (s.hybrid ? 0.022 : 0.006))) { w.rooms[s.room].dirt = clamp(w.rooms[s.room].dirt + 30, 0, 100); const m = ROOM[s.room].equip.map((e) => w.equip[e.id]).filter((e) => EQUIPMENT[EQUIP_SPOTS[e.id].type].machine && !e.broken); if (m.length) { const e = pick(w, m); e.cond = Math.max(0, e.cond - 45); if (e.cond < 25) e.broken = true; log(w, 'ship', `${s.name} has been through the ${ROOM[s.room].name}, and through some of the equipment.`, { room: s.room, sev: 2, key: 'maul' + s.id + s.room, cool: 240 }); } }
+    if (chance(w, s.temper * (s.hybrid ? 0.022 : 0.006))) { w.rooms[s.room].dirt = clamp(w.rooms[s.room].dirt + 30, 0, 100); const m = ROOM[s.room].equip.map((e) => w.equip[e.id]).filter((e) => EQUIPMENT[EQUIP_SPOTS[e.id].type].machine && !e.broken && !e.off); if (m.length) { const e = pick(w, m); e.cond = Math.max(0, e.cond - 45); if (e.cond < 25) e.broken = true; log(w, 'ship', `${s.name} has been through the ${ROOM[s.room].name}, and through some of the equipment.`, { room: s.room, sev: 2, key: 'maul' + s.id + s.room, cool: 240 }); } }
     for (const c of here) {
       if (c.act?.kind === 'sleep') continue;
       if (chance(w, 0.12)) expose(w, c, w.phenomena.find((p) => p.creature === s.id), 12, 'They met it in person');
@@ -157,7 +160,7 @@ function misfortune(w) {
   const often = woe(w) * dark(w).ill, thin = w.hull < 55 ? (55 - w.hull) / 55 : 0; // a neglected hull gives way by itself
   if (chance(w, thin * thin * 0.05 * often)) { const r = pick(w, unsealed(['loading', 'cargo', 'observation', 'engine', 'comms', 'archive', 'storage'])); setHazard(w, r, 'breach', range(w, 20, 40), `A seam has given way in the ${ROOM[r].name}.`, { why: `Hull integrity had been allowed to fall to ${Math.round(w.hull)}%.` }); }
   if (w.attention.bridge < 15 && chance(w, 0.02 * often)) { const r = pick(w, unsealed(['loading', 'cargo', 'observation', 'engine', 'comms'])); setHazard(w, r, 'breach', range(w, 25, 45), `Debris has struck the ${ROOM[r].name}. Air is escaping.`, { fx: 'impact', why: 'Nobody was on bridge watch to see it coming.' }); }
-  if (w.t > 360 + DAY && chance(w, 0.006 * often * (1.8 - 0.8 * soundness(w, 'mast')))) { const r = pick(w, unsealed(['loading', 'cargo', 'observation', 'comms', 'storage', 'archive'])); setHazard(w, r, 'breach', range(w, 30, 50), `An asteroid fragment has torn into the ${ROOM[r].name}.`, { fx: 'impact', why: 'It was small, fast and nobody’s fault.' }); }
+  if (w.t > 360 + DAY && chance(w, 0.006 * often * better(w, 'stones') * Math.max(0.3, 1.8 - 0.8 * soundness(w, 'mast')))) { const r = pick(w, unsealed(['loading', 'cargo', 'observation', 'comms', 'storage', 'archive'])); setHazard(w, r, 'breach', range(w, 30, 50), `An asteroid fragment has torn into the ${ROOM[r].name}.`, { fx: 'impact', why: 'It was small, fast and nobody’s fault.' }); }
   if (w.wards < 30 && chance(w, 0.035 * often)) manifest(w, null, pick(w, unsealed(['thaumic', 'archive', 'storage', 'quartersB', 'cargo', 'engine'])), `The wards had fallen to ${Math.round(w.wards)}%.`);
   if (w.moonshine > 0 && chance(w, 0.15)) {
     const party = alive(w).filter((c) => !c.young && c.room === 'recreation' && c.act?.phase === 'do');
@@ -171,13 +174,14 @@ export const serialise = (w) => JSON.stringify({ ...w, tasks: {} }, round);
 function carryOn(w) {
   w.rounds ??= { ...roundsState().rounds, next: w.t }; wakeUp(w); // nobody checked the reactor by the clock before 0.286
   if (w.data?.graph) { w.data.graphs = [w.data.graph, null, null]; w.data.modes = [w.data.mode || 'one', 'one', 'one']; delete w.data.graph; delete w.data.mode; } // there was one graph, and now there are three
-  w.spool ??= null; for (const k of ['platinum', 'diamond']) w.res[k] ??= 0;
+  enginesOn(w); feedsOn(w); w.spool ??= null; for (const k of ['platinum', 'diamond']) w.res[k] ??= 0;
   // Two worlds have been taken off the chart since 0.284. Anybody who was on the way to one of them goes to the usual place.
   const gone = (id) => id && id !== 'star' && !placeById(id), S = STAR_SYSTEM.staples; if (gone(w.orbit.at)) w.orbit.at = null; if (gone(w.orbit.going?.to)) w.orbit.going.to = 'star'; if (gone(w.orbit.going?.from)) w.orbit.going.from = null; if (gone(w.orbit.wait?.to)) w.orbit.wait = null; if (gone(w.jump?.at)) w.jump.at = null;
   w.probes = w.probes.filter((p) => !gone(p.site)); w.signals = w.signals.filter((s) => !gone(s.site)); w.rota = w.rota.filter((r) => tripById(r.trip)); for (const k in w.rotas) w.rotas[k] = w.rotas[k].filter(([id]) => tripById(id)); w.sorties = w.sorties.filter((s) => tripById(s.trip)); if (gone(w.trade?.at)) w.trade.at = null; for (const id in w.trade?.stations || {}) if (gone(id)) delete w.trade.stations[id];
   for (const c of w.craft) if (c.flight && gone(c.flight.site)) { const t = tripById(c.type === 'shuttle' ? S.fuel : S.bucket); Object.assign(c.flight, { site: t.site, trip: t.id, tale: null, ask: null }); } if (w.jobs) w.jobs = w.jobs.filter((j) => j.end || !(gone(j.site) || gone(j.to) || (j.trip && !tripById(j.trip))));
   w.scan ??= { ...scanState().scan, known: [...new Set(['theta', w.system, ...w.visited, ...(w.jump ? [w.jump.to] : [])])] }; // nobody had to look first, before 0.284
-  while (w.equip.length < EQUIP_SPOTS.length) w.equip.push({ id: w.equip.length, cond: 78, broken: false, faults: 0, growth: 0, health: 90 }); // the main engines, before 0.283
+  while (w.equip.length < EQUIP_SPOTS.length) { const id = w.equip.length, asleep = WAKES[EQUIP_SPOTS[id].type]; w.equip.push({ id, cond: asleep ? 100 : 78, broken: false, faults: 0, growth: 0, health: 90, ...(asleep ? { off: true } : {}) }); } // the main engines, before 0.283, and the stations and the sleeping machines, before 0.3
+  w.opened ??= true; if (!w.foe) { w.foe = foeState().foe; fitted(w); } w.foe.call ??= {}; for (const k of NEWER) w.res[k] ??= 0; for (const [k, v] of Object.entries(foeState())) w[k] ??= k === 'sightNext' ? w.t + 1440 : v; // before 0.3 there was nobody else out there
   for (const [k, v] of Object.entries(jobsState())) w[k] ??= v; for (const q of Object.values(w.rooms)) q.clutter ??= Math.round(q.dirt * 0.5);
   for (const k of ['probe2', 'probe3']) w.res[k] ??= 0; for (const s of Object.values(w.survey)) s.depth ??= 2;
   // And from before 0.28: levels, callings, and how people come to join.

@@ -3,7 +3,7 @@
 // A quest is a small map of steps. It starts at `start`, and each step says where to go next.
 //   kind     voyage (somewhere to go), project (work to do aboard), barter (another ship is asking), envoy (one of
 //            the peoples who live out there is asking), and the
-//            three in data/story.js: story, urgent and anomaly
+//            three in data/story.js: story, urgent and anomaly. And guest, in data/callers.js
 //   from     a department, whose member brings the idea, or the name of another ship
 //   days     how long there is once it has begun. Left out, there is no hurry.
 //   at       only offered round that star. `far`: it leads to that star, from wherever the ship is
@@ -20,11 +20,12 @@
 //   choose   `options`, each with a `label`, a `hint` and where it leads `to`. With `skills` it can go
 //            wrong, and then leads to `or`. `least`: what somebody has to know before it can be tried. `ok` and `no` are what is said, and what is gained.
 // Gains are listed in `grant` in sim/quests.js. {who} is the person who brought it up.
-import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=e953a77607';
-import { SAGA_QUESTS } from './sagas.js?v=e953a77607';
-import { ERRANDS } from './errands.js?v=e953a77607';
+import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=6c415b09ab';
+import { SAGA_QUESTS } from './sagas.js?v=6c415b09ab';
+import { ERRANDS } from './errands.js?v=6c415b09ab';
+import { OPENINGS, GUESTS } from './callers.js?v=6c415b09ab';
 
-export const QUEST_KINDS = { story: 'Main story', urgent: 'Emergency', anomaly: 'Anomaly', voyage: 'Expedition', project: 'Project', barter: 'Hail', envoy: 'Between peoples', saga: 'Old friend' };
+export const QUEST_KINDS = { story: 'Main story', urgent: 'Emergency', anomaly: 'Anomaly', voyage: 'Expedition', project: 'Project', barter: 'Hail', envoy: 'Between peoples', saga: 'Old friend', guest: 'Somebody remarkable' };
 
 // Benefits that last. `on` is what they act on, and `by` is how much is left of it, or how much more.
 export const BOONS = {
@@ -69,11 +70,24 @@ export const BOONS = {
   forewarned: { name: 'A week’s notice', text: 'Somebody always knows which machine to look at. They wear 6% more slowly.', on: 'wear', by: 0.94 },
   liein: { name: 'An hour more in bed', text: 'Everybody sleeps an hour longer than they do, and is calmer for it.', hour: { stress: -0.14 } },
   nightschool: { name: 'The thirteenth hour', text: 'Studying is 20% quicker.', on: 'study', by: 1.2 },
+  lamps: { name: 'Forty-one lamps', text: 'The passages are lit. Everybody is a little calmer.', hour: { stress: -0.06 } },
+  kettle: { name: 'The big kettle', text: 'There is always some soup in it. A few meals, every day.', day: { meals: 2 } },
+  bell: { name: 'The ship’s bell', text: 'It is rung at breakfast. Loyalty creeps up.', hour: { loyal: 0.03 } },
+  warmwall: { name: 'The pipe in the wall', text: 'The water that used to go into the wall goes into the tank.', day: { water: 18 } },
+  hens: { name: 'Nine hens', text: 'They have opinions, and lay eggs. Some food, every day, and everybody is a little calmer.', day: { food: 5 }, hour: { stress: -0.03 } },
+  gearwork: { name: 'The gear', text: 'It was cut by eye, and runs without a sound. Machines wear 6% more slowly.', on: 'wear', by: 0.94 },
+  thumbnail: { name: 'The seed of a very small flower', text: 'Everything that stands near it does well. Crops grow 8% faster.', on: 'crops', by: 1.08 },
+  fastline: { name: 'The fast line', text: 'Somebody has drawn it on the chart, in red. Flights cost 10% less star fuel.', on: 'flights', by: 0.9 },
+  recipe: { name: 'The recipe', text: 'Medicine goes 15% further when it is made.', on: 'medicine', by: 1.15 },
+  twobooks: { name: 'Two notebooks', text: 'We know what the OAH sounds like when it is about to fire. Its shots do 20% less harm.', on: 'shots', by: 0.8 },
+  firstlamp: { name: 'The name on the reactor', text: 'It has been signed twice. The reactor gives 10% more power.', on: 'output', by: 1.1 },
+  byear: { name: 'Finding it by ear', text: 'A jump to another star costs 15% less star fuel.', on: 'jump', by: 0.85 },
+  lastknot: { name: 'The last of the old knots', text: 'Wards fade 20% more slowly.', on: 'wards', by: 0.8 },
   hatchling: { name: 'The hatchling', text: 'It follows people about, and hums. Everybody is a little calmer.', hour: { stress: -0.14 } },
 };
 
 export const QUESTS = [
-  ...STORY, ...EMERGENCIES, ...ANOMALIES, ...ERRANDS,
+  ...STORY, ...EMERGENCIES, ...ANOMALIES, ...ERRANDS, ...OPENINGS, ...GUESTS,
   // --- urgent. They begin by themselves, and there is never more than one. -------------------------
   { id: 'sphere', kind: 'urgent', title: 'The beryllium sphere', from: 'engineering', room: 'reactor', days: 5,
     text: 'At the centre of the reactor there is a sphere of beryllium the size of a grapefruit. {who} has found a crack in it. It will last about five days, and after that it will not be a sphere, and that will not be a reactor.',

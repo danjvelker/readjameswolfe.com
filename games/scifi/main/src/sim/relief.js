@@ -1,9 +1,9 @@
 // Easing one person's stress. Once a day for each of them, and for as many people as the ship can afford: every way
 // of doing it costs something, and that is what stops it from being done to everybody.
-import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
-import { skill } from './crew.js?v=e953a77607';
-import { use } from './systems.js?v=e953a77607';
-import { alive, clock, think, DAY } from './util.js?v=e953a77607';
+import { DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
+import { skill } from './crew.js?v=6c415b09ab';
+import { use } from './systems.js?v=6c415b09ab';
+import { alive, clock, think, DAY } from './util.js?v=6c415b09ab';
 
 export const KINDS = { leave: ['Give a day off', 'Colleagues cover'], counsel: ['Send a medic to talk', '2 medicine; tires the medic'], treat: ['Send a good dinner', '8 food; others may be jealous'] };
 const medic = (w, c) => alive(w).filter((o) => o !== c && o.dept === 'medical' && o.status === 'ok').sort((a, b) => a.psych.fatigue - b.psych.fatigue || skill(b, 'Empathy') - skill(a, 'Empathy'))[0];

@@ -3,13 +3,15 @@
 // what sorts, and what can be had there, though not on which of them: that is what probes are for. Nobody
 // can steer for a star that has not been looked at.
 //   w.scan = { on: which star, or null, part: { star: hours of looking so far }, need: { star: hours }, known: [stars], why: what it is waiting for }
-import { SYSTEMS, lightYears, placesIn } from '../data/starsystem.js?v=e953a77607';
-import { LOADS } from '../data/signals.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=e953a77607';
-import { note, finish } from './jobs.js?v=e953a77607';
-import { riches } from './probes.js?v=e953a77607';
-import { soundness } from './outside.js?v=e953a77607';
-import { alive, clamp, log, think } from './util.js?v=e953a77607';
+import { SYSTEMS, lightYears, placesIn } from '../data/starsystem.js?v=6c415b09ab';
+import { LOADS } from '../data/signals.js?v=6c415b09ab';
+import { PRESENCE } from '../data/foe.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=6c415b09ab';
+import { note, finish } from './jobs.js?v=6c415b09ab';
+import { riches } from './probes.js?v=6c415b09ab';
+import { soundness } from './outside.js?v=6c415b09ab';
+import { better } from './boons.js?v=6c415b09ab';
+import { alive, clamp, log, think } from './util.js?v=6c415b09ab';
 
 const HOUR = 60;
 export const scanState = () => ({ scan: { on: null, part: {}, need: {}, known: ['theta'], why: null } });
@@ -20,7 +22,7 @@ const short = (id) => SYSTEMS[id].name.replace(/^The /, 'the '), called = (id) =
 export const glasses = (w) => EQUIP_SPOTS.filter((s) => s.type === 'telescope').map((s) => ({ id: s.id, room: s.room, shut: shut(s.room), ok: !shut(s.room) && !w.equip[s.id].broken && w.rooms[s.room].power > 0.3 }));
 export const homeOfGlass = () => EQUIP_SPOTS.find((s) => s.type === 'telescope')?.room || 'observation';
 // How fast it goes. One telescope is enough; a second, and the dish, make it quicker.
-export const scanRate = (w) => { const n = glasses(w).filter((x) => x.ok).length; return n ? 1 + (n > 1 ? 0.15 : 0) + (ROOM.comms && !shut('comms') && soundness(w, 'dish') > 0.4 ? 0.15 : 0) : 0; };
+export const scanRate = (w) => { const n = glasses(w).filter((x) => x.ok).length; return n ? better(w, 'scan') * (1 + (n > 1 ? 0.15 : 0) + (ROOM.comms && !shut('comms') && soundness(w, 'dish') > 0.4 ? 0.15 : 0)) : 0; };
 const looking = (w, id) => Math.round(clamp(28 + 3.2 * lightYears(w.jump?.to || w.system, id), 34, 48));
 export const scanHours = (w, id) => Math.max(1, Math.ceil(((w.scan.need[id] || looking(w, id)) - (w.scan.part[id] || 0)) / Math.max(1, scanRate(w))));
 export const scanPart = (w, id) => (scanned(w, id) ? 1 : clamp((w.scan.part[id] || 0) / (w.scan.need[id] || looking(w, id)), 0, 0.99));
@@ -52,5 +54,5 @@ const SORTS = [['gas giant', 'Gas giant'], ['ice giant', 'Ice giant'], ['living'
 export function outline(id) {
   const s = SYSTEMS[id], n = {}, best = {}; for (const b of s.bodies) { const k = b.look.type === 'living' ? 'living' : b.kind; n[k] = (n[k] || 0) + 1; }
   for (const b of placesIn(s)) for (const { res, level } of riches(b.id)) if (LOADS[res]) best[res] = Math.max(best[res] || 0, level);
-  return { sort: s.sort, planets: SORTS.filter(([k]) => n[k]).map(([k, name]) => ({ k, name, n: n[k] })), belts: s.belts.length, comets: s.comets.length, stuff: Object.entries(best).map(([res, level]) => ({ res, level })).sort((a, b) => b.level - a.level || (a.res < b.res ? -1 : 1)) };
+  return { foe: PRESENCE[id] || 0, sort: s.sort, planets: SORTS.filter(([k]) => n[k]).map(([k, name]) => ({ k, name, n: n[k] })), belts: s.belts.length, comets: s.comets.length, stuff: Object.entries(best).map(([res, level]) => ({ res, level })).sort((a, b) => b.level - a.level || (a.res < b.res ? -1 : 1)) };
 }

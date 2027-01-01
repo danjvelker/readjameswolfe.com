@@ -1,19 +1,22 @@
 // Materials, components, and the workshop. Ore is smelted into metals (see `smelt` in sim/work.js),
 // metals are made into components (see sim/queue.js for how much, and when), and a machine
 // that has failed wants the component that failed in it. Without one it can be made to do, for a while.
-import { COMPONENTS, KITS } from '../data/materials.js?v=e953a77607';
-import { GEAR } from '../data/gear.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { EQUIP_SPOTS } from './map.js?v=e953a77607';
-import { add, use, CAPS } from './systems.js?v=e953a77607';
-import { duty } from './duties.js?v=e953a77607';
-import { lacking } from './queue.js?v=e953a77607';
-import { note, finish, made } from './jobs.js?v=e953a77607';
-import { chance, log, pick, think } from './util.js?v=e953a77607';
+import { COMPONENTS, KITS } from '../data/materials.js?v=6c415b09ab';
+import { GEAR } from '../data/gear.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { EQUIP_SPOTS } from './map.js?v=6c415b09ab';
+import { add, use, CAPS } from './systems.js?v=6c415b09ab';
+import { duty } from './duties.js?v=6c415b09ab';
+import { lacking } from './queue.js?v=6c415b09ab';
+import { note, finish, made } from './jobs.js?v=6c415b09ab';
+import { chance, log, pick, think } from './util.js?v=6c415b09ab';
 
 export const storesState = () => ({ gear: {}, bench: [] });
 export const STARTING = { probe: 4, probe2: 1, probe3: 0, iron: 34, copper: 20, silicon: 18, titanium: 7, carbon: 16, rare: 7, wire: 11, circuit: 10, bearing: 9, seal: 10, plate: 7, motor: 7,
-  greens: 26, nutri: 28, meat: 16, garden: 10, roast: 10, fine: 8, hydrogen: 20, lox: 22, nitrogen: 20, argon: 20, lithium: 16, gas: 26, salt: 26, tablet: 26, scrub: 26, feed: 26, foam: 14, silver: 2, platinum: 0, diamond: 0, xenon: 1, servo: 0, nerve: 0, muscle: 0, cell: 0, logic: 0 };
+  greens: 26, nutri: 28, meat: 16, garden: 10, roast: 10, fine: 8, hydrogen: 20, lox: 22, nitrogen: 20, argon: 20, lithium: 16, gas: 26, salt: 26, tablet: 26, scrub: 26, feed: 26, foam: 14, silver: 2, platinum: 0, diamond: 0, xenon: 1, servo: 0, nerve: 0, muscle: 0, cell: 0, logic: 0,
+  nickel: 4, aluminium: 4, tungsten: 0, uranium: 0, helium: 4, helium3: 0, neon: 0, boron: 0, phosphorus: 2, sulphur: 3, chlorine: 3, magnet: 0, alloy: 0, glass: 0, lens: 0, pin: 0 };
+// What came aboard with 0.3, for voyages that are older than that.
+export const NEWER = ['nickel', 'aluminium', 'tungsten', 'uranium', 'helium', 'helium3', 'neon', 'boron', 'phosphorus', 'sulphur', 'chlorine', 'magnet', 'alloy', 'glass', 'lens', 'pin'];
 
 // --- what is in a machine --------------------------------------------------------------------------
 export const kitOf = (type) => KITS[type] || ['bearing'];

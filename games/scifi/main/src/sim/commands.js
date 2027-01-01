@@ -1,45 +1,46 @@
 // Everything the player can do. All of it is indirect: assignments, priorities,
 // policies, access, orders and announcements. Nobody is ever moved by hand.
-import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
-import { useSystem } from '../data/starsystem.js?v=e953a77607';
-import { tidySettings } from './settings.js?v=e953a77607';
-import { sendProbe, markDeposit } from './probes.js?v=e953a77607';
-import { spool, unspool } from './travel.js?v=e953a77607';
-import { startScan, stopScan } from './scans.js?v=e953a77607';
-import { setOrbit } from './orbit.js?v=e953a77607';
-import { ROOM, board, barred } from './map.js?v=e953a77607';
-import { ORDERS, POLICIES, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ANNOUNCEMENTS } from '../data/policies.js?v=e953a77607';
-import { POWER_GROUPS } from '../data/ship.js?v=e953a77607';
-import { buildTasks } from './tasks.js?v=e953a77607';
-import { use, CAPS } from './systems.js?v=e953a77607';
-import { answer } from './incidents.js?v=e953a77607';
-import { interveneScene } from './scenes.js?v=e953a77607';
-import { precedent } from './strain.js?v=e953a77607';
-import { slacken } from './troubles.js?v=e953a77607';
-import { attend, strike } from './attention.js?v=e953a77607';
-import { setRounds } from './reactor.js?v=e953a77607';
-import { muster } from './alarms.js?v=e953a77607';
-import { launch, choose, rescue, fetch, distress, setRota, setSortie, tripById, placeName, onward, turnBack } from './missions.js?v=e953a77607';
-import { start as startWork, pause } from './restore.js?v=e953a77607';
-import { startScan as trace, stopScan as untrace, sendParty, recall, meet, devote, setFocus } from './digs.js?v=e953a77607';
-import { hail, deal, settle } from './trade.js?v=e953a77607';
-import { order as bench, cancel } from './stores.js?v=e953a77607';
-import { begin, drop, building, order as orderParts, direct } from './androids.js?v=e953a77607';
-import { rebalance } from './rebalance.js?v=e953a77607';
-import { setLoop, setOrder, dropOrder, setControl, placeOf } from './queue.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { GEAR } from '../data/gear.js?v=e953a77607';
-import { curb } from './wings.js?v=e953a77607';
-import { act, dropTimed } from './quests.js?v=e953a77607';
-import { crowded } from './gatherings.js?v=e953a77607';
-import { skill } from './crew.js?v=e953a77607';
-import { movementOf } from './decide.js?v=e953a77607';
-import { tidy } from './jobs.js?v=e953a77607';
-import { relieve } from './relief.js?v=e953a77607';
-import { reorder } from './priority.js?v=e953a77607';
-import { call, callings, settled } from './growth.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { clamp, log, think, alive, byId, chance, DAY } from './util.js?v=e953a77607';
+import { DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
+import { useSystem } from '../data/starsystem.js?v=6c415b09ab';
+import { tidySettings } from './settings.js?v=6c415b09ab';
+import { sendProbe, markDeposit } from './probes.js?v=6c415b09ab';
+import { spool, unspool } from './travel.js?v=6c415b09ab';
+import { startScan, stopScan } from './scans.js?v=6c415b09ab';
+import { setOrbit } from './orbit.js?v=6c415b09ab';
+import { ROOM, board, barred } from './map.js?v=6c415b09ab';
+import { ORDERS, POLICIES, PRIORITY_LEVELS, RESOURCE_FOCUS, ACCESS, ANNOUNCEMENTS } from '../data/policies.js?v=6c415b09ab';
+import { POWER_GROUPS } from '../data/ship.js?v=6c415b09ab';
+import { buildTasks } from './tasks.js?v=6c415b09ab';
+import { use, CAPS } from './systems.js?v=6c415b09ab';
+import { answer } from './incidents.js?v=6c415b09ab';
+import { interveneScene } from './scenes.js?v=6c415b09ab';
+import { precedent } from './strain.js?v=6c415b09ab';
+import { slacken } from './troubles.js?v=6c415b09ab';
+import { attend, strike } from './attention.js?v=6c415b09ab';
+import { setRounds } from './reactor.js?v=6c415b09ab';
+import { muster } from './alarms.js?v=6c415b09ab';
+import { launch, choose, rescue, fetch, distress, setRota, setSortie, tripById, placeName, onward, turnBack } from './missions.js?v=6c415b09ab';
+import { start as startWork, pause } from './restore.js?v=6c415b09ab';
+import { shields, scramble, fire, flee, lockdown, recallAll, brace, hop, unhop, callOut } from './foe.js?v=6c415b09ab';
+import { startScan as trace, stopScan as untrace, sendParty, recall, meet, devote, setFocus } from './digs.js?v=6c415b09ab';
+import { hail, deal, settle } from './trade.js?v=6c415b09ab';
+import { order as bench, cancel } from './stores.js?v=6c415b09ab';
+import { begin, drop, building, order as orderParts, direct } from './androids.js?v=6c415b09ab';
+import { rebalance } from './rebalance.js?v=6c415b09ab';
+import { setLoop, setOrder, dropOrder, setControl, placeOf } from './queue.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { GEAR } from '../data/gear.js?v=6c415b09ab';
+import { curb } from './wings.js?v=6c415b09ab';
+import { act, dropTimed } from './quests.js?v=6c415b09ab';
+import { crowded } from './gatherings.js?v=6c415b09ab';
+import { skill } from './crew.js?v=6c415b09ab';
+import { movementOf } from './decide.js?v=6c415b09ab';
+import { tidy } from './jobs.js?v=6c415b09ab';
+import { relieve } from './relief.js?v=6c415b09ab';
+import { reorder } from './priority.js?v=6c415b09ab';
+import { call, callings, settled } from './growth.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { clamp, log, think, alive, byId, chance, DAY } from './util.js?v=6c415b09ab';
 
 const cmd = (w, text, why = '') => log(w, 'command', text, { sev: 2, why });
 
@@ -124,6 +125,8 @@ export const COMMANDS = {
   giveUp(w, { id }) { const j = w.jobs.find((x) => x.id === +id && !x.end); if (j) CALL_OFF[j.kind]?.(w, j); buildTasks(w); }, // call off one of them
   deposit(w, { site, id }) { markDeposit(w, site, +id); }, // which one the next flight there is to work, or none
   jump(w, { to }) { spool(w, to); }, jumpStop(w) { unspool(w); }, // it takes some hours to get ready
+  // The bridge. The emergency buttons are lock (on), brace (on), hop (to: unknown or safe) and recall. The rest: { act: shields (on), scramble, fire (on), flee (to), lock (on) or recall }.
+  bridge(w, { act, on, to = null }) { const ok = act === 'shields' ? shields(w, !!on) : act === 'scramble' ? scramble(w) : act === 'fire' ? fire(w, on) : act === 'flee' ? flee(w, to) : act === 'lock' ? lockdown(w, !!on) : act === 'recall' ? recallAll(w) : act === 'brace' ? brace(w, on !== false) : act === 'hop' ? hop(w, to) : act === 'unhop' ? unhop(w) : false; if (ok) { buildTasks(w); callOut(w); } },
   scan(w, { to }) { startScan(w, to); }, scanStop(w) { stopScan(w); },
   orbit(w, { to = null }) { setOrbit(w, to); }, // with nowhere to go, it calls off one that is waiting
   // How hard the voyage is. See sim/settings.js. Quests with a time limit that nobody has taken on go away with the limit.

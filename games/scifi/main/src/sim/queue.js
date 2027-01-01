@@ -1,17 +1,17 @@
 // The queues. Every room that makes things has one, with two sorts of line in it: loops, which come
 // round again every so many days (`w.queue`), and one-time orders, which are done first and then
 // leave (`w.extra`). The crew take their work from here. What is made of what is in data/products.js.
-import { PRODUCTS, CHEMICALS, CONTROL, HELD, EVERY, MISHAPS } from '../data/products.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { WORK } from '../data/work.js?v=e953a77607';
-import { SCALE } from '../data/ship.js?v=e953a77607';
-import { ROOM, alike, baseOf, shut, barred } from './map.js?v=e953a77607';
-import { add, use, CAPS } from './systems.js?v=e953a77607';
-import { factor } from './boons.js?v=e953a77607';
-import { woe } from './settings.js?v=e953a77607';
-import { afflict } from './health.js?v=e953a77607';
-import { note, finish, made } from './jobs.js?v=e953a77607';
-import { cap, chance, clamp, log, pick, range, DAY } from './util.js?v=e953a77607';
+import { PRODUCTS, CHEMICALS, CONTROL, HELD, EVERY, MISHAPS } from '../data/products.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { SCALE } from '../data/ship.js?v=6c415b09ab';
+import { ROOM, alike, baseOf, shut, barred } from './map.js?v=6c415b09ab';
+import { add, use, CAPS } from './systems.js?v=6c415b09ab';
+import { factor, better, yields } from './boons.js?v=6c415b09ab';
+import { woe } from './settings.js?v=6c415b09ab';
+import { afflict } from './health.js?v=6c415b09ab';
+import { note, finish, made } from './jobs.js?v=6c415b09ab';
+import { cap, chance, clamp, log, pick, range, DAY } from './util.js?v=6c415b09ab';
 
 const ITEMS = Object.keys(PRODUCTS);
 const scaled = (k, v) => Math.max(1, Math.round(v * (k === 'oxygen' ? 1 : SCALE)));
@@ -98,7 +98,7 @@ export function batch(w, k, q, room = null) {
   const why = labelFor(k).replace(/^Cooking .*/, 'Cooking'); for (const m in d.of) use(w, m, d.of[m], why);
   let had = 0, all = 0; for (const m in d.with) { all++; had += use(w, m, d.with[m], why) / d.with[m]; }
   let more = 1; for (const m in d.rich) if (w.res[m] >= d.rich[m]) { use(w, m, d.rich[m], why); more += 0.5; }
-  const good = all ? had / all : 1, n = d.n * q * more * (0.72 + 0.28 * good); for (const m in d.by) if (!barred(m)) add(w, m, d.by[m] * q); // what nobody can keep yet goes over the side
+  const good = all ? had / all : 1, n = d.n * q * more * (d.at === 'workshop' ? better(w, 'makes') : 1) * yields(w, d.at) * yields(w, k) * (0.72 + 0.28 * good); for (const m in d.by) if (!barred(m)) add(w, m, d.by[m] * q); // what nobody can keep yet goes over the side
   const mine = w.extra.some((x) => x.item === k && !x.self); add(w, k, n); made(w, room && ROOM[room] ? room : placeOf(k), { k, n, mine }); credit(w, k, n); return good;
 }
 // Counts what has been made against whatever asked for it. One-time orders come first.

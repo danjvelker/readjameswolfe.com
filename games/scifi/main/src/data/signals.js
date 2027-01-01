@@ -23,10 +23,10 @@ export const SIGNALS = [
 export const ARRIVALS = ['The probe is down at {p}, and has sent back a very long list.', 'The probe has gone twice round {p}, and thinks well of it.', 'The probe has reached {p}. The first picture was of its own foot. The rest are better.', 'The probe has landed at {p}. It has said that it is not tired, and does not want fetching.', 'The probe has looked over most of {p}, and has made a map with crosses on it.'];
 
 // What one load of each comes to, when there is a deposit of it to be worked, and what sort of place it is found in.
-export const LOADS = { fuel: 130, water: 110, argon: 20, xenon: 6, nitrogen: 24, hydrogen: 26, iron: 40, copper: 26, silicon: 24, titanium: 11, rare: 6, silver: 7, platinum: 6, diamond: 5, lithium: 14, carbon: 24, ore: 60, salt: 24, medical: 14, crops: 36 };
+export const LOADS = { fuel: 130, water: 110, argon: 20, xenon: 6, nitrogen: 24, hydrogen: 26, iron: 40, copper: 26, silicon: 24, titanium: 11, rare: 6, silver: 7, platinum: 6, diamond: 5, lithium: 14, carbon: 24, ore: 60, salt: 24, medical: 14, crops: 36, nickel: 22, aluminium: 22, tungsten: 7, uranium: 6, helium: 22, helium3: 8, neon: 12, boron: 12, phosphorus: 14, sulphur: 18, chlorine: 18 };
 export const FOUND_IN = {
-  rocky: ['iron', 'copper', 'silicon', 'titanium', 'rare', 'silver'], living: ['crops', 'medical', 'copper', 'silicon', 'rare'], giant: ['fuel', 'argon', 'xenon', 'nitrogen', 'hydrogen'],
-  belt: ['iron', 'copper', 'titanium', 'silver', 'rare', 'ore'], ice: ['water', 'lithium', 'carbon', 'nitrogen'], comet: ['water', 'nitrogen', 'carbon', 'lithium', 'xenon'], star: ['fuel', 'argon', 'xenon'],
+  rocky: ['iron', 'copper', 'silicon', 'titanium', 'rare', 'silver', 'nickel', 'aluminium', 'sulphur', 'chlorine'], living: ['crops', 'medical', 'copper', 'silicon', 'rare', 'phosphorus'], giant: ['fuel', 'argon', 'xenon', 'nitrogen', 'hydrogen', 'helium', 'neon'],
+  belt: ['iron', 'copper', 'titanium', 'silver', 'rare', 'ore', 'nickel', 'carbon'], ice: ['water', 'lithium', 'carbon', 'nitrogen'], comet: ['water', 'nitrogen', 'carbon', 'lithium', 'xenon', 'phosphorus'], star: ['fuel', 'argon', 'xenon', 'helium'],
 };
 
 // The good seams, far down: what a survey probe or a deep one finds, by the sort of place.

@@ -1,17 +1,19 @@
 // Long acquaintances: see data/sagas.js. `w.sagas` is { next, list }, and each of the list is
 //   { id, step: 'met', 'hailed', 'done' or 'over', at: when the next thing happens, who: a whole person, not aboard yet }
-import { SAGAS } from '../data/sagas.js?v=e953a77607';
-import { SPECIES } from '../data/species.js?v=e953a77607';
-import { candidate, join, berths, gains } from './hires.js?v=e953a77607';
-import { teach, openIncident } from './incidents.js?v=e953a77607';
-import { open as openQuest } from './quests.js?v=e953a77607';
-import { use } from './systems.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { alive, log, pick, range, think, DAY } from './util.js?v=e953a77607';
-import { shut } from './map.js?v=e953a77607';
+import { SAGAS } from '../data/sagas.js?v=6c415b09ab';
+import { SPECIES } from '../data/species.js?v=6c415b09ab';
+import { candidate, join, berths, gains } from './hires.js?v=6c415b09ab';
+import { teach, openIncident } from './incidents.js?v=6c415b09ab';
+import { open as openQuest, guests } from './quests.js?v=6c415b09ab';
+import { exalt } from './crew.js?v=6c415b09ab';
+import { use } from './systems.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { alive, log, pick, range, think, DAY } from './util.js?v=6c415b09ab';
+import { shut } from './map.js?v=6c415b09ab';
 
 export const sagasState = () => ({ sagas: { next: 360 + 5 * DAY, list: [] } });
+guests.make = (w, g) => exalt(candidate(w, g.occ, { level: g.rarity === 'legendary' ? 11 : 9, rarity: g.rarity, species: g.species, also: g.also }), g.rarity, g.also);
 const row = (id) => SAGAS.find((s) => s.id === id), of = (w, i) => w.sagas.list.find((x) => x.id === i.data.saga);
 const fill = (s, x, e) => s.replace(/\{who\}/g, x.who.name).replace(/\{e\}/g, e?.name || '').replace(/\*/g, '');
 const said = (cost) => Object.entries(cost || {}).map(([k, n]) => `${n} ${RES_NAMES[k]}`).join(' and ');

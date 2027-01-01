@@ -1,13 +1,14 @@
 // Androids and lifters. They take ordinary chores off the list by themselves, go home to charge,
 // wear out, and need somebody to look after them. An android can also be taught.
-import { HANDS, MUDDLES, REMARKS, LIKES, DISLIKES } from '../data/hands.js?v=e953a77607';
-import { SHIP } from '../data/ship.js?v=e953a77607';
-import { WORK } from '../data/work.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, roomDistance, nextStep, roomIdAt, wingAt, idx } from './map.js?v=e953a77607';
-import { use, blame } from './systems.js?v=e953a77607';
-import { YIELDS, CAUSE } from './work.js?v=e953a77607';
-import { JOBS, projectTasks, madTasks, assemble, subdue, soothe, doesOf, isLoose, rampage } from './androids.js?v=e953a77607';
-import { clamp, chance, pick, range, log, think, alive, MIN } from './util.js?v=e953a77607';
+import { better } from './boons.js?v=6c415b09ab';
+import { HANDS, MUDDLES, REMARKS, LIKES, DISLIKES } from '../data/hands.js?v=6c415b09ab';
+import { SHIP } from '../data/ship.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, roomDistance, nextStep, roomIdAt, wingAt, idx } from './map.js?v=6c415b09ab';
+import { use, blame } from './systems.js?v=6c415b09ab';
+import { YIELDS, CAUSE } from './work.js?v=6c415b09ab';
+import { JOBS, projectTasks, madTasks, assemble, subdue, soothe, doesOf, isLoose, rampage } from './androids.js?v=6c415b09ab';
+import { clamp, chance, pick, range, log, think, alive, MIN } from './util.js?v=6c415b09ab';
 
 const KINDS = Object.keys(HANDS).filter(Boolean), berths = (kind) => (ROOM[HANDS[kind].home]?.equip || []).filter((e) => e.type === HANDS[kind].berth);
 export const roomFor = (kind) => berths(kind).length;
@@ -71,7 +72,7 @@ export function handsStep(w) {
     h.trail = [{ x: h.x, y: h.y }]; const home = EQUIP_SPOTS[h.berth], u = USE[h.kind], allowed = h.kind === 'android' ? !h.off && !h.care : handsOf(w, h.kind).indexOf(h) < wanted(w, h.kind);
     if (h.kind === 'android' && isLoose(h)) { rampage(w, h); continue; } if (h.state === 'loose') goTo(h, home.use, 'back');
     if (h.task && !allowed) { h.task = null; goTo(h, home.use, 'back'); }
-    if (h.state === 'home') { h.charge = Math.min(100, h.charge + u.fill * w.rooms[home.room].power); if (h.charge >= 95 && h.cond > (h.kind === 'android' ? 70 : 20) && allowed && w.t % 10 === 0) choose(w, h); continue; }
+    if (h.state === 'home') { h.charge = Math.min(100, h.charge + u.fill * better(w, 'rest') * w.rooms[home.room].power); if (h.charge >= 95 && h.cond > (h.kind === 'android' ? 70 : 20) && allowed && w.t % 10 === 0) choose(w, h); continue; }
     if (h.state === 'going' || h.state === 'back') {
       let pace = 3 + (SHIP.walks && wingAt.has(idx(h.x, h.y)) ? 2 : 0); while (pace--) { const n = nextStep(h.x, h.y, h.tx, h.ty, (h.id + h.y) % 2); if (!n) break; h.x = n.x; h.y = n.y; h.trail.push(n); } h.room = roomIdAt(h.x, h.y); h.charge = Math.max(0, h.charge - u.walk);
       if (h.x === h.tx && h.y === h.ty) { if (h.state === 'back') h.state = 'home'; else { h.state = 'work'; h.left = Math.round(WORK[h.task.type].mins * range(w, 1, 1.4)); } } continue;

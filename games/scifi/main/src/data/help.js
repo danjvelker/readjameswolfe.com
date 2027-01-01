@@ -11,10 +11,14 @@ export const HELP = [
   ]],
   ['derelict', 'The Cold Lantern', [
     'This one begins as a wreck. Nine people have the middle of a very large station, and ten wings are shut. They are dark, and there is no air in any of them. Now and then a room inside one turns out to be sealed still, and frozen, with everything in it just as it was left. Open <b>Command</b>, and then <b>Station</b>: everything that can be opened, rebuilt or built is there, and so is what it needs.',
-    'Start with the pumps, the air and the food. Half of what is there is broken, and there is little to mend it with. Then choose a door. One wing can be worked on at a time, and two other jobs beside it. Stores are put aside for each stage as they come in, and you can leave a job and come back to it.',
+    'Start with the pumps, the air and the food. Half of what is there is broken, and there is little to mend it with. Nothing else can be begun until the main engines have been started, in the Engine Room. Then choose a door. The reactor can only carry two wings to begin with, and its own upgrades make it four, seven and ten. One wing can be worked on at a time, and two other jobs beside it. Stores are put aside for each stage as they come in, and you can leave a job and come back to it.',
     '<b>The dark</b> creeps up by itself. The more of it there is, the faster machines fail and the more people are frightened. Mending what is broken slows it down. Finishing a stage of anything drives it back.',
     'Nobody comes unless you let them. People turn up from time to time, and somebody always wants to know what you think. More hands mean more mouths. Look at the spare bunks first.',
     'Titanium, silver, argon and xenon cannot be had at the beginning. Each has something that has to be built first, in a room that may still be shut.',
+  ]],
+  ['tree', 'The tech tree', [
+    'Open <b>Command</b>, and then <b>Tech tree</b>, to see everything that can be upgraded, opened or put in, and what has to come first. It is not a choice: in the end you can have all of it. Early things are at the top and late ones at the bottom. Drag it about to look round.',
+    'Gold can be begun now, and green is done. Tap anything to see what it does, what it waits for and where it leads. Nothing is begun there: the button goes to where it is done. <b>What next?</b> goes from one thing that can be begun to another.',
   ]],
   ['glow', 'What needs you', [
     'Some rooms have a slow glow round them, and sometimes there is one outline round a whole wing. <b>Yellow</b> is something small: tap the room and send somebody, or leave it, and it will pass. <b>Red</b> is rare and serious, and will not pass. When something like a fire begins, time stops and a sign flashes in the corner: press it to go there, and call an emergency. Green means that somebody is on the way, and blue is a room that you asked to be seen to. Everything of this kind is also listed under Interventions, behind the warning sign. Buttons use the same two colours: a yellow one has something in it worth a look, and a red one wants you now.',

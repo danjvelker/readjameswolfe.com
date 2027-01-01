@@ -4,13 +4,13 @@
 //   tally    minutes of practice at each skill since their last level
 //   bent     what they seem likely to become, while they have no calling yet
 //   mentor   whom you have asked an apprentice to follow, if you have
-import { RARITIES, RARITY_IDS, STEP, TOP, ROLE, YOUNG, TEENS, HELP } from '../data/ranks.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { ROOM, shut, stead } from './map.js?v=e953a77607';
-import { clamp, log, think, remember, weighted, alive, byId } from './util.js?v=e953a77607';
+import { RARITIES, RARITY_IDS, STEP, TOP, ROLE, YOUNG, TEENS, HELP } from '../data/ranks.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { ROOM, shut, stead } from './map.js?v=6c415b09ab';
+import { clamp, log, think, remember, weighted, alive, byId } from './util.js?v=6c415b09ab';
 
 const rarity = (c) => RARITIES[c.rarity] || RARITIES.common;
-export const rollRarity = (w, floor = 0) => weighted(w, RARITY_IDS.slice(floor), (k) => RARITIES[k].weight);
+export const rollRarity = (w, floor = 0, dry = 0) => weighted(w, RARITY_IDS.slice(floor), (k) => RARITIES[k].weight * (k === 'epic' ? 1 + dry * 0.5 : k === 'legendary' ? 1 + dry * 0.25 : 1)); // `dry`: how many ordinary people have turned up in a row
 export const xpFor = (level) => STEP * level * (level - 1) / 2; // in all, to have reached it
 export const levelOf = (xp) => clamp(Math.floor((1 + Math.sqrt(1 + 8 * xp / STEP)) / 2), 1, TOP);
 export const nextLevel = (c) => (c.level >= TOP ? 1 : clamp((c.xp - xpFor(c.level)) / (xpFor(c.level + 1) - xpFor(c.level)))); // 0 to 1

@@ -5,21 +5,21 @@
 // urgent by itself. What does the harm is a habit of never looking: that wears down the
 // ship’s standards (`slack`), and everything that is run by people runs a little worse. The
 // rows, and the ways, are in data/troubles.js, and what each way means for each trouble is in data/answers.js.
-import { TROUBLES, WAYS, SELF, CLOSE } from '../data/troubles.js?v=e953a77607';
-import { ANSWERS } from '../data/answers.js?v=e953a77607';
-import { SCENES } from '../data/scenes.js?v=e953a77607';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
-import { ARTIFACTS } from '../data/beliefs.js?v=e953a77607';
-import { AREAS } from '../data/ship.js?v=e953a77607';
-import { ROOM, alike, baseOf, shut } from './map.js?v=e953a77607';
-import { skill } from './crew.js?v=e953a77607';
-import { isClown } from './clown.js?v=e953a77607';
-import { use } from './systems.js?v=e953a77607';
-import { begin } from './activities.js?v=e953a77607';
-import { precedent } from './strain.js?v=e953a77607';
-import { wingOf, learned, stage } from './wings.js?v=e953a77607';
-import { fill, finish, apply, sceneData, sceneTitle, sceneOf } from './scenes.js?v=e953a77607';
-import { clamp, chance, int, range, pick, weighted, log, think, alive, byId, cap, DAY } from './util.js?v=e953a77607';
+import { TROUBLES, WAYS, SELF, CLOSE } from '../data/troubles.js?v=6c415b09ab';
+import { ANSWERS } from '../data/answers.js?v=6c415b09ab';
+import { SCENES } from '../data/scenes.js?v=6c415b09ab';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
+import { ARTIFACTS } from '../data/beliefs.js?v=6c415b09ab';
+import { AREAS } from '../data/ship.js?v=6c415b09ab';
+import { ROOM, alike, baseOf, shut } from './map.js?v=6c415b09ab';
+import { skill } from './crew.js?v=6c415b09ab';
+import { isClown } from './clown.js?v=6c415b09ab';
+import { use } from './systems.js?v=6c415b09ab';
+import { begin } from './activities.js?v=6c415b09ab';
+import { precedent } from './strain.js?v=6c415b09ab';
+import { wingOf, learned, stage } from './wings.js?v=6c415b09ab';
+import { fill, finish, apply, sceneData, sceneTitle, sceneOf } from './scenes.js?v=6c415b09ab';
+import { clamp, chance, int, range, pick, weighted, log, think, alive, byId, cap, DAY } from './util.js?v=6c415b09ab';
 
 const POOL = [...TROUBLES, ...SCENES.filter((d) => d.tone === 'risk' || d.tone === 'row')];
 export const troublesState = () => ({ yellowAt: 360 + 600, redAt: 360 + 1.8 * DAY, leads: {}, ignored: 0, handled: 0, slack: 0, killer: null });

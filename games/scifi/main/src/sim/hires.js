@@ -1,22 +1,22 @@
 // People who turn up. Nobody is sent: they knock, or they are found, or they are asleep in a drawer. Each
 // of them is a decision, and each needs somewhere to sleep. The ways are in data/recruits.js.
 // `w.hires` is { next, met: [ways that happened], last, n: how many have asked }.
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { SPECIES } from '../data/species.js?v=e953a77607';
-import { WINGS_SHUT } from '../data/restore.js?v=e953a77607';
-import { RECRUITS, HIDING } from '../data/recruits.js?v=e953a77607';
-import { SHIP } from '../data/ship.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=e953a77607';
-import { makeOne, COVER, onHand } from './crew.js?v=e953a77607';
-import { personState } from './strain.js?v=e953a77607';
-import { practiceState } from './practice.js?v=e953a77607';
-import { rollRarity } from './growth.js?v=e953a77607';
-import { teach, openIncident } from './incidents.js?v=e953a77607';
-import { apply } from './restore.js?v=e953a77607';
-import { use, add, hurt } from './systems.js?v=e953a77607';
-import { afflict } from './health.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { SPECIES } from '../data/species.js?v=6c415b09ab';
+import { WINGS_SHUT } from '../data/restore.js?v=6c415b09ab';
+import { RECRUITS, HIDING } from '../data/recruits.js?v=6c415b09ab';
+import { SHIP } from '../data/ship.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, shut, stead } from './map.js?v=6c415b09ab';
+import { makeOne, COVER, onHand } from './crew.js?v=6c415b09ab';
+import { personState } from './strain.js?v=6c415b09ab';
+import { practiceState } from './practice.js?v=6c415b09ab';
+import { rollRarity } from './growth.js?v=6c415b09ab';
+import { teach, openIncident } from './incidents.js?v=6c415b09ab';
+import { apply } from './restore.js?v=6c415b09ab';
+import { use, add, hurt } from './systems.js?v=6c415b09ab';
+import { afflict } from './health.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { alive, chance, clamp, gauss, int, log, pick, range, think, remember, weighted, DAY } from './util.js?v=6c415b09ab';
 
 const beds = () => EQUIP_SPOTS.filter((e) => e.type === 'bed' && !shut(e.room)).map((e) => e.id);
 export const bunks = (w) => { const used = new Set(alive(w).map((c) => c.bed)); return beds().filter((b) => !used.has(b)); };
@@ -55,7 +55,7 @@ export function wanted(w, n = 1, only = null) {
 const FULL = 'There is nowhere for anybody else to sleep.', full = (w) => !berths(w);
 const callingOf = (c) => plain(c.bent || c.occ), PAY = { food: 'food', parts: 'spare parts' };
 const fill = (s, i, e) => { const l = i.data.who || [], t = (n) => (l[n] ? callingOf(l[n]) : '');
-  return s.replace(/\{(\d)\}/g, (_, n) => l[n]?.name || '').replace('{job}', an(t(0))).replace('{job2}', an(t(1))).replace('{ajob}', an(t(0))).replace('{ajob2}', an(t(1))).replace('{ajob3}', an(t(2))).replace('{age}', l[0]?.age).replace('{kin}', l[0] ? an(SPECIES[l[0].species].name.toLowerCase()) : '').replace('{after}', i.data.after || '').replace('{hid}', i.data.hid || '').replace('{price}', `${i.data.n} ${PAY[i.data.pay]}`).replace(/\{e\}/g, e?.name || '').replace(/^./, (x) => x.toUpperCase()); };
+  return s.replace(/\{(\d)\}/g, (_, n) => l[n]?.name || '').replace('{job}', an(t(0))).replace('{job2}', an(t(1))).replace('{ajob}', an(t(0))).replace('{ajob2}', an(t(1))).replace('{ajob3}', an(t(2))).replace('{age}', l[0]?.age).replace('{rank}', l[0]?.rarity || '').replace('{kin}', l[0] ? an(SPECIES[l[0].species].name.toLowerCase()) : '').replace('{after}', i.data.after || '').replace('{hid}', i.data.hid || '').replace('{price}', `${i.data.n} ${PAY[i.data.pay]}`).replace(/\{e\}/g, e?.name || '').replace(/^./, (x) => x.toUpperCase()); };
 export const gains = (w, g = {}) => { if (g.calm) for (const c of alive(w)) { think(w, c, 'We did right by somebody', 3, 40); c.psych.stress = clamp(c.psych.stress - g.calm, 0, 100); } if (g.res && !w.restore) for (const k in g.res) add(w, k, g.res[k], 'Found'); else if (g.res || g.dark) apply(w, { res: g.res, ...(w.restore ? { dark: g.dark } : {}) }); };
 const priced = (w, i, m) => ({ ...(m.cost || {}), ...(m.pay ? { [i.data.pay]: Math.round(i.data.n * m.pay) } : {}) });
 const said = (c) => Object.entries(c).map(([k, n]) => `${n} ${k === 'oxygen' ? 'air' : RES_NAMES[k]}`).join(' and ');
@@ -88,14 +88,14 @@ teach({
 // Everything that a way of joining needs to know before it is put to you.
 export function prepareRecruit(w, kind, occ = null) {
   const d = RECRUITS[kind], q = d.who, used = names(w), only = occ ? [occ] : q.occ ? [q.occ] : q.occs, jobs = wanted(w, q.n, only), pay = chance(w, 0.5) ? 'food' : 'parts';
-  const who = Array.from({ length: q.n }, (_, n) => candidate(w, jobs[n] || jobs[0], { level: int(w, q.level[0], q.level[1]), young: q.young, ...(q.rarity ? { rarity: rollRarity(w, q.rarity) } : {}) }, used));
+  const who = Array.from({ length: q.n }, (_, n) => candidate(w, jobs[n] || jobs[0], { level: int(w, q.level[0], q.level[1]), young: q.young, rarity: rollRarity(w, q.rarity || 0, w.hires.dry || 0) }, used)); w.hires.dry = who.some((c) => ['epic', 'legendary'].includes(c.rarity)) ? 0 : (w.hires.dry || 0) + 1;
   return { who, room: stead(d.room), hid: pick(w, HIDING), pay, n: pay === 'food' ? int(w, 5, 9) * 5 : int(w, 4, 7) * 4 };
 }
 
 // Once an hour. Two in the first five days, four or so in the first fortnight, and then one every few days.
 export function hiresHour(w) {
   const H = w.hires; if (w.jump || !alive(w).length || (w.t < H.next && !(w.grateful?.t <= w.t)) || openIncident(w) || w.followups.some((f) => f.kind === 'behind' || RECRUITS[f.kind])) return;
-  const G = w.grateful; if (G && w.t >= G.t) { w.grateful = null; if (!full(w)) { w.followups.push({ kind: 'grateful', at: w.t, data: { ...prepareRecruit(w, 'grateful', OCCUPATIONS[G.occ] ? G.occ : null), after: G.title } }); return; } }
+  const G = w.grateful; if (G?.who && w.t >= G.t) { if (full(w)) { G.t = w.t + DAY; log(w, 'command', `${G.who.name} would like to stay, and there is no bunk.`, { room: 'hangar', sev: 2, key: 'guestbunk', cool: 3 * DAY, why: 'They will wait nearby until there is one.' }); } else { w.grateful = null; w.followups.push({ kind: 'guest', at: w.t, data: { who: [G.who], room: stead('hangar'), hid: '', pay: 'food', n: 0, after: G.title } }); return; } } else if (G && w.t >= G.t) { w.grateful = null; if (!full(w)) { w.followups.push({ kind: 'grateful', at: w.t, data: { ...prepareRecruit(w, 'grateful', OCCUPATIONS[G.occ] ? G.occ : null), after: G.title } }); return; } }
   const wait = (lo, hi) => { H.next = w.t + Math.round(range(w, lo, hi) * DAY); };
   if (w.t < H.next) return;
   if (full(w)) { log(w, 'command', FULL, { sev: 2, key: 'nobunk', cool: 6 * DAY, why: w.restore && shut('quartersB') ? 'There are twenty bunks behind the door of the Bunk wing. Nobody new will come aboard until there is room.' : 'Nobody new will come aboard until there is room.' }); return wait(0.7, 1.2); }

@@ -1,18 +1,18 @@
 // Xenoarchaeology, wherever it is seen: the Ruins tab of a planet, the Finds tab of the room, and the people
 // who are out with spades. HTML only; what is true is worked out in sim/digs.js.
-import { ANCIENTS, OLD_WORKS, PLACES, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS, LIVED } from '../data/ancients.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { LAB, TEAM, before, count, crewOf, digWhy, diggable, diggers, familiar, isOpen, isRead, knows, lacking, layerHours, leaning, legHours, lived, looksOf, meeting, met, nextUp, oddsOf, oddsWord, partyLeft, partyPart, partySays, progressOf, readable, ready, relicName, relicSays, scanHours, scanLeft, scanPart, scanWhy, scholars, siteName, siteOf, sitesAt, spent, suggest } from '../sim/digs.js?v=e953a77607';
-import { done } from '../sim/restore.js?v=e953a77607';
-import { placeName } from '../sim/missions.js?v=e953a77607';
-import { bestProbe, probeHours } from '../sim/probes.js?v=e953a77607';
-import { skill } from '../sim/crew.js?v=e953a77607';
-import { chances } from './questpage.js?v=e953a77607';
-import { esc, tip, link } from './tips.js?v=e953a77607';
-import { mark } from './icons.js?v=e953a77607';
-import { cmd } from './tradepage.js?v=e953a77607';
-import { tabbed, picks } from './tabs.js?v=e953a77607';
-import { faceURL } from './sprites.js?v=e953a77607';
+import { ANCIENTS, OLD_WORKS, PLACES, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS, LIVED } from '../data/ancients.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { LAB, TEAM, before, count, crewOf, digWhy, diggable, diggers, familiar, isOpen, isRead, knows, lacking, layerHours, leaning, legHours, lived, looksOf, meeting, met, nextUp, oddsOf, oddsWord, partyLeft, partyPart, partySays, progressOf, readable, ready, relicName, relicSays, scanHours, scanLeft, scanPart, scanWhy, scholars, siteName, siteOf, sitesAt, spent, suggest } from '../sim/digs.js?v=6c415b09ab';
+import { done } from '../sim/restore.js?v=6c415b09ab';
+import { placeName } from '../sim/missions.js?v=6c415b09ab';
+import { bestProbe, probeHours } from '../sim/probes.js?v=6c415b09ab';
+import { skill } from '../sim/crew.js?v=6c415b09ab';
+import { chances } from './questpage.js?v=6c415b09ab';
+import { esc, tip, link } from './tips.js?v=6c415b09ab';
+import { mark } from './icons.js?v=6c415b09ab';
+import { cmd } from './tradepage.js?v=6c415b09ab';
+import { tabbed, picks } from './tabs.js?v=6c415b09ab';
+import { faceURL } from './sprites.js?v=6c415b09ab';
 
 const face = (c) => `<img class="face" width="12" height="16" alt="" src="${faceURL(c)}">`, lower = (s) => s.replace(/^The /, 'the '), small = (s) => s.charAt(0).toLowerCase() + s.slice(1), hours = (n) => `${n} ${n === 1 ? 'hour' : 'hours'}`;
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, band = (v, colour) => `<i class="meter" style="--v:${Math.round(v * 100)};--c:${colour || 'var(--teal)'}"></i>`;

@@ -1,11 +1,12 @@
 // A picture for everything that can be counted, and for the handful of things that buttons do. Small
 // SVGs, drawn on a 16-unit square. An element is a tile with its symbol on it; everything else is a shape.
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { esc } from './tips.js?v=e953a77607';
-import { SIZES } from '../../assets/hulls/index.js?v=e953a77607';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { esc } from './tips.js?v=6c415b09ab';
+import { SIZES } from '../../assets/hulls/index.js?v=6c415b09ab';
 
 const ELEMENTS = {
   iron: ['Fe', '#a8876e'], copper: ['Cu', '#d9824a'], silicon: ['Si', '#8a93b8'], titanium: ['Ti', '#9fb4bc'], silver: ['Ag', '#d6dbe4'], platinum: ['Pt', '#b9c6c0'], diamond: ['C*', '#c4f2ff'], carbon: ['C', '#7d7880'], rare: ['Nd', '#c48ad0'], lithium: ['Li', '#e08aa0'],
+  nickel: ['Ni', '#b9bf9a'], aluminium: ['Al', '#cfd6df'], tungsten: ['W', '#8f9f8a'], uranium: ['U', '#9fdc6a'], helium: ['He', '#f4d79a'], helium3: ['³He', '#ffb36b'], neon: ['Ne', '#ff8a70'], boron: ['B', '#b58a6a'], phosphorus: ['P', '#f0a0b8'], sulphur: ['S', '#ecd94e'], chlorine: ['Cl', '#a6e08a'],
   hydrogen: ['H', '#e6a4b4'], nitrogen: ['N', '#6f9fe0'], argon: ['Ar', '#a88ae6'], xenon: ['Xe', '#6fc3e6'], lox: ['O₂', '#86cfe8'],
 };
 const p = (d, o = '') => `<path d="${d}"${o}/>`, line = (d, n = 1.8) => p(d, ` fill="none" stroke="currentColor" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round"`), hole = ' fill="#1b121f"';
@@ -19,6 +20,7 @@ const SHAPES = {
   parts: ['#c9c2cc', p('M6.700 1h2.600l.4 1.900 1.300.5 1.600-1 1.900 1.900-1 1.600.5 1.300 1.900.4v2.600l-1.900.4-.5 1.300 1 1.600-1.900 1.900-1.600-1-1.300.5-.4 1.900H6.700l-.4-1.900-1.300-.5-1.600 1-1.900-1.900 1-1.600L2 10.600l-1.900-.4V7.600L2 7.200l.5-1.300-1-1.600L3.400 2.400l1.600 1 1.300-.5Z', ' transform="translate(.8 .2) scale(.92)"') + '<circle cx="8.100" cy="8.300" r="2.500" fill="#1b121f"/>'],
   wire: ['#e08a4a', line('M1.500 12.500h2.500C4 2 7.500 2 7.500 8s3.500 6 3.500-4.500h3.500')], circuit: ['#6fc08a', p('M4 4h8v8H4Z') + line('M6 1.500v2M10 1.500v2M6 12.500v2M10 12.500v2M1.500 6h2M1.500 10h2M12.500 6h2M12.500 10h2', 1.400) + p('M6.300 6.300h3.400v3.400H6.300Z', hole)], bearing: ['#b8c4d0', '<circle cx="8" cy="8" r="5.600" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="8" cy="8" r="2.200" fill="none" stroke="currentColor" stroke-width="1.500"/>'], seal: ['#d08ab0', '<ellipse cx="8" cy="8" rx="6.300" ry="4.300" fill="none" stroke="currentColor" stroke-width="2.600"/>'], plate: ['#9aa6b4', p('M1.500 3h13v10h-13Z') + p('M3 4.500h1.400v1.400H3ZM11.600 4.500H13v1.400h-1.400ZM3 10.100h1.400v1.400H3ZM11.600 10.100H13v1.400h-1.400Z', hole)], motor: ['#7fa8d8', p('M2.500 4h8.500v8H2.500ZM11 7h3.500v2H11ZM3.500 12h2v1.800h-2ZM8 12h2v1.800H8Z') + p('M4 6.200h5.500v1H4ZM4 8.800h5.500v1H4Z', hole)],
   servo: ['#9ac6d8', '<circle cx="4.500" cy="11.500" r="3"/><circle cx="12" cy="4" r="2.200"/>' + line('M5.500 10.500 11 5', 2.600)], nerve: ['#e6b8e0', line('M2 13C5 13 4 8 8 8s3-5 6-5M8 8c2 0 2 4.500 5.500 5M8 8C5.500 8 5.500 3.500 2.500 3', 1.500)], muscle: ['#e08080', p('M1.500 8C4 3.500 12 3.500 14.500 8 12 12.500 4 12.500 1.500 8Z') + line('M4 8h8M5.500 6h5M5.500 10h5', .8).replace('currentColor', '#7a3030')], cell: ['#f0d060', p('M4.500 3h7v11.500h-7ZM6.500 1.500h3V3h-3Z') + p('M8.700 5 6 9.200h1.700L7.300 12.500 10 8.300H8.300Z', hole)], logic: ['#8fb0f0', p('M8 1.500 14 4.800v6.400L8 14.500 2 11.200V4.800Z') + line('M2.500 5 8 8l5.500-3M8 8v6', 1).replace('currentColor', '#1b121f')], probe: ['#ffb070', '<circle cx="8" cy="7" r="3.300"/>' + line('M5.500 9.500 2.500 14M10.500 9.500l3 4.500M8 10.500V14M8 3.500V1', 1.500) + '<circle cx="8" cy="7" r="1.300" fill="#1b121f"/>'],
+  magnet: ['#8fc6ff', p('M2 2h4.500v6.500a1.500 1.500 0 0 0 3 0V2H14v6.500a6 6 0 0 1-12 0Z') + p('M2 2h4.500v2.500H2ZM9.500 2H14v2.500H9.500Z', ' fill="#f2f6ff"')], alloy: ['#e8a860', p('M4.500 4h7L15 12H1Z') + p('M5.300 5.500h5.400l.6 1.500H4.700Z', hole)], glass: ['#b6ecec', p('M8 1.500c3.500 0 5.500 2.500 5.500 6v6h-11v-6c0-3.500 2-6 5.500-6Z') + line('M5.500 11V7.500c0-1.800.8-3 2.200-3.500', 1.300).replace('currentColor', '#3f7f88')], lens: ['#ff6f7d', p('M1.500 6.500h9v3h-9Z') + line('M12 8h3.500M12 5.500l2.500-1.500M12 10.500l2.500 1.500', 1.300)], pin: ['#b4e070', p('M6 1.500h4V12l-2 3-2-3Z') + line('M2.500 4v5M13.500 4v5', 1.300)],
   gas: ['#7fb8f0', p('M8 1c3.500 4 5 6 5 8.700A5 5 0 0 1 3 9.700C3 8 4 6.800 5 6c.2 1.200.8 1.800 1.500 2C6.500 5.500 7 3 8 1Z')], salt: ['#f0ece4', p('M8 2 13.500 5v6L8 14 2.500 11V5Z')], tablet: ['#a8d8e8', '<circle cx="5.500" cy="9.500" r="4"/><circle cx="11.500" cy="5" r="3"/>'], scrub: ['#c8e0a8', line(FLASK, 1.500) + p('M4.500 10.500h7l1.200 2.700H3.300Z')], feed: ['#a8c860', p('M3.500 5.500h9l1 9h-11ZM5 2h6l1 2.500H4Z') + p('M8 12.500c-2-.3-2.700-1.700-2.500-3.500 1.800.2 2.600 1.500 2.500 3.500Z', hole)], foam: ['#f0a090', p('M5 5.500h5v9H5ZM6 3h3v1.700H6Z') + line('M9 3.500h3.500L14 5', 1.400)], medical: ['#f08a8a', p('M6 2h4v4h4v4h-4v4H6v-4H2V6h4Z')],
   crates: ['#c49a62', p('M1.500 3.500h13v10h-13Z') + p('M2.800 6.500h10.400v1H2.800ZM7.300 7.500h1.400V13H7.300Z', hole)], gear: ['#b8d0a0', p('M8 1.500a4.500 4.500 0 0 1 4.500 4.500v2h1v5.500h-11V8h1V6A4.500 4.500 0 0 1 8 1.500Z') + p('M5.300 6.500h5.400v2.200H5.300Z', hole)],
 };
@@ -28,6 +30,7 @@ const MARKS = {
   spade: p('M8 1.500h8v3h-2.500V11H18v5.500c0 3-2.500 5-6 6.500-3.500-1.500-6-3.500-6-6.500V11h4.500V4.500H8Z'), sun: '<path d="M4 19a8 8 0 0 1 16 0Z"/>' + line('M1 21.500h22M12 3v4M3.500 7l2.800 2.800M20.500 7l-2.800 2.800', 2), bell: p('M12 2c4 0 6 3 6 7 0 5 1 6.500 3 8.500H3C5 15.500 6 14 6 9c0-4 2-7 6-7Z') + '<circle cx="12" cy="20.300" r="2.200"/>',
   'of-noun': p('M11 2h10.500v10.500L12 22 2 12Zm6 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', ' fill-rule="evenodd"'), 'of-verb': p('M2 9h11V4l9.500 8-9.500 8v-5H2Z'), 'of-key': p('M4 2h16v20H4Zm3 3v2h10V5Zm0 4v2h7V9Zm0 5v1.500h10V14Zm0 3.500V19h10v-1.500Z', ' fill-rule="evenodd"'), 'of-life': p('M3 5h14v2h2.500a3.500 3.500 0 0 1 0 7H17c-.5 3-2.500 5-5 5h-4c-3 0-5-2.500-5-6Zm14 4v3h2a1.500 1.500 0 0 0 0-3ZM2 20.500h17v2H2Z', ' fill-rule="evenodd"'),
   'of-metal': p('M6.500 5h11L22 18H2Zm1.800 2.500L6 14h3l1.500-6.500Z', ' fill-rule="evenodd"'), 'of-machine': p('M10 1.500h4l.6 3 2.300 1 2.600-1.700 2.700 2.700-1.700 2.600 1 2.300 3 .6v4l-3 .6-1 2.300 1.700 2.600-2.700 2.700-2.600-1.700-2.300 1-.6 3h-4l-.6-3-2.300-1-2.600 1.700-2.700-2.700 1.700-2.600-1-2.300-3-.6v-4l3-.6 1-2.300L2.800 6.500l2.700-2.700 2.600 1.700 2.300-1ZM12 8.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', ' fill-rule="evenodd"'),
+  shield: p('M12 1.500 21 5v6.500c0 5.300-3.600 9-9 11-5.400-2-9-5.700-9-11V5Zm0 3L6 6.900v4.800c0 3.600 2.200 6.200 6 7.800Z', ' fill-rule="evenodd"'), bang: p('M12 1.500 23 21.500H1Zm-1.400 7 .500 7h1.800l.500-7Zm1.400 8.500a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800Z', ' fill-rule="evenodd"'),
   lock: p('M6 10V7.500a6 6 0 0 1 12 0V10h2v12H4V10Zm3 0h6V7.500a3 3 0 0 0-6 0Z', ' fill-rule="evenodd"'),
   star: line('M12 3l2.700 6 6.300.700-4.700 4.300 1.300 6.500L12 17.200 6.400 20.500l1.300-6.500L3 9.700 9.300 9Z', 1.900),
   // The five at the bottom of the screen.
@@ -52,7 +55,7 @@ export function icon(k) {
   const s = SHAPES[k] || SHAPES.crates; return `<svg class="ic" viewBox="0 0 16 16" fill="currentColor" style="color:${s[0]}" aria-hidden="true">${s[1]}</svg>`;
 }
 export const hullSize = (hull) => SIZES[hull];
-export const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=e953a77607`, import.meta.url).href;
+export const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=6c415b09ab`, import.meta.url).href;
 // What a ship or a station looks like, going by: its plan, seen from above like our own. The small ones are
 // shown smaller, though not by as much as they really are.
 export const shipPic = (hull) => { const [w, h, long] = SIZES[hull]; return `<span class="hull" style="--s:${Math.sqrt(long / 72).toFixed(2)}"><img src="${hullURL(hull)}" width="${w}" height="${h}" alt="" decoding="async"></span>`; };

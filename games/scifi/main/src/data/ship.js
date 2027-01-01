@@ -10,14 +10,15 @@
 // `ring` is a long curved passage, from one angle to another. `sealed` are the areas that begin behind a door.
 // `late`: numbered after everything else aboard, so that a voyage from before the room was there keeps its count.
 // `crew` changes how many of each job come aboard, and `craft` how many small craft there are.
-import medium from './ship-medium.js?v=e953a77607';
-import large from './ship-large.js?v=e953a77607';
-import lantern from './ship-lantern.js?v=e953a77607';
+import medium from './ship-medium.js?v=6c415b09ab';
+import large from './ship-large.js?v=6c415b09ab';
+import lantern from './ship-lantern.js?v=6c415b09ab';
 
 export const SHIPS = { medium, large, lantern };
 const FIELDS = ['id', 'name', 'dept', 'group', 'x', 'y', 'w', 'h', 'doors', 'power', 'floor', 'fit', 'props', 'desc', 'shape', 'like', 'late'];
 const HOLDS = { ore: 200, crops: 160, food: 400, meals: 80, water: 1000, grey: 600, battery: 1000, fuel: 1000, parts: 200, medical: 100, waste: 500, iron: 150, copper: 100, silicon: 80, titanium: 60, carbon: 80, rare: 40, wire: 40, circuit: 40, bearing: 40, seal: 40, plate: 40, motor: 30,
-  greens: 60, nutri: 60, meat: 40, garden: 30, roast: 30, fine: 24, hydrogen: 40, lox: 40, nitrogen: 40, argon: 40, lithium: 30, gas: 50, salt: 50, tablet: 50, scrub: 50, feed: 50, foam: 30, silver: 30, platinum: 24, diamond: 20, xenon: 16, servo: 20, nerve: 20, muscle: 20, cell: 8, logic: 8, probe: 12, probe2: 8, probe3: 6 };
+  greens: 60, nutri: 60, meat: 40, garden: 30, roast: 30, fine: 24, hydrogen: 40, lox: 40, nitrogen: 40, argon: 40, lithium: 30, gas: 50, salt: 50, tablet: 50, scrub: 50, feed: 50, foam: 30, silver: 30, platinum: 24, diamond: 20, xenon: 16, servo: 20, nerve: 20, muscle: 20, cell: 8, logic: 8, probe: 12, probe2: 8, probe3: 6,
+  nickel: 60, aluminium: 60, tungsten: 30, uranium: 24, helium: 40, helium3: 30, neon: 30, boron: 30, phosphorus: 30, sulphur: 40, chlorine: 40, magnet: 12, alloy: 16, glass: 16, lens: 10, pin: 10 };
 
 // Everything here changes when another ship is chosen. Read it when it is needed, and keep no copies.
 export let SHIP, MAP_W, MAP_H, HUB, CORRIDORS, WINGS, AREAS, BELLS, ROOMS, SCALE, CAPS, REACTOR_MAX, SOLAR;

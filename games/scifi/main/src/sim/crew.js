@@ -1,14 +1,14 @@
-import { dietFor } from './table.js?v=e953a77607';
-import { ATTRIBUTES, ALL_SKILLS, SKILL_ATTRIBUTE, MAX_SKILL } from '../data/skills.js?v=e953a77607';
-import { TRAITS, DRIVES } from '../data/traits.js?v=e953a77607';
-import { SPECIES, wariness } from '../data/species.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { INTERESTS, INTEREST_IDS } from '../data/interests.js?v=e953a77607';
-import { SHIP } from '../data/ship.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, alike, roomDistance, shut, stead } from './map.js?v=e953a77607';
-import { RARITIES, ROLE, TEENS } from '../data/ranks.js?v=e953a77607';
-import { pace, earn, rollRarity, xpFor } from './growth.js?v=e953a77607';
-import { rnd, range, int, pick, gauss, weighted, shuffle, chance, clamp } from './util.js?v=e953a77607';
+import { dietFor } from './table.js?v=6c415b09ab';
+import { ATTRIBUTES, ALL_SKILLS, SKILL_ATTRIBUTE, MAX_SKILL } from '../data/skills.js?v=6c415b09ab';
+import { TRAITS, DRIVES } from '../data/traits.js?v=6c415b09ab';
+import { SPECIES, wariness } from '../data/species.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { INTERESTS, INTEREST_IDS } from '../data/interests.js?v=6c415b09ab';
+import { SHIP } from '../data/ship.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, alike, roomDistance, shut, stead } from './map.js?v=6c415b09ab';
+import { RARITIES, ROLE, TEENS } from '../data/ranks.js?v=6c415b09ab';
+import { pace, earn, rollRarity, xpFor } from './growth.js?v=6c415b09ab';
+import { rnd, range, int, pick, gauss, weighted, shuffle, chance, clamp } from './util.js?v=6c415b09ab';
 
 export const NEEDS = {
   hunger: { label: 'Hunger', rate: 0.105 }, thirst: { label: 'Thirst', rate: 0.13 }, rest: { label: 'Rest', rate: 0.083 },
@@ -114,6 +114,12 @@ function cover(crew) {
     while (onHand(crew, k) < d.n) { const rest = crew.filter((c) => !knows(c, k)); if (!rest.length) break; teach(rest.sort((a, b) => (d.dept ? (b.dept === d.dept) - (a.dept === d.dept) || (RARITIES[b.rarity].slots > 1) - (RARITIES[a.rarity].slots > 1) : 0) || total(b, k) - total(a, k))[0], k, !!d.dept); }
   }
 }
+// Somebody remarkable: at the top of one calling, and at home in several more. It uses no luck either.
+const HEIGHT = { epic: { first: 14.5, rest: 10.5, level: 9 }, legendary: { first: 17, rest: 12.5, level: 11 } };
+export function exalt(c, rarity, also = []) {
+  const H = HEIGHT[rarity]; c.rarity = rarity; c.level = Math.max(c.level, H.level); c.xp = Math.round(xpFor(c.level)); c.fields = [...new Set([c.occ, ...c.fields, ...also])].slice(0, RARITIES[rarity].slots);
+  c.fields.forEach((o, i) => OCCUPATIONS[o].skills.slice(0, i ? 3 : 5).forEach((k, n) => { c.skills[k] = Math.max(c.skills[k] || 0, (i ? H.rest : H.first) - n * 0.7); c.aptitude[k] = Math.max(c.aptitude[k], 1.3); })); return c;
+}
 export function makeCrew(w) {
   const beds = EQUIP_SPOTS.filter((e) => e.type === 'bed' && !shut(e.room)).map((e) => e.id);
   const used = new Set(), crew = [];
@@ -129,6 +135,8 @@ export function makeCrew(w) {
   // Cover both ends of the day: neighbours in a department shouldn't all share a shift.
   const seen = {};
   for (const c of crew) { const k = c.dept, i = (seen[k] = (seen[k] || 0) + 1); if (i === 2) c.shift = 840; if (i === 3) c.shift = 1320; }
+  // There is always one of them aboard to begin with.
+  if (!crew.some((c) => c.rarity === 'legendary')) { const l = crew.filter((c) => c.fields.length && !c.young); if (l.length) exalt(l[[...l[0].name].reduce((n, x) => n + x.charCodeAt(0), 0) % l.length], 'legendary'); }
   cover(crew);
   for (const c of crew) { const p = pick(w, ROOM[c.area].free); c.x = p.x; c.y = p.y; c.room = c.area; c.trail = [{ x: p.x, y: p.y }]; }
   return crew;

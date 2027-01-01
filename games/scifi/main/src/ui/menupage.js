@@ -1,10 +1,10 @@
 // The main menu, choosing a ship, and the settings. HTML only.
-import { SHIPS } from '../data/ship.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=e953a77607';
-import { esc } from './tips.js?v=e953a77607';
-import { LOUDEST } from './music.js?v=e953a77607';
-import { VERSION } from '../data/version.js?v=e953a77607';
+import { SHIPS } from '../data/ship.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=6c415b09ab';
+import { esc } from './tips.js?v=6c415b09ab';
+import { LOUDEST } from './music.js?v=6c415b09ab';
+import { VERSION } from '../data/version.js?v=6c415b09ab';
 
 // Settings of this device rather than of a voyage. They are kept with the others.
 export const OURS = { large: false, news: true, stop: true, slow: true, light: false, names: false, flat: false, music: true, volume: 4 };

@@ -1,22 +1,23 @@
 // Draws the ship. Reads the world; never changes it.
-import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=e953a77607';
-import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable, closed as closedOf } from '../sim/map.js?v=e953a77607';
-import { PROJECTS } from '../sim/restore.js?v=e953a77607';
-import { active, share } from '../sim/restore.js?v=e953a77607';
-import { DEPARTMENTS } from '../data/jobs.js?v=e953a77607';
-import { craftData } from '../sim/missions.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=e953a77607';
-import { cropSprite } from './art.js?v=e953a77607';
-import { drawShip } from './tiles.js?v=e953a77607';
-import { S } from './brush.js?v=e953a77607';
-import { createShows, flightPose, parkedAngle } from './shows.js?v=e953a77607';
-import { sceneStep } from '../sim/scenes.js?v=e953a77607';
-import { equipName } from '../sim/systems.js?v=e953a77607';
-import { areaOf } from '../sim/troubles.js?v=e953a77607';
-import { wingShape, trim } from './wingshape.js?v=e953a77607';
-import { createBackdrop } from './backdrop.js?v=e953a77607';
-import { createFloaters } from './floaters.js?v=e953a77607';
+import { createFights } from './fights.js?v=6c415b09ab';
+import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=6c415b09ab';
+import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable, closed as closedOf } from '../sim/map.js?v=6c415b09ab';
+import { PROJECTS } from '../sim/restore.js?v=6c415b09ab';
+import { active, share } from '../sim/restore.js?v=6c415b09ab';
+import { DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
+import { craftData } from '../sim/missions.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=6c415b09ab';
+import { cropSprite } from './art.js?v=6c415b09ab';
+import { drawShip } from './tiles.js?v=6c415b09ab';
+import { S } from './brush.js?v=6c415b09ab';
+import { createShows, flightPose, parkedAngle } from './shows.js?v=6c415b09ab';
+import { sceneStep } from '../sim/scenes.js?v=6c415b09ab';
+import { equipName } from '../sim/systems.js?v=6c415b09ab';
+import { areaOf } from '../sim/troubles.js?v=6c415b09ab';
+import { wingShape, trim } from './wingshape.js?v=6c415b09ab';
+import { createBackdrop } from './backdrop.js?v=6c415b09ab';
+import { createFloaters } from './floaters.js?v=6c415b09ab';
 
 const U = S / 16; // crew, bubbles and creatures are designed on a 16-pixel tile
 
@@ -119,7 +120,7 @@ export function createRenderer(canvas, light = false) {
   // goes by behind them, slowly.
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, rnd = (i, k) => { const v = Math.sin(i * k + k) * 43758.5453; return v - Math.floor(v); };
   const flakes = Array.from({ length: light ? 170 : 460 }, (_, i) => { const d = rnd(i, 12.9898) ** 1.7; return { x: rnd(i, 78.233), y: rnd(i, 37.719), v: 0.16 + d * 1.45, r: 0.4 + d * 0.65, a: 0.35 + d * 0.6, sway: rnd(i, 4.898) * 7, c: ['#ffffff', '#cfe4ff', '#ffe9c8', '#e6dcff'][i % 4] }; }).sort((a, b) => a.v - b.v);
-  const behind = createBackdrop(g, light, (k) => wonder(k)), floats = createFloaters(g, (id) => padAt(id));
+  const behind = createBackdrop(g, light, (k) => wonder(k)), fights = createFights(g, light), floats = createFloaters(g, (id) => padAt(id));
   let fell = 0, last = 0, leg = null; const deepSky = {};
   // A spiral galaxy, a cluster of stars or a lit cloud, painted once.
   function wonder(k) {
@@ -144,14 +145,15 @@ export function createRenderer(canvas, light = false) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0d0914'; g.fillRect(0, 0, canvas.width, canvas.height);
     if (w.jump) falling(w, now, alpha); else behind.draw(w, now, W, H, dpr, cam, alpha);
     const ox = Math.round(canvas.width / 2 - cam.x * z), oy = Math.round(canvas.height / 2 - cam.y * z);
-    drawShip(g, s, ox, oy, canvas.width, canvas.height, light);
+    const fight = fights.frame(w, now, W, H, dpr, cam); fights.foe(fight); drawShip(g, s, ox, oy, canvas.width, canvas.height, light);
     g.setTransform(s, 0, 0, s, ox, oy); g.imageSmoothingEnabled = s < 1;
     const close = cam.z > 9 && !light;
     flames(w, now); if (closedOf(w).length || w.frozen?.length) shutWings(w, now);
     for (const e of EQUIP_SPOTS) {
       if (!seen(e) || (e.room && shut(e.room))) continue; const q = w.equip[e.id], X = e.x * S, Y = e.y * S;
       if (e.type === 'tray') g.drawImage(cropSprite(e.id % 4, Math.min(5, Math.floor(q.growth / 18)), q.health < 40 ? 1 : 0), X - 4, Y - 20);
-      if (close && !q.broken && (e.outside || w.rooms[e.room].power > 0.4)) LIVE[e.type]?.(X, Y, now, e);
+      if (close && !q.broken && !q.off && (e.outside || w.rooms[e.room].power > 0.4)) LIVE[e.type]?.(X, Y, now, e);
+      if (q.off && close) { g.fillStyle = 'rgba(20,12,34,.42)'; g.fillRect(X + 1, Y - 14, e.w * S - 2, e.h * S + 12); }
       if (q.broken && Math.floor(now / 500) % 2) { const m = X + e.w * S / 2; g.fillStyle = '#1c1424'; g.fillRect(m - 7, Y - 20, 14, 26); g.fillStyle = '#ff7d5c'; g.fillRect(m - 5, Y - 18, 10, 22); g.fillStyle = '#fff'; g.fillRect(m - 2, Y - 15, 4, 10); g.fillRect(m - 2, Y - 3, 4, 4); }
     }
     if (close) for (const e of PROP_SPOTS) if (LIVE[e.type] && seen(e) && !(e.room && shut(e.room))) LIVE[e.type](e.x * S, e.y * S, now, e);
@@ -193,6 +195,7 @@ export function createRenderer(canvas, light = false) {
     }
     if (!light) shows.over(w, now, place); shows.moments(w, alpha, now, place);
     for (const c of w.craft) if (c.flight) shows.craft(w, c, padAt(c.id), craftArt(c), alpha, now);
+    g.setTransform(s, 0, 0, s, ox, oy); fights.red(fight, s); fights.bubble(fight, s, ox, oy); fights.beams(fight, ox, oy, s);
     labels(sel, w, alpha, now); if (cam.z >= 17) speech(w, list, now); floats.draw(w, now, cam, dpr, W, H);
   }
 
@@ -227,6 +230,19 @@ export function createRenderer(canvas, light = false) {
   const bubbles = (cs, X, Y, w, h, now, n, seed) => { for (let i = 0; i < n; i++) { const t = (now / 26 + i * 37 + seed * 13) % h; dot(cs[i % cs.length], X + ((i * 17 + seed * 5) % w), Math.round(Y + h - t), i % 3 ? 2 : 3, i % 3 ? 2 : 3); } };
   // Movement on working machines. All decorative: driven by the clock, not the simulation.
   const LIVE = {
+    shieldpost(X, Y, now) { const k = (now / 1400) % 1; g.strokeStyle = `rgba(160,232,255,${0.8 - k * 0.8})`; g.lineWidth = 2; g.beginPath(); g.ellipse(X + 48, Y - 11, 3 + k * 16, 3 + k * 14, 0, 0, 7); g.stroke(); },
+    helmpost(X, Y, now) { const t = Math.floor(now / 60) % 36; dot('#eafffb', X + 14 + t * 2, Math.round(Y - 11 + Math.sin(t * 0.28) * 8), 3, 3); },
+    jumpdeck(X, Y, now) { const a = now / 800; for (let i = 0; i < 4; i++) dot('#fff6d0', Math.round(X + 47 + Math.cos(a + i * 1.571) * 27), Math.round(Y - 12 + Math.sin(a + i * 1.571) * 16), 3, 3); },
+    gunnery(X, Y, now) { const a = now / 900; dot('#ffd0b8', Math.round(X + 47 + Math.cos(a) * 12), Math.round(Y - 13 + Math.sin(a * 1.3) * 11), 3, 3); },
+    watcher(X, Y, now) { const t = Math.floor(now / 160) % 28; if (t < 1) { dot('#16303a', X + 11, Y - 8, 3, 3); dot('#16303a', X + 18, Y - 8, 3, 3); } else if (t > 20) { dot('#eafffb', X + 12, Y - 7, 1, 2); dot('#eafffb', X + 19, Y - 7, 1, 2); } },
+    burner(X, Y, now) { const k = (Math.sin(now / 360) + 1) / 2; g.fillStyle = `rgba(200,240,255,${0.15 + k * 0.35})`; g.beginPath(); g.ellipse(X + 32, Y + 10, 9 + k * 4, 5 + k * 2, 0, 0, 7); g.fill(); },
+    tooler(X, Y, now) { const a = Math.floor(now / 700) * 0.5236; dot('#fff', Math.round(X + 32 + Math.cos(a) * 19), Math.round(Y - 6 + Math.sin(a) * 14), 3, 3); },
+    trimmer(X, Y, now) { const a = now / 700; dot('#d9533f', Math.round(X + 15 + Math.cos(a) * 3), Math.round(Y + 20 + Math.sin(a) * 3), 2, 2); },
+    sunlamp(X, Y, now) { dot(`rgba(255,225,160,${0.16 + 0.06 * Math.sin(now / 700)})`, X - 8, Y - 16, 48, 46); },
+    deepear(X, Y, now) { const t = (now / 50) % 26; dot('#dff6ff90', X + 6, Math.round(Y + 12 + t * 0.6), 3, 2); dot('#dff6ff70', X + 20, Math.round(Y + 12 + ((t + 13) % 26) * 0.6), 3, 2); },
+    rail(X, Y, now) { const t = Math.floor(now / 120) % 10; if (t < 5) dot('#ffffff90', X + 4 + t * 12, Y + 10, 8, 10); },
+    sieve(X, Y, now, e) { bubbles(['#e8fbff'], X + 10, Y - 4, 12, 18, now, 4, e.id); },
+    organ(X, Y, now) { const i = Math.floor(now / 380) * 5 % 9; dot('#ffffffb0', Math.round(X + 4 + i * 6.5), Y - 18, 2, 20); },
     flasks(X, Y, now, e) { bubbles(['#fff', '#ffd0f0'], X + 13, Y - 6, 8, 12, now, 3, e.x); bubbles(['#d8ffe0'], X + 34, Y + 2, 3, 13, now, 2, e.y); dot('#ffe9a8', X + 16, Y + 6 - (Math.floor(now / 130) % 3), 3, 3); dot('#ff9de0', X + 32 + (Math.floor(now / 90) % 6), Y - 13 + (Math.floor(now / 540) % 4) * 4); },
     bench(X, Y, now, e) { if (['genlab', 'xenolab', 'medlab', 'chemlab', 'nanofab', 'xenoarch'].includes(e.room)) { bubbles(['#c8fff4'], X + 6, Y + 1, 3, 9, now, 2, e.id); bubbles(['#ffc8ec'], X + 17, Y + 5, 2, 7, now, 1, e.id); } },
     jar(X, Y, now, e) { bubbles(['#ffffffa0'], X + 9, Y - 10, 14, 26, now, 4, e.y); },

@@ -1,5 +1,6 @@
 // The small craft, the places they can go, and what they meet there.
 // See sim/missions.js for how a flight is flown.
+import { MORE, LOOPS } from './veins.js?v=6c415b09ab';
 // How many of each there are belongs to the ship (see data/ship-*.js). Shuttles are slow and roomy;
 // rigs are quick, and hold less. `load` is how much room there is for people and their things on the way out
 // (see data/gear.js). `speed` is against a shuttle's, `hold` is what one can carry home,
@@ -119,6 +120,9 @@ trip('hopeful', 'mine', 'miner', 3.5, 3, 0.22, { water: 165, nitrogen: 20, carbo
 trip('candour', 'expedition', 'shuttle', 3, 5, 0.26, { rare: 9, silver: 12, platinum: 4, medical: 8, wire: 6 }, ['Xenoarchaeology', 'Linguistics', 'Survival'], 'Thousands of empty houses, with the doors open. Somebody ought to knock first.', { finds: ['artifact', 'artifact'], party: ['science', 'arcana', 'command'], point: 'bio' });
 // --- the comets at home ---
 trip('beggar', 'mine', 'miner', 3.5, 3, 0.26, { water: 175, carbon: 20, nitrogen: 14 }, ['Mining Craft Operation', 'Survival'], 'Soot and ice, moving fast. Come alongside, take what is offered, and say thank you.');
+// The elements, and where they are: see data/veins.js.
+for (const [id, l] of Object.entries(MORE)) { const t = S.find((x) => x.id === id); for (const k in l) t.haul[k] = (t.haul[k] || 0) + l[k]; }
+for (const [site, kind, out, there, risk, haul, skills, say] of LOOPS) trip(site, kind, 'miner', out, there, risk, haul, skills, say, { loop: true });
 export const TRIPS = S;
 export const KINDS = { scoop: 'Scoop star fuel', mine: 'Mine', expedition: 'Land a party', rescue: 'Rescue' };
 

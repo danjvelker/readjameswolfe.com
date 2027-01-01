@@ -70,6 +70,8 @@ const rooms = [
 ];
 
 export default {
+  // Added in 0.3, and numbered after everything else, so that older voyages go on as they were.
+  more: { bridge: 'shieldpost 0 7, helmpost 3 7, jumpdeck 14 7, gunnery 17 7, watcher 10 0', reactor: 'burner 3 9 n', engine: 'trimmer 10 6 n', workshop: 'tooler 0 5 n', medbay: 'autodoc 0 6 n', hydroponics: 'sunlamp 0 3 n', comms: 'deepear 0 0', hangar: 'rail 14 16 n', water: 'sieve 2 0', common: 'organ 2 1' },
   id: 'medium', name: 'The Marigold', w: 93, h: 107, hub, hatches: [{ x: 72, y: 96, dx: 0, dy: 1 }], outside, corridors, wings, areas, bells, rooms,
   about: 'A round hub, eight wings, an empty robotics laboratory and a hangar with five small craft in it. Everybody knows everybody, which is most of the trouble.',
   reactor: 1150, solar: 190, craft: { shuttle: 3, miner: 2 }, crew: { roboticist: 1 },

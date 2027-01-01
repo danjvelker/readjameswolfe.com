@@ -1,11 +1,11 @@
 // The study rooms. People come to them in their own time to get better at something. They learn
 // faster in company, and much faster with somebody in the room who already knows the subject.
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { INTERESTS } from '../data/interests.js?v=e953a77607';
-import { ROOM, alike } from './map.js?v=e953a77607';
-import { gainXp } from './crew.js?v=e953a77607';
-import { factor } from './boons.js?v=e953a77607';
-import { clamp, range, log, think } from './util.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { INTERESTS } from '../data/interests.js?v=6c415b09ab';
+import { ROOM, alike } from './map.js?v=6c415b09ab';
+import { gainXp } from './crew.js?v=6c415b09ab';
+import { factor } from './boons.js?v=6c415b09ab';
+import { clamp, range, log, think } from './util.js?v=6c415b09ab';
 
 export const STUDIES = () => (ROOM.study ? alike('study') : ['archive']); // without a study there is always the archive
 export const RATE = 3; // how much faster than picking it up at work

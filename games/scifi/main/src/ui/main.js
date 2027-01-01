@@ -1,34 +1,35 @@
 // Glue: the clock that drives the simulation, input, and which screen is showing.
-import { createWorld, tick, serialise, deserialise } from '../sim/world.js?v=e953a77607';
-import { command } from '../sim/commands.js?v=e953a77607';
-import { suggest } from '../sim/missions.js?v=e953a77607';
-import { alive, clock, dayOf } from '../sim/util.js?v=e953a77607';
-import { placeById } from '../data/starsystem.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, shut as closed } from '../sim/map.js?v=e953a77607';
-import { AREAS } from '../data/ship.js?v=e953a77607';
-import { areaOf } from '../sim/troubles.js?v=e953a77607';
-import { majors } from '../sim/alarms.js?v=e953a77607';
-import { fold } from './jobspage.js?v=e953a77607';
-import { openIncident } from '../sim/incidents.js?v=e953a77607';
-import { createRenderer, padOf } from './renderer.js?v=e953a77607';
-import { createSpace } from './space.js?v=e953a77607';
-import { spacePage, spaceList, levels } from './spacepage.js?v=e953a77607';
-import { createSky } from './menusky.js?v=e953a77607';
-import { PLAIN } from './menupage.js?v=e953a77607';
-import { createMusic, LOUDEST } from './music.js?v=e953a77607';
-import { useGiven } from './names.js?v=e953a77607';
-import { mark } from './icons.js?v=e953a77607';
-import { refused, jobState } from '../sim/jobstate.js?v=e953a77607';
-import { placeOf } from '../sim/queue.js?v=e953a77607';
-import { PROJECTS } from '../sim/restore.js?v=e953a77607';
-import { needs, lead } from './links.js?v=e953a77607';
-import { SLIDERS, LEVELS } from '../sim/settings.js?v=e953a77607';
-import { tipFor, esc } from './tips.js?v=e953a77607';
-import { pageFor } from './compendium.js?v=e953a77607';
-import * as P from './panels.js?v=e953a77607';
-import { suggest as advise, cover, stockOf, ours, takes, traderBy } from '../sim/trade.js?v=e953a77607';
-import { autopack } from '../sim/landings.js?v=e953a77607';
-import { pick, picks, spoken, TONES } from './tabs.js?v=e953a77607';
+import { createWorld, tick, serialise, deserialise } from '../sim/world.js?v=6c415b09ab';
+import { command } from '../sim/commands.js?v=6c415b09ab';
+import { suggest } from '../sim/missions.js?v=6c415b09ab';
+import { alive, clock, dayOf } from '../sim/util.js?v=6c415b09ab';
+import { placeById } from '../data/starsystem.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, shut as closed } from '../sim/map.js?v=6c415b09ab';
+import { AREAS } from '../data/ship.js?v=6c415b09ab';
+import { areaOf } from '../sim/troubles.js?v=6c415b09ab';
+import { majors } from '../sim/alarms.js?v=6c415b09ab';
+import { fold } from './jobspage.js?v=6c415b09ab';
+import { openIncident } from '../sim/incidents.js?v=6c415b09ab';
+import { createRenderer, padOf } from './renderer.js?v=6c415b09ab';
+import { createSpace } from './space.js?v=6c415b09ab';
+import { spacePage, spaceList, levels } from './spacepage.js?v=6c415b09ab';
+import { createSky } from './menusky.js?v=6c415b09ab';
+import { PLAIN } from './menupage.js?v=6c415b09ab';
+import { createMusic, LOUDEST } from './music.js?v=6c415b09ab';
+import { useGiven } from './names.js?v=6c415b09ab';
+import { mark } from './icons.js?v=6c415b09ab';
+import { refused, jobState } from '../sim/jobstate.js?v=6c415b09ab';
+import { placeOf } from '../sim/queue.js?v=6c415b09ab';
+import { PROJECTS } from '../sim/restore.js?v=6c415b09ab';
+import { needs, lead } from './links.js?v=6c415b09ab';
+import { treeView, settleTree, zoomTree, chooseNode, chooseNext, forgetTree } from './treepage.js?v=6c415b09ab';
+import { SLIDERS, LEVELS } from '../sim/settings.js?v=6c415b09ab';
+import { tipFor, esc } from './tips.js?v=6c415b09ab';
+import { pageFor } from './compendium.js?v=6c415b09ab';
+import * as P from './panels.js?v=6c415b09ab';
+import { suggest as advise, cover, stockOf, ours, takes, traderBy } from '../sim/trade.js?v=6c415b09ab';
+import { autopack } from '../sim/landings.js?v=6c415b09ab';
+import { pick, picks, spoken, TONES } from './tabs.js?v=6c415b09ab';
 
 const $ = (id) => document.getElementById(id), KEY = 'colony-ship-save-v14' + (document.documentElement.dataset.build ? '-' + document.documentElement.dataset.build : ''); // a test build keeps its own voyage
 // Steps per second; a step is two minutes aboard. 1× is what the game is made for: people walk
@@ -164,11 +165,12 @@ function refresh(force) {
   put($('over'), tab !== 'space' ? '' : levels(w, X.view, q.sel, !conf.flat)); panel.classList.toggle('full', tab === 'alerts');
   const v = {
     crew: () => P.crewTabs(w, ui.crew) + { people: () => P.crewView(w, ui.sort, crewOrder(), ui.sift, ui.sifting), health: () => P.healthView(w), wings: () => P.wingsView(w), society: () => P.societyView(w) }[ui.crew](),
-    command: () => P.commandTabs(w, ui.command) + { station: () => P.stationView(w), quests: () => P.questsView(w, ui.quest, ui.dropping), trade: () => P.tradeView(w, ui.barter), stores: () => P.productionView(w), inventory: () => P.inventoryView(w, ui.stock), orders: () => P.ordersView(w), policies: () => P.policiesView(w), systems: () => P.systemsView(w), log: () => P.logView(w, ui.filter) }[ui.command](),
+    command: () => P.commandTabs(w, ui.command) + { station: () => P.stationView(w), tree: () => treeView(w), quests: () => P.questsView(w, ui.quest, ui.dropping), trade: () => P.tradeView(w, ui.barter), stores: () => P.productionView(w), inventory: () => P.inventoryView(w, ui.stock), orders: () => P.ordersView(w), policies: () => P.policiesView(w), systems: () => P.systemsView(w), log: () => P.logView(w, ui.filter) }[ui.command](),
     charts: () => P.chartsView(w, ui.chart, ui.range),
     space: () => (q.sel && q.sel !== 'list' ? spacePage(w, q.sel, q.tab, q.moons, q.moon, X.view, ui.plan) : spaceList(w, ui.plan, X.view)),
     alerts: () => P.alertsView(w, ui.held != null && !ui.speed, ui.atab), menu: () => P.menuView(w, ui.menu, canSave, conf, ui.book, ui.q) }[tab];
-  if (land) put(panel, P.landingView(w, land)); else if (ev) put(panel, P.eventView(w, ev)); else if (v) put(panel, v()); reread(panel);
+  const treeful = tab === 'command' && ui.command === 'tree' && !land && !ev, same = treeful && panel.classList.contains('treeful'); panel.classList.toggle('treeful', treeful);
+  if (land) put(panel, P.landingView(w, land)); else if (ev) put(panel, P.eventView(w, ev)); else if (v) (same ? renew : put)(panel, v()); if (treeful) settleTree(w); reread(panel);
   const world = tab === 'space' && !wide.matches; sheet.hidden = world ? !q.sel && !ui.plan : !ui.sel || (tab !== 'ship' && !wide.matches) || tab === 'space';
   if (!sheet.hidden) put(sheet, world ? (!q.sel || q.sel === 'list' ? spaceList(w, ui.plan, X.view) + (ui.plan ? '' : '<button class="wide" data-a="body:">Close</button>') : spacePage(w, q.sel, q.tab, q.moons, q.moon, X.view, ui.plan)) : ui.sel.type === 'crew' ? P.crewSheet(w, w.crew[ui.sel.id], ui.follow) : ui.sel.type === 'hand' ? P.handSheet(w, w.hands[ui.sel.id]) : ui.sel.type === 'equip' ? P.equipSheet(w, ui.sel.id) : ui.sel.type === 'craft' ? P.craftSheet(w, ui.sel.id, ui.plan?.craft === ui.sel.id ? ui.plan : null) : ui.sel.type === 'wing' ? P.wingSheet(w, ui.sel.id) : P.roomSheet(w, ui.sel.id, { item: ui.once, trip: ui.trip, graph: ui.graph }));
   $('big').hidden = !ui.big; put($('big'), ui.big ? P.roomGraph(w, ui.big, ui.graph, ui.range, true) : ''); reread($('big')); reread(sheet); backBtn();
@@ -180,7 +182,7 @@ function select(sel, centre) {
   shut(); if (sel?.type === 'crew' && w.crew[sel.id].status === 'away') centre = !wide.matches || ui.tab === 'space';
   if (ui.plan && !(sel?.type === 'craft' && sel.id === ui.plan.craft)) ui.plan = null;
   if (sel?.type === 'wing' && !(ui.sel?.type === 'wing' && ui.sel.id === sel.id)) pick('wing', 'rooms');
-  if (sel?.type === 'room' && !(ui.sel?.type === 'room' && ui.sel.id === sel.id)) pick('room', 'room'); // another room opens on its first tab
+  if (sel?.type === 'room' && !(ui.sel?.type === 'room' && ui.sel.id === sel.id)) pick('room', { bridge: 'stations', comms: 'watch' }[sel.id] || 'room'); // another room opens on its first tab
   ui.sel = sel; ui.follow = false; $('sheet').scrollTop = 0;
   if (sel && centre) { if (!wide.matches) ui.tab = 'ship'; else if (['alerts', 'space'].includes(ui.tab)) { ui.tab = 'crew'; refresh(true); } look(sel); }
 }
@@ -257,9 +259,11 @@ const ACTIONS = {
   alarm() { const l = majorsNow(); if (!l.length) return; const i = l.findIndex((x) => x.k === ui.shownAlarm), m = ui.flash ? l[0] : l[(i + 1) % l.length]; ui.flash = false; ui.shownAlarm = m.k; if (ui.jobs) unfold(false); ui.event = null; if (m.incident) { ui.tab = 'ship'; ACTIONS.tab('alerts'); } else if (m.event != null) ACTIONS.event(m.event); else select({ type: 'room', id: m.room }, true); }, job(id) { const x = w.jobs.find((j) => j.id === +id); if (!x) return; unfold(false); go(P.goTo(jobState(w, x))); },
   stores() { ui.stores = !ui.stores; }, stock(k) { if (ui.tab !== 'command' || ui.command !== 'inventory') ACTIONS.tab('command/inventory'); ui.stock = k; },
   // To where a thing is made, with that thing already chosen; and to a piece of restoring, wherever it is.
-  makeit(k) { ui.once = k; ACTIONS.queue(placeOf(k)); }, project(id) { const p = PROJECTS[id]; if (p.kind === 'annex' || (p.kind === 'wing' && w.sealed.includes(id))) ACTIONS.wing(id); else if (p.kind === 'ancient') ACTIONS.improve(id); else ACTIONS.tab('command/station'); },
+  makeit(k) { ui.once = k; ACTIONS.queue(placeOf(k)); }, project(id) { const p = PROJECTS[id]; if (p.kind === 'annex' || (p.kind === 'wing' && w.sealed.includes(id))) ACTIONS.wing(id); else if (p.kind === 'ancient' || p.kind === 'better') ACTIONS.improve(id); else ACTIONS.tab('command/station'); },
+  // The tech tree. Nothing is begun there: it only leads to where that is done.
+  tree(id) { if (id && !(ui.tab === 'command' && ui.command === 'tree')) { ACTIONS.tab('command/tree'); forgetTree(); } chooseNode(id); }, treenext() { if (!chooseNext(w)) toast({ text: 'Nothing can be begun at the moment.' }); }, treezoom(k) { zoomTree(+k); },
   // What is being dug up, and where; what has been; and what can be built from it.
-  ruins(id) { ACTIONS.body(id); ACTIONS.spacetab('ruins'); }, finds() { select({ type: 'room', id: 'xenoarch' }, true); pick('room', 'finds'); }, improve(id) { select({ type: 'room', id: PROJECTS[id].room }, true); pick('room', 'improve'); },
+  ruins(id) { ACTIONS.body(id); ACTIONS.spacetab('ruins'); }, finds() { select({ type: 'room', id: 'xenoarch' }, true); pick('room', 'finds'); }, improve(id) { select({ type: 'room', id: PROJECTS[id].room }, true); pick('room', 'improve'); refresh(true); const d = $('pj-' + id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } },
   resolve(s) { const [id, option] = s.split(':'); command(w, 'resolve', { id: +id, option }); release(); thaw(); $('panel').scrollTop = 0; },
   // Something serious takes the whole screen, over the room where it is happening.
   event(id) { if (!id) return shut(); const s = w.scenes.find((x) => x.id === +id); if (!s) return; const on = areaOf(s) || s.room; if (ui.tab !== 'ship' || ui.sel?.id !== on) select({ type: areaOf(s) ? 'wing' : 'room', id: on }, true); hold(); ui.event = s.id; $('panel').scrollTop = 0; },
@@ -318,7 +322,7 @@ const ACTIONS = {
 };
 // Into the ship, from the main menu: everything on the screen starts afresh.
 function play() {
-  trail.length = 0; unfold(false); $('toast').className = '';
+  trail.length = 0; forgetTree(); unfold(false); $('toast').className = '';
   Object.assign(ui, { home: null, stores: false, told: null, confirm: false, speed: PLAY, plan: null, book: '', space: { sel: null, tab: 'about', moons: 'major', moon: null }, sel: null, big: null, follow: false, order: null, alert: null, held: null, event: null, known: new Set(), flash: false, froze: null, shownAlarm: null, news: 0, dire: 0, quest: null, dropping: null, barter: null, land: null, left: {}, tab: wide.matches ? 'crew' : 'ship' });
   ui.command = w.restore ? 'station' : ui.command === 'station' ? 'quests' : ui.command;
   for (const m of majorsNow()) ui.known.add(m.k); // whatever was going on already is known about
@@ -396,8 +400,8 @@ addEventListener('keydown', (e) => {
 
 // --- map gestures: drag, pinch, wheel, tap ---
 const map = $('map'), ptr = new Map(); let moved = 0, pinch = 0, twist = null, wrung = 0, turning = false;
-// The system can be turned about its star: with two fingers, or by dragging with the right button of a mouse.
-const turnable = () => ui.tab === 'space' && !X.view;
+// The system can be turned about its star, and so can the stars near by: with two fingers, or by dragging with the right button of a mouse.
+const turnable = () => ui.tab === 'space' && (!X.view || X.view === 'cluster');
 map.addEventListener('contextmenu', (e) => e.preventDefault());
 const at = (e) => { const r = map.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 map.addEventListener('pointerdown', (e) => { map.setPointerCapture(e.pointerId); if (!ptr.size) moved = 0; ptr.set(e.pointerId, at(e)); pinch = 0; twist = null; wrung = 0; turning = e.button === 2; if (turning) moved = 99; });

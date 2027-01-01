@@ -1,7 +1,8 @@
 // Ships that go by, and what they have to sell. See sim/trade.js for how a bargain is struck.
 // What a unit of anything is worth, to somebody with no strong feelings about it.
 export const WORTH = { fuel: 0.4, ore: 0.5, water: 0.12, food: 0.7, crops: 0.5, meals: 1.2, parts: 2, medical: 3, iron: 1, copper: 1.7, silicon: 1.7, titanium: 4.5, carbon: 1.2, rare: 8, wire: 2.4, circuit: 4.5, bearing: 2, seal: 2.2, plate: 4, motor: 6,
-  greens: 0.8, nutri: 0.6, meat: 1.8, garden: 1.4, roast: 1.8, fine: 3, hydrogen: 0.8, lox: 1, nitrogen: 0.7, argon: 1.6, lithium: 2.2, gas: 1.1, salt: 1.2, tablet: 2, scrub: 2.2, feed: 1.4, foam: 2, silver: 7, xenon: 9, platinum: 15, diamond: 18, servo: 11, nerve: 8, muscle: 4, cell: 12, logic: 24, probe: 6, probe2: 14, probe3: 34 };
+  greens: 0.8, nutri: 0.6, meat: 1.8, garden: 1.4, roast: 1.8, fine: 3, hydrogen: 0.8, lox: 1, nitrogen: 0.7, argon: 1.6, lithium: 2.2, gas: 1.1, salt: 1.2, tablet: 2, scrub: 2.2, feed: 1.4, foam: 2, silver: 7, xenon: 9, platinum: 15, diamond: 18, servo: 11, nerve: 8, muscle: 4, cell: 12, logic: 24, probe: 6, probe2: 14, probe3: 34,
+  nickel: 2, aluminium: 1.8, tungsten: 9, uranium: 14, helium: 2, helium3: 16, neon: 5, boron: 6, phosphorus: 3, sulphur: 2, chlorine: 2, magnet: 16, alloy: 14, glass: 11, lens: 20, pin: 24 };
 
 // What sort of ship it is: how much it carries, how many hours it stays, how many different things it will
 // buy besides what it came for, and whether it will take equipment.
@@ -35,10 +36,10 @@ export const TRADERS = [
 const S = (at, name, theme, says) => ({ id: `at-${at}`, at, name, cls: 'station', ...THEMES[theme], says });
 const THEMES = {
   forge: { hull: 'foundry', kind: 'A foundry', greed: 1.05, sells: { iron: [24, 60], copper: [12, 34], plate: [6, 16], silicon: [12, 30], wire: [8, 20], motor: [2, 7] }, gear: ['sledge', 'hardsuit'], wants: ['food', 'water', 'meals', 'lox'] },
-  town: { hull: 'market', kind: 'A market', greed: 1.1, sells: { crops: [24, 60], food: [30, 70], medical: [8, 22], salt: [10, 26], seal: [6, 14], tablet: [8, 20] }, gear: ['camp', 'aidkit', 'ropes'], wants: ['titanium', 'circuit', 'rare', 'fuel', 'fine'] },
-  gas: { hull: 'bellows', kind: 'A scoop station', greed: 1, sells: { fuel: [70, 180], argon: [8, 24], hydrogen: [14, 36], nitrogen: [12, 30], xenon: [1, 4], gas: [8, 22] }, gear: ['lantern'], wants: ['meals', 'crops', 'parts', 'bearing', 'medical'] },
-  ice: { hull: 'crystal', kind: 'An ice works', greed: 1, sells: { water: [80, 200], lox: [14, 40], nitrogen: [10, 28], lithium: [4, 14], scrub: [6, 18] }, gear: ['fieldsuit', 'samples'], wants: ['fuel', 'motor', 'roast', 'garden', 'plate'] },
-  rock: { hull: 'digging', kind: 'A miners’ post', greed: 0.95, sells: { ore: [40, 100], titanium: [4, 14], rare: [1, 5], silver: [2, 6], carbon: [8, 24], lithium: [4, 12] }, gear: ['digkit', 'ropes'], wants: ['meals', 'greens', 'foam', 'wire', 'water'] },
+  town: { hull: 'market', kind: 'A market', greed: 1.1, sells: { crops: [24, 60], food: [30, 70], medical: [8, 22], salt: [10, 26], seal: [6, 14], tablet: [8, 20], phosphorus: [3, 10], chlorine: [4, 12] }, gear: ['camp', 'aidkit', 'ropes'], wants: ['titanium', 'circuit', 'rare', 'fuel', 'fine'] },
+  gas: { hull: 'bellows', kind: 'A scoop station', greed: 1, sells: { fuel: [70, 180], argon: [8, 24], hydrogen: [14, 36], nitrogen: [12, 30], xenon: [1, 4], gas: [8, 22], helium: [8, 24], neon: [3, 10] }, gear: ['lantern'], wants: ['meals', 'crops', 'parts', 'bearing', 'medical'] },
+  ice: { hull: 'crystal', kind: 'An ice works', greed: 1, sells: { water: [80, 200], lox: [14, 40], nitrogen: [10, 28], lithium: [4, 14], scrub: [6, 18], boron: [2, 7] }, gear: ['fieldsuit', 'samples'], wants: ['fuel', 'motor', 'roast', 'garden', 'plate'] },
+  rock: { hull: 'digging', kind: 'A miners’ post', greed: 0.95, sells: { ore: [40, 100], titanium: [4, 14], rare: [1, 5], silver: [2, 6], carbon: [8, 24], lithium: [4, 12], nickel: [6, 18], aluminium: [6, 18] }, gear: ['digkit', 'ropes'], wants: ['meals', 'greens', 'foam', 'wire', 'water'] },
 };
 export const STATIONS = [
   S('cinder', 'Tithe Barn', 'forge', 'They keep to the dark side, and move the whole station along every evening. They have never once been late.'), S('veil', 'Veil Halt', 'gas', 'It floats in the top of the cloud. Nobody has seen the ground, and nobody has asked to.'),

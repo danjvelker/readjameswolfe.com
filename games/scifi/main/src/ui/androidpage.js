@@ -1,18 +1,18 @@
 // The Robotics Laboratory: the android on the bench, the parts it wants, and the ones that are
 // already walking about. HTML only.
-import { PIECES, PACES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=e953a77607';
-import { PRODUCTS, CHEMICALS } from '../data/products.js?v=e953a77607';
-import { RES_NAMES, METALS, costText } from '../data/materials.js?v=e953a77607';
-import { HANDS } from '../data/hands.js?v=e953a77607';
-import { WORK } from '../data/work.js?v=e953a77607';
-import { ROOM } from '../sim/map.js?v=e953a77607';
-import { building, canBegin, isDone, isReady, partDone, missing, wholeDone, shortfall, stageOf, isLoose, canDo, SCARCE } from '../sim/androids.js?v=e953a77607';
-import { placeOf } from '../sim/queue.js?v=e953a77607';
-import { roomFor, handsOf, doingNow } from '../sim/hands.js?v=e953a77607';
-import { alive, cap, dayOf, lower } from '../sim/util.js?v=e953a77607';
-import { cmd, meter } from './tradepage.js?v=e953a77607';
-import { esc, tip } from './tips.js?v=e953a77607';
-import { icon } from './icons.js?v=e953a77607';
+import { PIECES, PACES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=6c415b09ab';
+import { PRODUCTS, CHEMICALS } from '../data/products.js?v=6c415b09ab';
+import { RES_NAMES, METALS, costText } from '../data/materials.js?v=6c415b09ab';
+import { HANDS } from '../data/hands.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { ROOM } from '../sim/map.js?v=6c415b09ab';
+import { building, canBegin, isDone, isReady, partDone, missing, wholeDone, shortfall, stageOf, isLoose, canDo, SCARCE } from '../sim/androids.js?v=6c415b09ab';
+import { placeOf } from '../sim/queue.js?v=6c415b09ab';
+import { roomFor, handsOf, doingNow } from '../sim/hands.js?v=6c415b09ab';
+import { alive, cap, dayOf, lower } from '../sim/util.js?v=6c415b09ab';
+import { cmd, meter } from './tradepage.js?v=6c415b09ab';
+import { esc, tip } from './tips.js?v=6c415b09ab';
+import { icon } from './icons.js?v=6c415b09ab';
 
 const KEYS = Object.keys(PIECES), EIGHT = KEYS.slice(0, 8), costs = costText, list = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 const at = (w, k) => alive(w).filter((c) => c.act?.taskKey === `assemble:${k}` && c.act.phase === 'do');

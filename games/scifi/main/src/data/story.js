@@ -9,7 +9,7 @@
 // won. What becomes of it depends on who is aboard: a choice may need somebody who knows `least` so
 // much of a subject, and when it goes wrong it goes somewhere else, and is not over.
 export const STORY = [
-  { id: 'engines', kind: 'story', chapter: 'The engines', title: 'The other nine tenths', from: 'engineering', room: 'engine', begins: 0.3,
+  { id: 'engines', kind: 'story', chapter: 'The engines', title: 'The other nine tenths', from: 'engineering', room: 'engine', begins: 4.5,
     text: 'The engines hold the ship in its orbit. It is all that they have done for as long as anybody can remember. {who} has been reading the plates on them, and says that this is about a tenth of what they are for. They were built to go somewhere.',
     reward: 'Engines that could take the ship away from here, and burn less while they wait.', takes: 'Seven steps, handed between Engineering, Metallurgy and Science.', start: 'survey',
     steps: {

@@ -1,9 +1,9 @@
 // Shown in the menu. Keep in step with package.json and CHANGELOG.md.
-export const VERSION = '0.29';
+export const VERSION = '0.31';
 export const CHANGES = [
-  'Somebody was here before us. Send a probe, scan the ground of a world where people once lived, and send a party down with spades.',
-  'There is a Xenoarchaeology wing to fit out. What is dug up is kept and studied there, and begins to make sense once there is enough of it.',
-  'What the ancients knew can be built into the ship: twelve improvements, in rooms all over it. Very rarely, one of the ancients is still about.',
-  'A stranded shuttle can be fetched by the ship itself, or can call for help and see who comes.',
-  'Two new quests, and the version number is at the top of Settings.',
+  'The tech tree, under Command: every upgrade, every wing and every new installation, and what each of them waits for. Drag it about, tap anything, and go straight to where it is done.',
+  'What next? goes from one thing that can be begun to the next.',
+  'Story mode: nothing else can be begun until the engines run.',
+  'Story mode: the reactor can only carry two wings at first. Three new upgrades in the Reactor Room make it four, seven and ten.',
+  'Shields come sooner, and are made of simpler things. In Story mode, the jump coils want the Signals wing, and lasers want nine wings open.',
 ];

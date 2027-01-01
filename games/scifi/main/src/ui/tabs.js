@@ -1,6 +1,6 @@
 // Rows of tabs that slide sideways, so that a long page can be several short ones. Which tab is
 // showing is remembered here, for each row, until the page is reloaded; main.js calls `pick`.
-import { esc } from './tips.js?v=e953a77607';
+import { esc } from './tips.js?v=6c415b09ab';
 
 export const picks = {};
 export const pick = (row, key) => { picks[row] = key; };

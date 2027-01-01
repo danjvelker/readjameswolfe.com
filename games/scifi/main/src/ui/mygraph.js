@@ -1,15 +1,15 @@
 // The commander's own graphs, three of them: up to six lines, of anything, on one sheet. They are measured in all sorts of
 // things, so on one sheet every line is drawn as a share of its own highest point, and read off in its own
 // figures; or each can have a small sheet to itself, with its own scale. What is on them is in w.data.
-import { stock, partsOf, STOCKS, inUse } from '../sim/forecast.js?v=e953a77607';
-import { LINES, SHEETS, graphOf } from '../sim/commands.js?v=e953a77607';
-import { barred } from '../sim/map.js?v=e953a77607';
-import { DAY } from '../sim/util.js?v=e953a77607';
-import { SHELVES, GROUPS, named, plot, fmt, nice, thin, past, tidesOf } from './charts.js?v=e953a77607';
-import { cmd } from './tradepage.js?v=e953a77607';
-import { tabbed } from './tabs.js?v=e953a77607';
-import { esc } from './tips.js?v=e953a77607';
-import { icon, hasIcon } from './icons.js?v=e953a77607';
+import { stock, partsOf, STOCKS, inUse } from '../sim/forecast.js?v=6c415b09ab';
+import { LINES, SHEETS, graphOf } from '../sim/commands.js?v=6c415b09ab';
+import { barred } from '../sim/map.js?v=6c415b09ab';
+import { DAY } from '../sim/util.js?v=6c415b09ab';
+import { SHELVES, GROUPS, named, plot, fmt, nice, thin, past, tidesOf } from './charts.js?v=6c415b09ab';
+import { cmd } from './tradepage.js?v=6c415b09ab';
+import { tabbed } from './tabs.js?v=6c415b09ab';
+import { esc } from './tips.js?v=6c415b09ab';
+import { icon, hasIcon } from './icons.js?v=6c415b09ab';
 
 // Six that stay apart for colour-blind eyes on this background. A line keeps its own whatever happens to the others.
 export const INKS = ['#2fa873', '#c98500', '#5b8fe0', '#d55181', '#8f7be8', '#d95926'];

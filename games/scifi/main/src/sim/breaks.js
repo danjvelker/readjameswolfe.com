@@ -1,21 +1,21 @@
 // What one person does when something in them gives. Two routes: stress past their
 // limit (a snap), or long boredom (a whim). Snaps that break rules are done quietly:
 // the log reports the damage, never the culprit, unless somebody saw.
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { INTERESTS } from '../data/interests.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { HYBRIDS, GRAFTS } from '../data/beliefs.js?v=e953a77607';
-import { ROOM, shut } from './map.js?v=e953a77607';
-import { skill } from './crew.js?v=e953a77607';
-import { begin } from './activities.js?v=e953a77607';
-import { setHazard, equipName, hurt, use, add } from './systems.js?v=e953a77607';
-import { recordViolation } from './security.js?v=e953a77607';
-import { notice, expose } from './phenomena.js?v=e953a77607';
-import { limit, reputation, emptyRooms, DAY } from './strain.js?v=e953a77607';
-import { clamp, chance, range, int, pick, weighted, log, think, remember, alive, byId } from './util.js?v=e953a77607';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { INTERESTS } from '../data/interests.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { HYBRIDS, GRAFTS } from '../data/beliefs.js?v=6c415b09ab';
+import { ROOM, shut } from './map.js?v=6c415b09ab';
+import { skill } from './crew.js?v=6c415b09ab';
+import { begin } from './activities.js?v=6c415b09ab';
+import { setHazard, equipName, hurt, use, add } from './systems.js?v=6c415b09ab';
+import { recordViolation } from './security.js?v=6c415b09ab';
+import { notice, expose } from './phenomena.js?v=6c415b09ab';
+import { limit, reputation, emptyRooms, DAY } from './strain.js?v=6c415b09ab';
+import { clamp, chance, range, int, pick, weighted, log, think, remember, alive, byId } from './util.js?v=6c415b09ab';
 
 const fondest = (w, c) => w.phenomena.filter((p) => p.type === 'specimen' && !w.specimens[p.creature].gone && (c.awe[p.id] || 0) > 35).sort((a, b) => c.awe[b.id] - c.awe[a.id])[0];
-const machineRooms = (w) => emptyRooms(w).filter((r) => ROOM[r].equip.some((e) => EQUIPMENT[e.type].machine && e.type !== 'core' && !w.equip[e.id].broken));
+const machineRooms = (w) => emptyRooms(w).filter((r) => ROOM[r].equip.some((e) => EQUIPMENT[e.type].machine && e.type !== 'core' && !w.equip[e.id].broken && !w.equip[e.id].off));
 const go = (w, c, kind, label, room, payload, note) => { begin(w, c, { kind, label, room, score: 99, payload }); c.mind = { t: w.t, note, chosen: label, options: [] }; };
 
 export const SNAPS = {
@@ -32,7 +32,7 @@ export function sneak(w, c, deed, rooms) { if (!rooms.length) return SNAPS.tantr
 export const DEEDS = {
   arson(w, c, r) { recordViolation(w, c, 'arson', `setting fire to the ${ROOM[r].name}`); setHazard(w, r, 'fire', 32, `Fire in the ${ROOM[r].name}!`, { why: 'Nobody can say how it started.' }); },
   tamper(w, c, r) {
-    const e = pick(w, ROOM[r].equip.filter((x) => EQUIPMENT[x.type].machine && !w.equip[x.id].broken)); if (!e) return; const q = w.equip[e.id]; q.broken = true; q.cond = Math.min(q.cond, 12); q.faults++;
+    const e = pick(w, ROOM[r].equip.filter((x) => EQUIPMENT[x.type].machine && !w.equip[x.id].broken && !w.equip[x.id].off)); if (!e) return; const q = w.equip[e.id]; q.broken = true; q.cond = Math.min(q.cond, 12); q.faults++;
     recordViolation(w, c, 'tamper', `wrecking ${equipName(w, e.id)}`); log(w, 'ship', `${equipName(w, e.id)} in the ${ROOM[r].name} has stopped working. It was fine an hour ago.`, { room: r, sev: 2, why: 'Somebody has cut a cable. It was a neat cut.' });
   },
   forge(w, c) {

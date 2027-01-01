@@ -1,14 +1,14 @@
 // The cultures aboard, and the crews the ship cannot do without. Cargo drifts toward
 // being a kingdom, and the scientists toward being a priesthood. Nothing stops either for
 // good: they can be pushed back, and it always hurts somebody's feelings.
-import { WING, SIDES, DECREES, WANTS, VITAL, CURBS, QUIRKS, OMENS } from '../data/wings.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { ROOM, baseOf, shut } from './map.js?v=e953a77607';
-import { skill } from './crew.js?v=e953a77607';
-import { use, add } from './systems.js?v=e953a77607';
-import { turnOut } from './trade.js?v=e953a77607';
-import { reputation, precedent } from './strain.js?v=e953a77607';
-import { clamp, chance, pick, int, log, think, remember, alive, byId, cap, lower, DAY } from './util.js?v=e953a77607';
+import { WING, SIDES, DECREES, WANTS, VITAL, CURBS, QUIRKS, OMENS } from '../data/wings.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { ROOM, baseOf, shut } from './map.js?v=6c415b09ab';
+import { skill } from './crew.js?v=6c415b09ab';
+import { use, add } from './systems.js?v=6c415b09ab';
+import { turnOut } from './trade.js?v=6c415b09ab';
+import { reputation, precedent } from './strain.js?v=6c415b09ab';
+import { clamp, chance, pick, int, log, think, remember, alive, byId, cap, lower, DAY } from './util.js?v=6c415b09ab';
 
 export const wingsState = () => ({
   wings: Object.fromEntries(Object.keys(WING).map((k) => [k, { pride: WING[k].start, lead: null, title: null, customs: 0, slack: 0, free: false, omens: k === 'arcana' ? 8 : 0, told: 0, hoard: { food: 0, parts: 0 }, curbed: -9999, sore: 0 }])),

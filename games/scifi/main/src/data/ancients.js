@@ -177,7 +177,7 @@ export const PLACE_IDS = Object.keys(PLACES);
 // work in some part of the ship. They are projects, like those in data/restore.js.
 const DIG = ['Xenoarchaeology', 'Mechanical Engineering', 'Scavenging'], MAKE = ['Metallurgy', 'Fabrication', 'Machining'], OLD = ['Xenoarchaeology', 'Anomaly Analysis', 'Machine Communion'], PIPES = ['Life Support Engineering', 'Welding', 'Mechanical Engineering'];
 export const WING = { name: 'Xenoarchaeology wing', say: 'It was built with the rest of the ship, for somebody who was going to come and did not. There are crates in the passage, addressed to them.',
-  gives: ['Scans for ruins, on any world where somebody once lived', 'Digging parties', 'Somewhere to keep what they find, and to work it out'], needs: [['open', 'cargo']],
+  gives: ['Scans for ruins, on any world where somebody once lived', 'Digging parties', 'Somewhere to keep what they find, and to work it out'], needs: [['open', 'cargo'], ['built', 'feed1']],
   stages: [['Move the crates', 'They are labelled “This Way Up”, on every side.', 2, {}, ['Endurance', 'Logistics', 'Scavenging'], { hands: 3 }], ['Run the pipes', 'Air in, dust out. There is going to be a great deal of dust.', 3, { parts: 8, iron: 8 }, PIPES, { hands: 2 }], ['Put up the shelves', 'Nobody knows how big the things will be. They have been made adjustable.', 3, { iron: 10, wire: 3 }, DIG, { hands: 3 }]] };
 const work = (of, step, room, name, say, give, effect, stages) => ({ of, step, room, name, say, gives: [give], needs: [['learned', of, step]], ...effect, stages });
 export const OLD_WORKS = {

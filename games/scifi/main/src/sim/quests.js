@@ -1,33 +1,36 @@
 // Quests: long jobs with steps, choices and an ending. The rows are in data/quests.js, and nothing
 // in here knows about any one of them. A quest leans on what is there already: flights home from a
 // place, work that people pick up like any other, stores handed over, and the state of the ship.
-import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=e953a77607';
-import { SCALE, ROOMS } from '../data/ship.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { skill, bestSkill } from './crew.js?v=e953a77607';
-import { add, use, hurt, setHazard, CAPS } from './systems.js?v=e953a77607';
-import { find, chartName } from './missions.js?v=e953a77607';
-import { hasBoon } from './boons.js?v=e953a77607';
-import { slacken } from './troubles.js?v=e953a77607';
-import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
-import { woe } from './settings.js?v=e953a77607';
-import { GEAR } from '../data/gear.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { stow } from './stores.js?v=e953a77607';
-import { outbreak, afflict, patients, illsOf } from './health.js?v=e953a77607';
-import { inOrbit } from './orbit.js?v=e953a77607';
-import { scanned } from './scans.js?v=e953a77607';
-import { met, knows } from './digs.js?v=e953a77607';
-import { ANCIENT_IDS, OLD_WORKS } from '../data/ancients.js?v=e953a77607';
-import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=e953a77607';
+import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=6c415b09ab';
+import { SCALE, ROOMS } from '../data/ship.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { skill, bestSkill } from './crew.js?v=6c415b09ab';
+import { add, use, hurt, setHazard, CAPS } from './systems.js?v=6c415b09ab';
+import { find, chartName } from './missions.js?v=6c415b09ab';
+import { hasBoon } from './boons.js?v=6c415b09ab';
+import { slacken } from './troubles.js?v=6c415b09ab';
+import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
+import { woe } from './settings.js?v=6c415b09ab';
+import { GEAR } from '../data/gear.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { stow } from './stores.js?v=6c415b09ab';
+import { outbreak, afflict, patients, illsOf } from './health.js?v=6c415b09ab';
+import { inOrbit } from './orbit.js?v=6c415b09ab';
+import { scanned } from './scans.js?v=6c415b09ab';
+import { met, knows } from './digs.js?v=6c415b09ab';
+import { ANCIENT_IDS, OLD_WORKS } from '../data/ancients.js?v=6c415b09ab';
+import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=6c415b09ab';
 
 const HOUR = 60;
 export const MOST = 4; // under way at once, not counting anything urgent
 const BOARD = 4, STANDS = 5 * DAY, REST = 6 * DAY, AGAIN = 20 * DAY; // offers at once, how long one stands, and how long before it comes round again
 const QUIET = 1.5 * DAY; // nobody asks for anything until the ship has been running for a day and a half
-export const questsState = () => ({ quests: [], questNext: 360 + QUIET + 0.5 * DAY, urgentNext: 360 + 7 * DAY, anomalyNext: 360 + 3.8 * DAY, questSeen: {}, told: {} }); // told: how each part of the main story ended
+export const questsState = () => ({ quests: [], questNext: 360 + QUIET + 0.5 * DAY, urgentNext: 360 + 7 * DAY, anomalyNext: 360 + 3.8 * DAY, questSeen: {}, told: {}, opened: false }); // told: how each part of the main story ended
 
+// Filled in by sim/sagas.js, which knows how to make up somebody remarkable.
+export const guests = { make: null };
+export const guestOf = (q) => dataOf(q).guest || null;
 export const dataOf = (q) => QUEST[q.kind];
 export const stepOf = (q) => dataOf(q).steps[q.step] || null;
 export const underway = (w) => w.quests.filter((q) => q.state === 'on');
@@ -44,7 +47,7 @@ export const waiting = (w) => w.quests.filter((q) => (q.state === 'offered' && !
 const plain = (s) => s.replace(/\*/g, ''); // *a ship’s name* is set in italics on the page, and nowhere else
 export const words = (w, q, s) => s.replace(/\{who\}/g, q.name || byId(w, q.who).name);
 const say = (w, q, s) => plain(words(w, q, s));
-const CALLS = ['barter', 'envoy', 'saga']; // these are asked for by somebody who is not aboard
+const CALLS = ['barter', 'envoy', 'saga', 'guest']; // these are asked for by somebody who is not aboard
 export const giver = (w, q) => (CALLS.includes(dataOf(q).kind) ? null : byId(w, q.who)); // null when it is another ship that is asking
 
 // Amounts are written for the small ship. The large one has more, and is asked for more.
@@ -106,12 +109,12 @@ export function grant(w, q, f = {}) {
   if (f.points) for (const k in f.points) w.labs[k] += f.points[k];
   if (f.trays) for (const e of w.equip) if (EQUIP_SPOTS[e.id].type === 'tray') { e.health = clamp(e.health + f.trays, 6, 100); if (f.trays < -50) e.growth = 0; }
   if (f.fix) { const l = w.equip.filter((e) => EQUIPMENT[EQUIP_SPOTS[e.id].type].machine).sort((a, b) => b.broken - a.broken || a.cond - b.cond).slice(0, f.fix); for (const e of l) { e.broken = false; e.cond = Math.max(e.cond, 90); } got.push(`${many(l.length, 'machine', 'machines')} mended`); }
-  if (f.breaks) for (const e of shuffle(w, machinesIn(w, lit().map((r) => r.id)).filter((e) => !e.broken)).slice(0, f.breaks)) { e.broken = true; e.cond = Math.min(e.cond, 12); e.faults++; }
+  if (f.breaks) for (const e of shuffle(w, machinesIn(w, lit().map((r) => r.id)).filter((e) => !e.broken && !e.off)).slice(0, f.breaks)) { e.broken = true; e.cond = Math.min(e.cond, 12); e.faults++; }
   if (f.hurt) for (const c of shuffle(w, crew.filter((x) => x.status === 'ok')).slice(0, f.hurt)) hurt(w, c, Math.min(range(w, 12, 28), Math.max(0, c.needs.health - 8)), 'hurt when it went wrong');
   if (f.breaches) for (const r of shuffle(w, ['loading', 'cargo', 'observation', 'storage', 'archive', 'comms'])) { if (!f.breaches || shut(r) || w.rooms[r].hazard) continue; f = { ...f, breaches: f.breaches - 1 }; setHazard(w, r, 'breach', range(w, 30, 48), `The ${ROOM[r].name} has been holed.`, { fx: 'impact', why: plain(dataOf(q).title) + '. Nothing was done in time.' }); }
   for (const k of f.find || []) { const c = byId(w, q.who).status === 'dead' ? pick(w, crew) : byId(w, q.who); if (c) find(w, { site: stepSite(q) }, [c], k); }
   // Somebody who was helped would like to stay. If it is an old acquaintance, that is for sim/sagas.js.
-  if (f.recruit === 'saga') { const x = w.sagas.list.find((y) => y.id === dataOf(q).saga); if (x) { x.step = 'done'; x.at = w.t + Math.round(range(w, 0.8, 1.6) * DAY); } } else if (f.recruit) w.grateful = { t: w.t + Math.round(range(w, 0.4, 1) * DAY), title: plain(dataOf(q).title), occ: f.recruit };
+  if (f.recruit === 'saga') { const x = w.sagas.list.find((y) => y.id === dataOf(q).saga); if (x) { x.step = 'done'; x.at = w.t + Math.round(range(w, 0.8, 1.6) * DAY); } } else if (f.recruit === 'guest') { if (q.guest) w.grateful = { t: w.t + Math.round(range(w, 0.2, 0.5) * DAY), title: plain(dataOf(q).title), occ: q.guest.occ, who: q.guest }; } else if (f.recruit) w.grateful = { t: w.t + Math.round(range(w, 0.4, 1) * DAY), title: plain(dataOf(q).title), occ: f.recruit };
   if (f.reactor) meltdown(w);
   return got;
 }
@@ -137,7 +140,7 @@ function advance(w, q, more = '') {
   enter(w, q, s.to);
 }
 function finish(w, q, id) {
-  const d = dataOf(q), e = d.ends[id]; q.state = 'done'; q.closed = w.t; q.end = id; q.good = e.good; q.gained = grant(w, q, e.gain); w.questSeen[q.kind] = w.t; q.step = null;
+  const d = dataOf(q), e = d.ends[id]; q.state = 'done'; q.closed = w.t; q.end = id; q.good = e.good; q.gained = grant(w, q, e.gain); w.questSeen[q.kind] = w.t; q.step = null; delete q.guest;
   if (d.kind === 'story') { w.told[d.id] = id; stories(w); } if (d.kind === 'anomaly') w.anomalyNext = w.t + range(w, 3, 6) * DAY;
   log(w, 'command', `${plain(d.title)}. ${say(w, q, e.text)}`, { room: d.room, sev: 3, why: q.gained.length ? q.gained.join('. ') + '.' : e.good === false ? 'There was not enough time, or it was not used.' : '' });
   if (d.kind === 'urgent') w.urgentNext = w.t + int(w, 7, 12) * DAY / woe(w); w.questNext = Math.min(w.questNext, w.t + range(w, 0.4, 1.1) * DAY);
@@ -147,19 +150,24 @@ function finish(w, q, id) {
 // --- offers ------------------------------------------------------------------------------------
 export function open(w, d) {
   const l = alive(w).filter((c) => c.status === 'ok'), who = pick(w, l.filter((c) => c.dept === d.from).length ? l.filter((c) => c.dept === d.from) : l); if (!who) return null;
-  const q = { id: w.nextId++, kind: d.id, state: 'offered', t: w.t, until: w.t + STANDS, who: who.id, step: d.start, n: 0, tries: 0, got: {}, at: w.t, next: 0, auto: false, push: 1, log: [], end: null, seen: false }; w.quests.push(q); return q;
+  const q = { id: w.nextId++, kind: d.id, state: 'offered', t: w.t, until: w.t + STANDS, who: who.id, step: d.start, n: 0, tries: 0, got: {}, at: w.t, next: 0, auto: false, push: 1, log: [], end: null, seen: false }; w.quests.push(q);
+  if (d.guest && guests.make) { q.guest = guests.make(w, d.guest); q.name = q.guest.name; } return q;
 }
 const free = (w, d) => { const l = w.quests.filter((q) => q.kind === d.id); if (l.some((q) => q.state !== 'done')) return false; return l.length ? !!d.again && w.t - w.questSeen[d.id] > AGAIN : !(w.questSeen[d.id] && w.t - w.questSeen[d.id] < REST); };
 // Nobody asks for something that is round another star, unless going there is the point of it (`far`).
 const near = (w, d) => (d.far ? w.t > 7 * DAY : false) || !d.far && Object.values(d.steps).every((s) => !(s.site || s.at) || systemOf(s.site || s.at) === STAR_SYSTEM);
 // Nor for anything in a room that nobody can get into.
 const reachable = (d) => !shut(d.room) && Object.values(d.steps).every((s) => !shut(s.room)), here = (w, d) => reachable(d) && near(w, d) && (!d.when || WHEN[d.when](w));
-export function offer(w, kinds = ['voyage', 'project', 'barter', 'envoy'], quiet = false) {
-  const on = w.quests.filter((q) => q.state !== 'done').map((q) => dataOf(q).kind), l = QUESTS.filter((d) => kinds.includes(d.kind) && free(w, d) && (w.settings.timers || !d.days) && here(w, d) && (!d.at || d.at === w.system) && (w.t > 360 + 2.5 * DAY || d.early || LAYERS.includes(d.kind))); if (!l.length) return null;
-  const d = weighted(w, l, (x) => (w.questSeen[x.id] ? 0.3 : 1) * (on.includes(x.kind) ? 1 : 3)), q = open(w, d); if (!q) return null;
-  if (d.kind === 'anomaly') { begin(w, q); q.seen = false; log(w, 'odd', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: 'There is no hurry, and no harm in it that anybody can see. It is under Command, in Quests.' }); } else if (d.kind === 'urgent') { begin(w, q); if (d.open) grant(w, q, d.open); log(w, 'command', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: `${plain(d.stakes)} There are ${d.days} days. It is under Command, in Quests.` }); } else if (!quiet) log(w, 'command', d.kind === 'barter' ? `A hail from ${plain(d.from)}. ${say(w, q, d.text)}` : `${byId(w, q.who).name} has an idea. ${say(w, q, d.text)}`, { chars: d.kind === 'barter' ? [] : [q.who], room: d.kind === 'barter' ? 'comms' : d.room, sev: 2, why: 'It is under Command, in Quests.' });
+export function offer(w, kinds = ['voyage', 'project', 'barter', 'envoy', 'guest'], quiet = false, only = null) {
+  const on = w.quests.filter((q) => q.state !== 'done').map((q) => dataOf(q).kind), l = QUESTS.filter((d) => kinds.includes(d.kind) && (!only || only(d)) && free(w, d) && !(d.guest && guestSoon(w)) && (w.settings.timers || !d.days) && here(w, d) && (!d.at || d.at === w.system) && (w.t > 360 + 2.5 * DAY || d.early || LAYERS.includes(d.kind))); if (!l.length) return null;
+  const d = weighted(w, l, (x) => (w.questSeen[x.id] ? 0.3 : 1) * (on.includes(x.kind) ? 1 : 3) * (x.guest ? 2.2 : 1)), q = open(w, d); if (!q) return null;
+  if (d.kind === 'anomaly') { begin(w, q); q.seen = false; log(w, 'odd', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: 'There is no hurry, and no harm in it that anybody can see. It is under Command, in Quests.' }); } else if (d.kind === 'urgent') { begin(w, q); if (d.open) grant(w, q, d.open); log(w, 'command', `${plain(d.title)}. ${say(w, q, d.text)}`, { chars: [q.who], room: d.room, sev: 3, why: `${plain(d.stakes)} There are ${d.days} days. It is under Command, in Quests.` }); } else if (!quiet) log(w, 'command', CALLS.includes(d.kind) ? `A hail from ${plain(d.from)}. ${say(w, q, d.text)}` : `${byId(w, q.who).name} has an idea. ${say(w, q, d.text)}`, { chars: CALLS.includes(d.kind) ? [] : [q.who], room: d.room, sev: 2, why: 'It is under Command, in Quests.' });
   return q;
 }
+// Remarkable people are spaced out: one at a time, and some days between them.
+const guestSoon = (w) => w.t < 360 + 3.5 * DAY || w.quests.some((q) => guestOf(q) && (q.state !== 'done' || w.t - q.closed < 4 * DAY));
+// The first morning: two things to do, of different sorts, and it is a different two every voyage.
+function opening(w) { w.opened = true; const q = offer(w, ['project', 'voyage'], false, (d) => d.opening); if (q) offer(w, ['barter'], false, (d) => d.opening); }
 // The main story moves by itself: each part begins once those before it are finished.
 const ready = (w, d) => d.kind === 'story' && reachable(d) && !w.quests.some((q) => q.kind === d.id) && w.t >= 360 + Math.max(QUIET, (d.begins || 0) * DAY) && (d.after || []).every((k) => w.told[k]);
 function stories(w) {
@@ -190,7 +198,7 @@ export function act(w, { id, act: what, i, level }) {
   else if (what === 'accept' && q.state === 'offered' && room(w) > 0) { begin(w, q); log(w, 'command', `You have taken on ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { sev: 2, room: d.room, why: `First: ${plain(s.name)}.` }); }
   else if (what === 'decline' && q.state === 'offered') { w.questSeen[q.kind] = w.t; w.quests = w.quests.filter((x) => x !== q); log(w, 'command', `You have turned down ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { why: CALLS.includes(d.kind) ? 'They have taken it well enough.' : 'It may come up again.' }); }
   else if (q.state !== 'on') return;
-  else if (what === 'drop' && canDrop(q)) { if (d.kind === 'anomaly') w.anomalyNext = w.t + 3 * DAY; q.state = 'done'; q.closed = w.t; q.end = 'dropped'; q.good = null; q.gained = []; q.step = null; w.questSeen[q.kind] = w.t; log(w, 'command', `You have given up on ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { sev: 2, why: 'What has been handed over is not coming back.' }); }
+  else if (what === 'drop' && canDrop(q)) { if (d.kind === 'anomaly') w.anomalyNext = w.t + 3 * DAY; q.state = 'done'; q.closed = w.t; q.end = 'dropped'; q.good = null; q.gained = []; q.step = null; delete q.guest; w.questSeen[q.kind] = w.t; log(w, 'command', `You have given up on ${plain(d.title).replace(/^(A|The) /, (m) => m.toLowerCase())}.`, { sev: 2, why: 'What has been handed over is not coming back.' }); }
   else if (what === 'push') q.push = clamp(Math.round(+level) || 0, 0, 2);
   else if (what === 'give' && s.t === 'give') hand(w, q, s);
   else if (what === 'auto') q.auto = !q.auto;
@@ -258,7 +266,7 @@ export function questsStep(w) {
     if (q.until && w.t >= q.until && !['there', 'back'].includes(flightOut(w, q)?.flight.phase)) { finish(w, q, 'late'); continue; }
     if (q.until && isUrgent(q)) for (const left of WARN) if (q.until - w.t <= left && q.until - w.t > left - 10) log(w, 'command', `${plain(dataOf(q).title)}: ${left > DAY ? 'three days' : 'one day'} left. ${plain(s.name)}.`, { room: dataOf(q).room, sev: 3, key: `quest${q.id}-${left}`, cool: DAY, why: plain(dataOf(q).stakes) });
   }
-  if (w.jump) return; stories(w);
+  if (w.jump) return; if (!w.opened && w.t >= 360 + (w.restore ? 0.4 * DAY : QUIET + 30)) opening(w); stories(w);
   if (w.t >= w.anomalyNext) { w.anomalyNext = w.t + range(w, 3, 5) * DAY; if (!underway(w).some((q) => dataOf(q).kind === 'anomaly')) offer(w, ['anomaly']); }
   if (w.t >= w.questNext) { w.questNext = w.t + (w.t < 360 + 3 * DAY ? range(w, 0.4, 0.7) : range(w, 1.5, 2.6)) * DAY; if (offers(w).length < BOARD) offer(w); }
   if (w.t >= w.urgentNext) { w.urgentNext = w.t + int(w, 8, 13) * DAY / woe(w); if (!urgent(w) && w.reactor.online) offer(w, ['urgent']); }

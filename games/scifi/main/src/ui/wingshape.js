@@ -1,7 +1,7 @@
 // The outline of a whole wing: its rooms, with the walls and passages between them, and one smooth line
 // round the outside. Worked out from the plan the first time that it is wanted.
-import { MAP_W, MAP_H, AREAS } from '../data/ship.js?v=e953a77607';
-import { grid, idx, T, ROOM, roomIdAt } from '../sim/map.js?v=e953a77607';
+import { MAP_W, MAP_H, AREAS } from '../data/ship.js?v=6c415b09ab';
+import { grid, idx, T, ROOM, roomIdAt } from '../sim/map.js?v=6c415b09ab';
 
 // The true outline of a room with its corners cut off, or a round one.
 export const trim = (r) => { const { x, y, w, h } = r, c = r.shape?.cut; if (r.shape === 'round') return Array.from({ length: 48 }, (_, i) => [x + w / 2 * (1 + Math.cos(i * Math.PI / 24)), y + h / 2 * (1 + Math.sin(i * Math.PI / 24))]).flat(); return c && c.some(Boolean) ? [x + c[0], y, x + w - c[1], y, x + w, y + c[1], x + w, y + h - c[2], x + w - c[2], y + h, x + c[3], y + h, x, y + h - c[3], x, y + c[0]] : null; };

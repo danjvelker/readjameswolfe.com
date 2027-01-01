@@ -2,17 +2,17 @@
 // changes until the commander asks for it. It looks at ordinary use, at what is wanted at dinner, at
 // what other loops are going to need, and at whatever has fallen low. It knows nothing about quests,
 // trades or plans, so stocking up for those is still up to the commander.
-import { PRODUCTS, EVERY as DAYS } from '../data/products.js?v=e953a77607';
-import { METALS } from '../data/materials.js?v=e953a77607';
-import { WORK } from '../data/work.js?v=e953a77607';
-import { baseOf } from './map.js?v=e953a77607';
-import { madeIn, makers, loopOf, setLoop, labelFor, placeOf } from './queue.js?v=e953a77607';
-import { tableOf } from './table.js?v=e953a77607';
-import { rates } from './forecast.js?v=e953a77607';
-import { EVERY as FLIGHT_DAYS, setRota, rotaFor, fuelFor, tripById } from './missions.js?v=e953a77607';
-import { CAPS } from './systems.js?v=e953a77607';
-import { DAY } from './util.js?v=e953a77607';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=e953a77607';
+import { PRODUCTS, EVERY as DAYS } from '../data/products.js?v=6c415b09ab';
+import { METALS } from '../data/materials.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { baseOf } from './map.js?v=6c415b09ab';
+import { madeIn, makers, loopOf, setLoop, labelFor, placeOf } from './queue.js?v=6c415b09ab';
+import { tableOf } from './table.js?v=6c415b09ab';
+import { rates } from './forecast.js?v=6c415b09ab';
+import { EVERY as FLIGHT_DAYS, setRota, rotaFor, fuelFor, tripById } from './missions.js?v=6c415b09ab';
+import { CAPS } from './systems.js?v=6c415b09ab';
+import { DAY } from './util.js?v=6c415b09ab';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
 
 const ONCE = new Set(['Mishaps', 'Quests', 'Trade', 'Parties', 'Put aside by cargo', 'Cargo pods', 'The cupboard', 'Building an android']); // things that happened, and need not happen again
 const MAKING = new Set(['Cooking', WORK.process.label, ...Object.keys(PRODUCTS).map(labelFor)]); // counted from the loops instead

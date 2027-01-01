@@ -4,8 +4,8 @@
 // more often than not.
 //   G(planet, people, name, sort, how many, latitude and longitude or the name of a moon, what it is like)
 //   O(planet, people, name, sort, hull, how many, what it is like)
-import { SPECIES } from './species.js?v=e953a77607';
-import { placeById, systemOf, SYSTEMS } from './starsystem.js?v=e953a77607';
+import { SPECIES } from './species.js?v=6c415b09ab';
+import { placeById, systemOf, SYSTEMS } from './starsystem.js?v=6c415b09ab';
 
 export const SORTS = { city: 'City', town: 'Town', hold: 'Hold', fort: 'Fort', yard: 'Shipyard', court: 'Neutral ground', ark: 'Old ship, moored' };
 // The colour of their lamps, and of the trails that their ships leave.

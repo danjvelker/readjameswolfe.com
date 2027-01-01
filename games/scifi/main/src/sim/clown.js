@@ -1,10 +1,10 @@
 // The janitors. They clean, and they are clowns, and they do not see why it should be one at a time. They
 // make for whoever looks saddest, and for whoever is busiest, and it goes down very differently.
-import { DOING, LIFTED, NARKED, PRANKS } from '../data/clowning.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { skill, gainXp } from './crew.js?v=e953a77607';
-import { clamp, chance, pick, weighted, log, show, think, alive } from './util.js?v=e953a77607';
+import { DOING, LIFTED, NARKED, PRANKS } from '../data/clowning.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, shut } from './map.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { skill, gainXp } from './crew.js?v=6c415b09ab';
+import { clamp, chance, pick, weighted, log, show, think, alive } from './util.js?v=6c415b09ab';
 
 export const isClown = (c) => c.occ === 'custodian' && !c.fake;
 const awake = (o) => o.status === 'ok' && o.room && o.act && o.act.kind !== 'sleep';
@@ -24,7 +24,7 @@ const DO = {
   button(w) { w.reactor.stability = Math.max(20, w.reactor.stability - 4); }, duck(w, c, b) { think(w, b, 'There is a duck in it', b.drives.stoicism > 0.45 ? 4 : -4, 20); },
   seed(w, c) { for (const s of ROOM[c.room].equip) if (s.type === 'tray') w.equip[s.id].health = Math.min(100, w.equip[s.id].health + 8); },
 };
-const machine = (w, room) => { const l = (ROOM[room]?.equip || []).filter((s) => EQUIPMENT[s.type].machine && !w.equip[s.id].broken); return l.length ? w.equip[pick(w, l).id] : null; };
+const machine = (w, room) => { const l = (ROOM[room]?.equip || []).filter((s) => EQUIPMENT[s.type].machine && !w.equip[s.id].broken && !w.equip[s.id].off); return l.length ? w.equip[pick(w, l).id] : null; };
 
 // One turn. `aside` is something done over the top of a mop, which is quicker and does less.
 export function perform(w, c, aside = false) {

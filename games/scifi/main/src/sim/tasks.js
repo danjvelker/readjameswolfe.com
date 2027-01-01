@@ -1,29 +1,30 @@
 // Work is never created by the player. Every few minutes the state of the ship is
 // read and turned into a list of things that plainly need doing. Tasks are plain
 // objects with a stable key, so crew can hold on to one while the list is rebuilt.
-import { WORK } from '../data/work.js?v=e953a77607';
-import { SCALE, SHIP } from '../data/ship.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=e953a77607';
-import { restoreTasks } from './restore.js?v=e953a77607';
-import { digTasks } from './digs.js?v=e953a77607';
-import { equipName, CAPS } from './systems.js?v=e953a77607';
-import { clamp } from './util.js?v=e953a77607';
-import { duty, dutyTasks } from './duties.js?v=e953a77607';
-import { handTasks } from './hands.js?v=e953a77607';
-import { questTasks } from './quests.js?v=e953a77607';
-import { storeTasks } from './stores.js?v=e953a77607';
-import { queueStep, queueTasks } from './queue.js?v=e953a77607';
-import { larder } from './table.js?v=e953a77607';
-import { healthTasks } from './health.js?v=e953a77607';
-import { tradeTasks } from './trade.js?v=e953a77607';
-import { pull } from './priority.js?v=e953a77607';
-import { pointed, GAUGED } from './attention.js?v=e953a77607';
-import { tidiers } from './roles.js?v=e953a77607';
-import { drain, dueRound, unwell } from './reactor.js?v=e953a77607';
-import { weightOf } from './triage.js?v=e953a77607';
-import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=e953a77607';
+import { WORK } from '../data/work.js?v=6c415b09ab';
+import { SCALE, SHIP } from '../data/ship.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=6c415b09ab';
+import { restoreTasks } from './restore.js?v=6c415b09ab';
+import { digTasks } from './digs.js?v=6c415b09ab';
+import { equipName, CAPS } from './systems.js?v=6c415b09ab';
+import { clamp } from './util.js?v=6c415b09ab';
+import { urgent } from './foe.js?v=6c415b09ab';
+import { duty, dutyTasks } from './duties.js?v=6c415b09ab';
+import { handTasks } from './hands.js?v=6c415b09ab';
+import { questTasks } from './quests.js?v=6c415b09ab';
+import { storeTasks } from './stores.js?v=6c415b09ab';
+import { queueStep, queueTasks } from './queue.js?v=6c415b09ab';
+import { larder } from './table.js?v=6c415b09ab';
+import { healthTasks } from './health.js?v=6c415b09ab';
+import { tradeTasks } from './trade.js?v=6c415b09ab';
+import { pull } from './priority.js?v=6c415b09ab';
+import { pointed, GAUGED } from './attention.js?v=6c415b09ab';
+import { tidiers } from './roles.js?v=6c415b09ab';
+import { drain, dueRound, unwell } from './reactor.js?v=6c415b09ab';
+import { weightOf } from './triage.js?v=6c415b09ab';
+import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=6c415b09ab';
 
 // Who looks after the machines in each room. Everywhere else belongs to the engineers,
 // who also step in when a specialist cannot.
@@ -46,8 +47,8 @@ export function buildTasks(w, opening = false) { // `opening`: a voyage has just
   const add = (type, room, urg, o = {}) => {
     if (shut(room)) return;
     const d = WORK[type], key = `${type}:${o.equip ?? o.target ?? room}`;
-    if (o.out && w.spool) return; // nobody goes outside while the coils are charging
-    out[key] = { key, type, room, urg: clamp(Math.round(urg), 0, 100), dept: o.dept || d.dept, skills: o.skills || d.skills, mins: (o.mins || d.mins) + (o.out ? Math.round(18 - 12 * duty(w, 'suits')) : 0), slots: places(w, type, room, o.slots || 1), label: o.label || d.label, why: o.why || '', occ: o.occ || null, alt: o.alt || null, called: !!o.called, pointed: !!o.pointed, cage: !!o.cage, equip: o.equip ?? null, target: o.target ?? null, emergency: !!d.emergency, crisis: !!o.crisis, danger: o.out ? 12 : d.danger || 0, ...(o.out ? { outside: true } : {}), ...(o.spot ? { spot: o.spot } : {}) };
+    if (o.out && (w.spool || w.foe?.lock || w.foe?.raid)) return; // nobody goes outside while the coils are charging
+    out[key] = { key, type, room, urg: clamp(Math.round(urg), 0, 100), dept: o.dept || d.dept, skills: o.skills || d.skills, mins: (o.mins || d.mins) + (o.out ? Math.round(18 - 12 * duty(w, 'suits')) : 0), slots: places(w, type, room, o.slots || 1), label: o.label || d.label, why: o.why || '', occ: o.occ || null, alt: o.alt || null, called: !!o.called, pointed: !!o.pointed, cage: !!o.cage, equip: o.equip ?? null, target: o.target ?? null, emergency: !!d.emergency || !!o.emergency, crisis: !!o.crisis, danger: o.out ? 12 : d.danger || 0, ...(o.out ? { outside: true } : {}), ...(o.spot ? { spot: o.spot } : {}) };
   };
   const low = (res, target) => clamp(1 - R[res] / (res === 'oxygen' ? target : target * SCALE), 0, 1) * 100;
 
@@ -58,7 +59,7 @@ export function buildTasks(w, opening = false) { // `opening`: a voyage has just
   const idle = new Set(w.jump || w.orbit.going || w.orbit.wait ? [] : ['mainengine', 'drive']); // these only matter to somebody who is going somewhere
   for (const s of EQUIP_SPOTS) {
     const type = EQUIPMENT[s.type]; if (!type.machine) continue;
-    const out = !!s.outside, e = w.equip[s.id], room = ROOM[s.room], vital = ['core', 'greatcore', 'coolant', 'purifier', 'atmos', 'containment'].includes(s.type);
+    if (w.equip[s.id].off) continue; const out = !!s.outside, e = w.equip[s.id], room = ROOM[s.room], vital = ['core', 'greatcore', 'coolant', 'purifier', 'atmos', 'containment'].includes(s.type);
     const least = ask('maintain', s.id) ? Math.max(e.cond + 1, 88) : idle.has(s.type) ? 48 : out ? 60 : 68, occ = out ? hullOcc() : keeperOf(s.room), alt = out ? 'hullmech' : KEEPERS[s.room] || KEEPERS[baseOf(s.room)] || null, dept = OCCUPATIONS[occ].dept;
     const name = equipName(w, s.id);
     const first = !w.reactor.online && ['core', 'greatcore', 'coolant'].includes(s.type); // before it is lit again, or it only trips
@@ -77,6 +78,11 @@ export function buildTasks(w, opening = false) { // `opening`: a voyage has just
   for (const c of w.craft) if (!c.flight && !c.wreck && c.cond < (ask('refit', c.id) ? 95 : 80)) add('refit', 'hangar', 18 + ((ask('refit', c.id) ? 95 : 80) - c.cond) * 0.8, { target: c.id, label: `Overhauling ${c.name}`, why: `Condition ${Math.round(c.cond)}%.` });
   if (R.waste > 55 * SCALE) add('reclaim', 'waste', 8 + (R.waste / CAPS.waste) * 90, { slots: 2, why: `Waste holds ${Math.round((R.waste / CAPS.waste) * 100)}% full.` });
   if (w.attention.water < 75 || ask('watersample')) add('watersample', turn(w, 'water'), 14 + (75 - w.attention.water) * 0.6 + low('oxygen', 85) * 0.5, { why: 'The mix drifts without attention.' });
+  // The stations on the bridge want somebody at them only while there is something for them to do.
+  const at = (type, label, why, urg) => { const s = ROOM.bridge.equip.find((e) => e.type === type); if (s && !w.equip[s.id].broken && !w.equip[s.id].off) add('station', 'bridge', urg, { target: type, skills: EQUIPMENT[type].skills, label, why, spot: s.use }); }, F = w.foe;
+  if (F?.up || F?.raid) at('shieldpost', 'At the shields', 'They hold for longer with somebody at them.', 92); if (F?.raid?.phase === 'here' && F.fire) at('gunnery', 'At the lasers', 'They hit more with somebody at them.', 92);
+  if (w.orbit.going) at('helmpost', 'Steering', 'The ship is changing orbit.', 56); if (w.spool) at('jumpdeck', 'Working out the jump', 'The ship is getting ready to go to another star.', 60);
+  for (const u of urgent(w)) add('station', u.room, 100, { ...u, emergency: true });
   if (w.attention.bridge < 80) add('watch', 'bridge', 15 + (80 - w.attention.bridge) * 0.45, { slots: 2, why: 'Somebody ought to be looking out of the window.' });
   if (w.attention.comms < 80) add('listen', 'comms', 12 + (80 - w.attention.comms) * 0.3, { why: 'The receivers are unattended.' });
   if (w.attention.ops < 80) add('coordinate', 'ops', 14 + (80 - w.attention.ops) * 0.35, { why: 'Paperwork accumulates.' });

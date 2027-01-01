@@ -1,6 +1,6 @@
 // The geometry of the ship in use, built from its data. Nothing in here is saved.
-import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=e953a77607';
-import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=e953a77607';
+import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=6c415b09ab';
+import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=6c415b09ab';
 
 export const T = { VOID: 0, WALL: 1, CORRIDOR: 2, FLOOR: 3, DOOR: 4, HATCH: 5 };
 export const idx = (x, y) => y * MAP_W + x;
@@ -63,7 +63,7 @@ function build() {
   else for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) { const d = Math.hypot(x + 0.5 - HUB.x, y + 0.5 - HUB.y); if (d > HUB.inner && d < HUB.outer) corridor(x, y, 'hub'); }
   // A long ring. `parts` are where, going round, it becomes somebody else's.
   if (SHIP.ring) { const q = SHIP.ring; for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) { const dx = x + 0.5 - q.x, dy = y + 0.5 - q.y, d = Math.hypot(dx, dy); let a = Math.atan2(dy, dx) * 180 / Math.PI; while (a < q.from) a += 360; if (d > q.inner && d < q.outer && a <= q.to && grid[idx(x, y)] === T.VOID) corridor(x, y, q.parts.filter((p) => a >= p[0]).at(-1)?.[1] || q.wing); } }
-  const fit = (room, r) => { for (const p of parse(r.fit)) {
+  const fit = (room, r, list = r.fit) => { for (const p of parse(list)) {
     const e = EQUIPMENT[p.type], x = r.x + p.x, y = r.y + p.y, mx = x + Math.floor(e.w / 2);
     const use = e.seat ? { x: mx, y: y + Math.floor(e.h / 2) } : { x: mx, y: p.side === 'n' ? y - 1 : y + e.h };
     const spot = { id: EQUIP_SPOTS.length, type: p.type, room: r.id, x, y, w: e.w, h: e.h, use, seat: !!e.seat };
@@ -92,6 +92,7 @@ function build() {
   for (const [x, wide, y] of SHIP.bells) { const h = EQUIPMENT.mainengine.h, spot = { id: EQUIP_SPOTS.length, type: 'mainengine', room: 'hangar', outside: true, x, y, w: wide, h, use: { x: x + Math.floor(wide / 2), y: y + h } }; EQUIP_SPOTS.push(spot); block(spot); }
   // Except for the rooms that were added later still.
   for (const r of ROOMS) if (r.late) { const room = ROOM[r.id]; fit(room, r); room.free = room.tiles.filter((t) => !blocked[idx(t.x, t.y)]); }
+  for (const id in SHIP.more || {}) { const room = ROOM[id]; fit(room, room, SHIP.more[id]); room.free = room.tiles.filter((t) => !blocked[idx(t.x, t.y)]); }
 }
 useShip(SHIP.id);
 

@@ -62,6 +62,22 @@ export const EQUIPMENT = {
   assayer: m('Composition Assayer', 5, ['Metallurgy', 'Electronics'], { w: 2 }),
   crucible: m('Alloy Crucible', 6, ['Metallurgy', 'Thermodynamics'], { w: 2, h: 2 }),
   sifter: m('Sifting Table', 4, ['Xenoarchaeology', 'Mechanical Engineering'], { w: 3, h: 2 }),
+  // Stations on the bridge. Each one is a place for somebody to stand, and a job.
+  shieldpost: m('Shield Station', 4, ['Electrical Engineering', 'Physics'], { w: 3, h: 2 }),
+  helmpost: m('Thruster Station', 4, ['Aerospace Engineering', 'Electronics'], { w: 3, h: 2 }),
+  jumpdeck: m('Jump Station', 4, ['Astrogation', 'Electronics'], { w: 3, h: 2 }),
+  gunnery: m('Gunnery Station', 4, ['Electrical Engineering', 'Mechanical Engineering'], { w: 3, h: 2 }),
+  // These came with the ship, and have never run. See data/improvements.js.
+  watcher: m('Quiet Cabinet', 3, ELEC),
+  burner: m('Clean Burner', 4, ['Nuclear Engineering', 'Thermodynamics'], { w: 2 }),
+  trimmer: m('Flow Trimmer', 4, MECH, { w: 2 }),
+  tooler: m('Tool Changer', 5, MECH, { w: 2 }),
+  autodoc: m('Kind Machine', 4, ELEC, { w: 2 }),
+  sunlamp: m('Long Lamp', 4, ELEC),
+  deepear: m('Cold Ear', 4, ELEC),
+  rail: m('Launching Rail', 4, MECH, { w: 2 }),
+  sieve: m('Fine Sieve', 5, ['Life Support Engineering', 'Mechanical Engineering']),
+  organ: m('Light Organ', 3, ELEC, { w: 2 }),
   // These are on the outside. Somebody has to put a suit on and go out to them.
   solar: m('Solar Array', 2.6, ['EVA', 'Electrical Engineering'], { w: 4, h: 4, outside: true }),
   radiator: m('Radiator', 2.8, ['EVA', 'Thermodynamics'], { w: 4, h: 3, outside: true }),

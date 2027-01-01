@@ -10,23 +10,24 @@
 //     party: { site, who, phase: out, dig, meet or back, t, until, out, hours, stay, got, log, left } or null,
 //     relics: [{ id, of, kind, i, at, t, read: 0 to 1 }], known: { people: [steps] }, now: { 'people/step': 0 to 1 },
 //     met: { people: what came of it }, meetNext, focus: which people to work on, or null, no, trips }
-import { ANCIENTS, ANCIENT_IDS, LIVED, OLD_WORKS, PLACES, PLACE_IDS, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS } from '../data/ancients.js?v=e953a77607';
-import { AREAS } from '../data/ship.js?v=e953a77607';
-import { OCCUPATIONS } from '../data/jobs.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { TRIPS } from '../data/missions.js?v=e953a77607';
-import { placeById, systemOf } from '../data/starsystem.js?v=e953a77607';
-import { soulsAt } from '../data/colonies.js?v=e953a77607';
-import { ROOM, board, lit, shut } from './map.js?v=e953a77607';
-import { call, settled } from './growth.js?v=e953a77607';
-import { skill, gainXp } from './crew.js?v=e953a77607';
-import { grounded, placeName } from './missions.js?v=e953a77607';
-import { inOrbit, legOf } from './orbit.js?v=e953a77607';
-import { isKnown } from './probes.js?v=e953a77607';
-import { hurt } from './systems.js?v=e953a77607';
-import { factor } from './boons.js?v=e953a77607';
-import { note, finish, made } from './jobs.js?v=e953a77607';
-import { alive, byId, cap, chance, clamp, log, pick, range, remember, show, think, weighted, DAY } from './util.js?v=e953a77607';
+import { ANCIENTS, ANCIENT_IDS, LIVED, OLD_WORKS, PLACES, PLACE_IDS, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS } from '../data/ancients.js?v=6c415b09ab';
+import { BETTER } from '../data/improvements.js?v=6c415b09ab';
+import { AREAS } from '../data/ship.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { TRIPS } from '../data/missions.js?v=6c415b09ab';
+import { placeById, systemOf } from '../data/starsystem.js?v=6c415b09ab';
+import { soulsAt } from '../data/colonies.js?v=6c415b09ab';
+import { ROOM, board, lit, shut, barred } from './map.js?v=6c415b09ab';
+import { call, settled } from './growth.js?v=6c415b09ab';
+import { skill, gainXp } from './crew.js?v=6c415b09ab';
+import { grounded, placeName } from './missions.js?v=6c415b09ab';
+import { inOrbit, legOf } from './orbit.js?v=6c415b09ab';
+import { isKnown } from './probes.js?v=6c415b09ab';
+import { hurt, add } from './systems.js?v=6c415b09ab';
+import { factor, drips } from './boons.js?v=6c415b09ab';
+import { note, finish, made } from './jobs.js?v=6c415b09ab';
+import { alive, byId, cap, chance, clamp, log, pick, range, remember, show, think, weighted, DAY } from './util.js?v=6c415b09ab';
 
 const HOUR = 60, MOST = 3, LEAST_ABOARD = 3, PARTY = 4, FIRST_MEET = 6 * DAY;
 export const LAB = 'xenoarch', TEAM = PARTY, SITES = MOST;
@@ -109,7 +110,7 @@ export const layerHours = (w, who) => { const l = who.map((id) => byId(w, id)), 
 // Why these people cannot go and dig there, or null. With nobody named, only whether anybody could.
 export function digWhy(w, id, who = null) {
   const s = siteOf(w, id); if (!s?.left) return 'It has been dug right out.'; if (shut(LAB)) return 'The wing is shut.'; if (w.digs.party) return 'There is a party out already.'; if (w.jump) return 'Not while we are between stars.'; if (systemOf(s.at)?.id !== w.system) return 'It is round another star.';
-  if (w.spool) return 'The hangar is locked until the ship has jumped.'; if (w.orbit.going || w.orbit.wait) return 'The ship is changing orbit.'; if (w.rooms.hangar.hazard) return 'The hangar is not safe.'; if (spareHands(w) < 2) return 'There would be nobody left to mind the ship.';
+  if (w.foe?.lock) return 'The ship is locked down.'; if (w.spool) return 'The hangar is locked until the ship has jumped.'; if (w.orbit.going || w.orbit.wait) return 'The ship is changing orbit.'; if (w.rooms.hangar.hazard) return 'The hangar is not safe.'; if (spareHands(w) < 2) return 'There would be nobody left to mind the ship.';
   if (!diggers(w).some((x) => !x.why && x.lead)) return 'It needs somebody who knows how, and nobody like that is free.'; if (!who) return null;
   const l = who.map((x) => byId(w, x)); if (l.length < 2) return 'Nobody digs alone. Choose two at least.'; if (l.length > PARTY) return 'There are four seats.'; if (!l.some(isScholar)) return 'One of them has to know what they are looking at.'; if (l.length > spareHands(w)) return 'There would be nobody left to mind the ship.';
   const no = l.find((c) => !c || c.young || grounded(w, c)); return no ? `${no.name}: ${(grounded(w, no) || 'too young').toLowerCase()}.` : null;
@@ -226,8 +227,9 @@ export function digsStep(w, minutes = 5) {
 }
 export function digsHour(w) {
   for (const k in w.digs.looks) { const q = w.digs.looks[k]; q.worn = Math.max(0, q.worn - 0.16 / 24); } // the wind is always moving things
-  const B = w.digs.built; if (!B.length) return; const sum = (k) => B.reduce((s, id) => s + (OLD_WORKS[id]?.[k] || 0), 0), calm = sum('calm'), mend = sum('mend'), sweep = sum('sweep');
+  const B = w.digs.built; if (!B.length) return; const sum = (k) => B.reduce((s, id) => s + ((OLD_WORKS[id] || BETTER[id])?.[k] || 0), 0), calm = sum('calm'), mend = sum('mend'), sweep = sum('sweep');
   if (calm) for (const c of alive(w)) c.psych.stress = Math.max(0, c.psych.stress - calm); if (mend) for (const e of w.equip) if (!e.broken && e.cond < 96) e.cond = Math.min(96, e.cond + mend);
+  for (const [k, n] of Object.entries(drips(w))) if (!barred(k)) add(w, k, n / 24, 'Upgrades'); const nurse = sum('nurse'); if (nurse) for (const c of alive(w)) if (c.needs.health < 90) c.needs.health = Math.min(90, c.needs.health + nurse / 24);
   if (sweep) for (const r of lit()) { const q = w.rooms[r.id]; q.dirt = Math.max(0, q.dirt - sweep); q.clutter = Math.max(0, q.clutter - sweep); }
 }
 // The wing has been fitted out.

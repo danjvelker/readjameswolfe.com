@@ -1,18 +1,18 @@
 // Where the stores are heading. The figures come from what has really been coming in and going
 // out over the last day (see tally in systems.js), and from the flights that are out or on the
 // rota. Read-only: nothing here changes the world, and nothing here is certain.
-import { PRODUCTS } from '../data/products.js?v=e953a77607';
-import { DISH_IDS } from './table.js?v=e953a77607';
-import { itemOf } from './queue.js?v=e953a77607';
-import { CAPS, SAMPLE } from './systems.js?v=e953a77607';
-import { tripById, tripOf, fuelFor, placeName } from './missions.js?v=e953a77607';
-import { legOf } from './orbit.js?v=e953a77607';
-import { barred } from './map.js?v=e953a77607';
-import { alive, cap, clamp, DAY } from './util.js?v=e953a77607';
+import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
+import { DISH_IDS } from './table.js?v=6c415b09ab';
+import { itemOf } from './queue.js?v=6c415b09ab';
+import { CAPS, SAMPLE } from './systems.js?v=6c415b09ab';
+import { tripById, tripOf, fuelFor, placeName } from './missions.js?v=6c415b09ab';
+import { legOf } from './orbit.js?v=6c415b09ab';
+import { barred } from './map.js?v=6c415b09ab';
+import { alive, cap, clamp, DAY } from './util.js?v=6c415b09ab';
 
 // Some things are easier to follow together: a brick of protein becomes a dinner and is still food.
 // The rest are whole shelves, and halves of shelves, for whoever only wants to know whether there is more or less.
-const STUFF = ['crops', 'greens', 'nutri', 'meat'], PLAIN = ['parts', 'wire', 'bearing', 'seal', 'plate'], WORKS = ['circuit', 'motor', 'probe', 'probe2', 'probe3'], METAL = ['iron', 'copper', 'titanium', 'rare', 'silver', 'platinum', 'diamond'], REST = ['ore', 'silicon', 'carbon'], GASES = ['hydrogen', 'lox', 'nitrogen', 'argon', 'xenon', 'lithium'], MADE = ['gas', 'salt', 'tablet', 'scrub', 'feed', 'foam', 'medical'], FINE = ['servo', 'nerve', 'muscle', 'cell', 'logic'];
+const STUFF = ['crops', 'greens', 'nutri', 'meat'], PLAIN = ['parts', 'wire', 'bearing', 'seal', 'plate'], WORKS = ['circuit', 'motor', 'probe', 'probe2', 'probe3'], METAL = ['iron', 'copper', 'titanium', 'rare', 'silver', 'nickel', 'aluminium', 'tungsten', 'uranium', 'platinum', 'diamond'], REST = ['ore', 'silicon', 'carbon'], GASES = ['hydrogen', 'lox', 'nitrogen', 'argon', 'helium', 'helium3', 'neon', 'xenon', 'lithium', 'boron', 'phosphorus', 'sulphur', 'chlorine'], MADE = ['gas', 'salt', 'tablet', 'scrub', 'feed', 'foam', 'medical'], FINE = ['servo', 'nerve', 'muscle', 'cell', 'logic', 'magnet', 'alloy', 'glass', 'lens', 'pin'];
 export const STOCKS = { larder: ['food', ...DISH_IDS], allfood: [...STUFF, 'food', ...DISH_IDS], stuff: STUFF, allparts: [...PLAIN, ...WORKS, ...FINE], plain: PLAIN, works: WORKS, allraw: [...METAL, ...REST, ...GASES, ...MADE], metal: METAL, rest: REST, allchem: [...GASES, ...MADE], gases: GASES, products: MADE, allfine: FINE };
 // What nobody makes, uses or has asked for is left out of those, so that it does not drag them down. The
 // commander can say otherwise (w.data.show), and there are things that nobody ever leaves out.

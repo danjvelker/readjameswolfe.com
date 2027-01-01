@@ -1,12 +1,12 @@
 // The ship picture, streamed as small images. Only what is on screen is kept in memory.
-import { TILES as MEDIUM } from '../../assets/ship/index.js?v=e953a77607';
-import { TILES as LARGE } from '../../assets/ship-large/index.js?v=e953a77607';
-import { TILES as LANTERN } from '../../assets/ship-lantern/index.js?v=e953a77607';
-import { SHIP } from '../data/ship.js?v=e953a77607';
+import { TILES as MEDIUM } from '../../assets/ship/index.js?v=6c415b09ab';
+import { TILES as LARGE } from '../../assets/ship-large/index.js?v=6c415b09ab';
+import { TILES as LANTERN } from '../../assets/ship-lantern/index.js?v=6c415b09ab';
+import { SHIP } from '../data/ship.js?v=6c415b09ab';
 const SETS = { medium: ['ship', new Set(MEDIUM)], large: ['ship-large', new Set(LARGE)], lantern: ['ship-lantern', new Set(LANTERN)] };
 const SIZE = 512, KEEP = 16, live = new Map(); // least recently drawn first
 let using = null, folder, have, whole;
-const url = (name) => new URL(`../../assets/${folder}/${name}.webp?v=e953a77607`, import.meta.url).href;
+const url = (name) => new URL(`../../assets/${folder}/${name}.webp?v=6c415b09ab`, import.meta.url).href;
 function image(name) {
   let i = live.get(name); if (i) { live.delete(name); live.set(name, i); return i; }
   i = new Image(); i.decoding = 'async'; i.src = url(name); live.set(name, i); return i;

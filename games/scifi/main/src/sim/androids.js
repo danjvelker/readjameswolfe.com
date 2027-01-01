@@ -1,18 +1,18 @@
 // Building an android, putting it to work, and what happens on the rare day that one goes wrong.
 // The pieces and the words are in data/androids.js. How it walks, charges and is taught is in sim/hands.js.
-import { woe } from './settings.js?v=e953a77607';
-import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=e953a77607';
-import { PRODUCTS } from '../data/products.js?v=e953a77607';
-import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=e953a77607';
-import { EQUIPMENT } from '../data/equipment.js?v=e953a77607';
-import { add, use, hurt, equipName, whereIs } from './systems.js?v=e953a77607';
-import { batch, itemOf, lacking, setOrder } from './queue.js?v=e953a77607';
-import { fit, partsFor, renew } from './stores.js?v=e953a77607';
-import { mended } from './capacity.js?v=e953a77607';
-import { quelled } from './alarms.js?v=e953a77607';
-import { make, handsOf, roomFor } from './hands.js?v=e953a77607';
-import { duty } from './duties.js?v=e953a77607';
-import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=e953a77607';
+import { woe } from './settings.js?v=6c415b09ab';
+import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=6c415b09ab';
+import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
+import { add, use, hurt, equipName, whereIs } from './systems.js?v=6c415b09ab';
+import { batch, itemOf, lacking, setOrder } from './queue.js?v=6c415b09ab';
+import { fit, partsFor, renew } from './stores.js?v=6c415b09ab';
+import { mended } from './capacity.js?v=6c415b09ab';
+import { quelled } from './alarms.js?v=6c415b09ab';
+import { make, handsOf, roomFor } from './hands.js?v=6c415b09ab';
+import { duty } from './duties.js?v=6c415b09ab';
+import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=6c415b09ab';
 
 export const androidsState = () => ({ project: { began: null, pace: 1, auto: true, pieces: {} } });
 const LAB = 'androids', KEYS = Object.keys(PIECES);
@@ -115,7 +115,7 @@ export function madnessHour(w) {
 // Loose: it goes from room to room, and takes things to pieces.
 export function rampage(w, h) {
   if (h.x === h.tx && h.y === h.ty || h.tx == null || chance(w, 0.02)) {
-    if (h.room && chance(w, 0.4)) { const l = ROOM[h.room].equip.map((e) => w.equip[e.id]).filter((e) => EQUIPMENT[EQUIP_SPOTS[e.id].type].machine && !e.broken && EQUIP_SPOTS[e.id].type !== 'core'); w.rooms[h.room].dirt = clamp(w.rooms[h.room].dirt + 14, 0, 100); if (l.length && chance(w, 0.5)) { const e = pick(w, l); e.cond = Math.max(0, e.cond - range(w, 15, 45)); if (e.cond < 12) e.broken = true; log(w, 'ship', `${h.name} has opened the ${equipName(w, e.id)}, to see whether the voice is in there.`, { room: h.room, sev: 2, key: 'loose' + h.id, cool: 180 }); } }
+    if (h.room && chance(w, 0.4)) { const l = ROOM[h.room].equip.map((e) => w.equip[e.id]).filter((e) => EQUIPMENT[EQUIP_SPOTS[e.id].type].machine && !e.broken && !e.off && EQUIP_SPOTS[e.id].type !== 'core'); w.rooms[h.room].dirt = clamp(w.rooms[h.room].dirt + 14, 0, 100); if (l.length && chance(w, 0.5)) { const e = pick(w, l); e.cond = Math.max(0, e.cond - range(w, 15, 45)); if (e.cond < 12) e.broken = true; log(w, 'ship', `${h.name} has opened the ${equipName(w, e.id)}, to see whether the voice is in there.`, { room: h.room, sev: 2, key: 'loose' + h.id, cool: 180 }); } }
     const f = pick(w, ROOM[pick(w, unsealed(Object.keys(ROOM)))].free); h.tx = f.x; h.ty = f.y;
   }
   for (let i = 0; i < 3; i++) { const n = nextStep(h.x, h.y, h.tx, h.ty, i % 2); if (!n) break; h.x = n.x; h.y = n.y; h.trail.push(n); } h.room = roomIdAt(h.x, h.y); h.cond = Math.max(1, h.cond - 0.02);

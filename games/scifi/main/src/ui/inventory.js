@@ -1,19 +1,19 @@
 // The stores, a shelf at a time: how much there is of each thing, which way it is going, and where more of it
 // comes from. Each shelf is one of the headings in the strip at the top of the screen. HTML only.
-import { SHELVES, standing } from './charts.js?v=e953a77607';
-import { PRODUCTS } from '../data/products.js?v=e953a77607';
-import { GEAR } from '../data/gear.js?v=e953a77607';
-import { RES_NAMES } from '../data/materials.js?v=e953a77607';
-import { CAPS } from '../sim/systems.js?v=e953a77607';
-import { STOCKS } from '../sim/forecast.js?v=e953a77607';
-import { below } from '../sim/queue.js?v=e953a77607';
-import { barred } from '../sim/map.js?v=e953a77607';
-import { cap } from '../sim/util.js?v=e953a77607';
-import { esc } from './tips.js?v=e953a77607';
-import { icon, hasIcon } from './icons.js?v=e953a77607';
-import { sourceOf } from './links.js?v=e953a77607';
-import { lined } from './queuepage.js?v=e953a77607';
-import { meter } from './tradepage.js?v=e953a77607';
+import { SHELVES, standing } from './charts.js?v=6c415b09ab';
+import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
+import { GEAR } from '../data/gear.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { CAPS } from '../sim/systems.js?v=6c415b09ab';
+import { STOCKS } from '../sim/forecast.js?v=6c415b09ab';
+import { below } from '../sim/queue.js?v=6c415b09ab';
+import { barred } from '../sim/map.js?v=6c415b09ab';
+import { cap } from '../sim/util.js?v=6c415b09ab';
+import { esc } from './tips.js?v=6c415b09ab';
+import { icon, hasIcon } from './icons.js?v=6c415b09ab';
+import { sourceOf } from './links.js?v=6c415b09ab';
+import { lined } from './queuepage.js?v=6c415b09ab';
+import { meter } from './tradepage.js?v=6c415b09ab';
 
 const SPLIT = { parts: ['parts', 'wire', 'circuit', 'bearing', 'seal', 'plate', 'motor'], probes: ['probe', 'probe2', 'probe3'] };
 const only = (l) => l.filter((k) => CAPS[k] && RES_NAMES[k]);

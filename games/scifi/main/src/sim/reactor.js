@@ -1,14 +1,15 @@
 // Why the reactor is as it is: how fast its stability is moving, and everything that is holding it back, each with
 // the thing to see to. Some of it is not in the Reactor Room at all: the radiators are outside.
-import { EQUIP_SPOTS, ROOM, OUTSIDE } from './map.js?v=e953a77607';
-import { equipName, CAPS } from './systems.js?v=e953a77607';
-import { soundness } from './outside.js?v=e953a77607';
-import { clamp, log } from './util.js?v=e953a77607';
+import { EQUIP_SPOTS, ROOM, OUTSIDE } from './map.js?v=6c415b09ab';
+import { equipName, CAPS } from './systems.js?v=6c415b09ab';
+import { soundness } from './outside.js?v=6c415b09ab';
+import { clamp, log } from './util.js?v=6c415b09ab';
+import { better, strong } from './boons.js?v=6c415b09ab';
 
 export const WATCHED = 80, BLIND = 25; // points of supervision lost in a day, and where it begins to matter
 export const coreOf = (w) => w.equip[ROOM.reactor.equip.find((e) => e.type === 'core' || e.type === 'greatcore').id];
 export const pumps = () => ROOM.reactor.equip.filter((e) => e.type === 'coolant');
-export const cooling = (w) => { const l = pumps(); return l.filter((e) => !w.equip[e.id].broken).length / l.length * (0.6 + 0.4 * soundness(w, 'radiator')); };
+export const cooling = (w) => { const l = pumps(); return l.filter((e) => !w.equip[e.id].broken).length / l.length * strong(w, 'coolant') * (0.6 + 0.4 * soundness(w, 'radiator')); };
 // Whether mending this machine is what the reactor is waiting for.
 export const unwell = (w, e) => { const type = EQUIP_SPOTS[e.id].type; return e.broken && (['core', 'greatcore'].includes(type) || (cooling(w) < 0.8 && (type === 'coolant' || type === 'radiator'))); };
 // Points of stability lost in a day. Below nothing, it mends itself.
@@ -40,6 +41,6 @@ export const dueRound = (w) => w.rounds.every > 0 && w.reactor.online && w.t >= 
 export function setRounds(w, every) { every = +every; if (!(every in ROUNDS)) return false; w.rounds.every = every; w.rounds.next = Math.max(w.t, (w.rounds.last ?? w.t - every * 60) + every * 60); return true; }
 // Somebody has been through the dials, whether or not it was time.
 export function checked(w, c) {
-  const r = w.rounds; r.last = w.t; r.by = c?.id ?? null; r.next = w.t + r.every * 60; if (!w.reactor.online || drain(w) <= 0) return;
+  const r = w.rounds; r.last = w.t; r.by = c?.id ?? null; r.next = w.t + r.every * 60 * better(w, 'rounds'); if (!w.reactor.online || drain(w) <= 0) return;
   const x = holding(w).find((y) => y.bad && y.equip != null); if (x) log(w, 'ship', `${c?.name || 'Somebody'} has checked the reactor. ${x.text}`, { chars: c ? [c.id] : [], room: 'reactor', sev: 3, mine: true, key: 'rounds', cool: 360, why: trend(w) });
 }
