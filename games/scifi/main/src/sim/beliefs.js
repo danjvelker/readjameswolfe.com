@@ -1,15 +1,15 @@
 // Movements: what happens when private awe finds a second person. They are founded
 // by individuals, shaped by their founder's temperament, spread by conversation,
 // and change what members will and won't do. The same machinery carries grievances.
-import { CULT, TENETS, MOVEMENT_NAMES, SCHISM_NAMES, REVELATIONS } from '../data/beliefs.js?v=6c415b09ab';
-import { ROOM, shut } from './map.js?v=6c415b09ab';
-import { skill } from './crew.js?v=6c415b09ab';
-import { susceptibility, skepticism, topReason, notice, expose } from './phenomena.js?v=6c415b09ab';
-import { manifest } from './work.js?v=6c415b09ab';
-import { use } from './systems.js?v=6c415b09ab';
-import { fx } from './decide.js?v=6c415b09ab';
-import { reputation } from './strain.js?v=6c415b09ab';
-import { clamp, rnd, chance, pick, shuffle, log, remember, think, alive, byId, cap, DAY } from './util.js?v=6c415b09ab';
+import { CULT, TENETS, MOVEMENT_NAMES, SCHISM_NAMES, REVELATIONS } from '../data/beliefs.js?v=69adc47630';
+import { ROOM, shut } from './map.js?v=69adc47630';
+import { skill } from './crew.js?v=69adc47630';
+import { susceptibility, skepticism, topReason, notice, expose } from './phenomena.js?v=69adc47630';
+import { manifest } from './work.js?v=69adc47630';
+import { use } from './systems.js?v=69adc47630';
+import { fx } from './decide.js?v=69adc47630';
+import { reputation } from './strain.js?v=69adc47630';
+import { clamp, rnd, chance, pick, shuffle, log, remember, think, alive, byId, cap, DAY } from './util.js?v=69adc47630';
 
 export const members = (w, m, at = 35) => alive(w).filter((c) => (c.conv[m.id] || 0) >= at);
 export const active = (w) => w.movements.filter((m) => !m.ended);

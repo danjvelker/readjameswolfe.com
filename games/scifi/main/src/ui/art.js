@@ -1,7 +1,7 @@
 // A picture for every piece of equipment and scenery, by type.
 // Each receives a brush whose origin is the top-left of the footprint; tall things reach above it (negative y).
-import { brush, S, OUT, GREEN, DEEP, LIME, PURPLE, hash } from './brush.js?v=6c415b09ab';
-import { shade } from './sprites.js?v=6c415b09ab';
+import { brush, S, OUT, GREEN, DEEP, LIME, PURPLE, hash } from './brush.js?v=69adc47630';
+import { shade } from './sprites.js?v=69adc47630';
 
 const STEEL = '#8b8a9c', DARK = '#4d4a60', WOOD = '#96683f', WHITE = '#dcdde4', TEAL = '#5fd6c0', AMBER = '#ffb84d', RED = '#d9533f', GOLD = '#e6c86a', BLUE = '#58b8ff', GRN = '#7be06a', PINK = '#e879c8';
 

@@ -1,11 +1,11 @@
 // What comes first. The commander's list (`w.jobs`) is in order, and everything that takes work from it keeps to
 // that order: the rooms people have been asked to see to, orders for the workshops, the bench, single flights, and
 // the stores that are put aside for a long job. The top few are also done sooner than ordinary work: see tasks.js.
-import { openJobs } from './jobs.js?v=6c415b09ab';
-import { itemOf } from './queue.js?v=6c415b09ab';
-import { sees, refOf, send, spare } from './attention.js?v=6c415b09ab';
-import { log } from './util.js?v=6c415b09ab';
-import { jobTitle } from './jobstate.js?v=6c415b09ab';
+import { openJobs } from './jobs.js?v=69adc47630';
+import { itemOf } from './queue.js?v=69adc47630';
+import { sees, refOf, send, spare } from './attention.js?v=69adc47630';
+import { log } from './util.js?v=69adc47630';
+import { jobTitle } from './jobstate.js?v=69adc47630';
 
 export const NEXT = 3, PULL = [24, 14, 7]; // how many at the top get more hands, and how much more urgent each is
 const place = (w) => { const at = new Map(openJobs(w).map((j, i) => [j.kind + ':' + j.ref, i])); return (kind, ref) => at.get(`${kind}:${ref}`) ?? 999; };

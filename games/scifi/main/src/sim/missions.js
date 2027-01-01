@@ -2,32 +2,32 @@
 // and come back with something the ship needs. The commander chooses where, and
 // who if they like; otherwise the flight deck does. Some flights are on the rota, and go every few days. Left to themselves, they go to the nearest safe place when stores run low.
 // A flight is a plain object on its craft: prep, out, there, back. Data in data/missions.js.
-import { stir, posted } from './foe.js?v=6c415b09ab';
-import { duty } from './duties.js?v=6c415b09ab';
-import { SHIP, SCALE } from '../data/ship.js?v=6c415b09ab';
-import { MODELS, TRIPS, ENCOUNTERS, KINDS, NEW_CREATURES, RETURNS, SAMARITANS } from '../data/missions.js?v=6c415b09ab';
-import { STAR_SYSTEM, codeOf, placeById, systemOf, apart } from '../data/starsystem.js?v=6c415b09ab';
-import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=6c415b09ab';
-import { ROOM, shut, barred } from './map.js?v=6c415b09ab';
-import { GEAR } from '../data/gear.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { FIRST_ROTA } from '../data/products.js?v=6c415b09ab';
-import { supply } from './queue.js?v=6c415b09ab';
-import { skill, gainXp } from './crew.js?v=6c415b09ab';
-import { stow } from './stores.js?v=6c415b09ab';
-import { afflict, worst } from './health.js?v=6c415b09ab';
-import { plan as planTale, sceneById, autopack, overloaded, helps, guard } from './landings.js?v=6c415b09ab';
-import { add, gain, use, hurt, die, CAPS } from './systems.js?v=6c415b09ab';
-import { begin } from './activities.js?v=6c415b09ab';
-import { notice, expose } from './phenomena.js?v=6c415b09ab';
-import { apply } from './scenes.js?v=6c415b09ab';
-import { factor } from './boons.js?v=6c415b09ab';
-import { flightHome, sceneFor } from './quests.js?v=6c415b09ab';
-import { visit, worked, depthAt } from './probes.js?v=6c415b09ab';
-import { shipPos, legOf, holding, orbitFuel, orbitHours, canOrbit, inOrbit } from './orbit.js?v=6c415b09ab';
-import { soulsAt } from '../data/colonies.js?v=6c415b09ab';
-import { note as job, finish, jobOf, made } from './jobs.js?v=6c415b09ab';
-import { clamp, chance, range, pick, log, think, remember, alive, byId, cap, DAY } from './util.js?v=6c415b09ab';
+import { stir, posted } from './foe.js?v=69adc47630';
+import { duty } from './duties.js?v=69adc47630';
+import { SHIP, SCALE } from '../data/ship.js?v=69adc47630';
+import { MODELS, TRIPS, ENCOUNTERS, KINDS, NEW_CREATURES, RETURNS, SAMARITANS } from '../data/missions.js?v=69adc47630';
+import { STAR_SYSTEM, codeOf, placeById, systemOf, apart } from '../data/starsystem.js?v=69adc47630';
+import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=69adc47630';
+import { ROOM, shut, barred } from './map.js?v=69adc47630';
+import { GEAR } from '../data/gear.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { FIRST_ROTA } from '../data/products.js?v=69adc47630';
+import { supply } from './queue.js?v=69adc47630';
+import { skill, gainXp } from './crew.js?v=69adc47630';
+import { stow } from './stores.js?v=69adc47630';
+import { afflict, worst } from './health.js?v=69adc47630';
+import { plan as planTale, sceneById, autopack, overloaded, helps, guard } from './landings.js?v=69adc47630';
+import { add, gain, use, hurt, die, CAPS } from './systems.js?v=69adc47630';
+import { begin } from './activities.js?v=69adc47630';
+import { notice, expose } from './phenomena.js?v=69adc47630';
+import { apply } from './scenes.js?v=69adc47630';
+import { factor } from './boons.js?v=69adc47630';
+import { flightHome, sceneFor } from './quests.js?v=69adc47630';
+import { visit, worked, depthAt } from './probes.js?v=69adc47630';
+import { shipPos, legOf, holding, orbitFuel, orbitHours, canOrbit, inOrbit } from './orbit.js?v=69adc47630';
+import { soulsAt } from '../data/colonies.js?v=69adc47630';
+import { note as job, finish, jobOf, made } from './jobs.js?v=69adc47630';
+import { clamp, chance, range, pick, log, think, remember, alive, byId, cap, DAY } from './util.js?v=69adc47630';
 
 export const missionsState = (seed = 0) => ({ flights: 0, sorties: [], rota: FIRST_ROTA.map(([trip, every], i) => ({ trip, every, next: 600 + i * 420, last: null, why: null, told: 0 })), craft: ['shuttle', 'miner'].flatMap((type) => Array.from({ length: SHIP.craft[type] }, (_, i) => ({ type, no: i + 1, tag: `${MODELS[type].tag} ${i + 1}`, name: MODELS[type].names[i][Math.abs(seed) % 3] }))).map((c, i) => ({ id: i, ...c, cond: [84, 77, 70, 80, 66, 74, 88][i], flight: null })) });
 // A wreck is in the hangar, and is not a craft yet. Where there is no mining rig, a shuttle does its work, slowly.

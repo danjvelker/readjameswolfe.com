@@ -17,8 +17,9 @@ export function invent() {
   return { star, two, k, far: 118, worlds, belts: rocks.map((i) => ({ r: at[i] * k, v: turn * 1.5 / Math.sqrt(at[i] * k) / 6, ice: i > slots * 0.6, bits: Array.from({ length: 170 }, () => [rnd() * TAU, (rnd() + rnd() - 1) * 5.5, (rnd() - 0.5) * 2.5, rnd()]) })), tilt: between(0.36, 0.5), roll: between(-0.26, 0.26), specks: Array.from({ length: 330 }, () => [rnd(), rnd(), rnd() ** 3, rnd()]), swirls: Array.from({ length: 9 }, () => [rnd(), rnd(), rnd() * TAU, pick(['#b8a4e0', '#e0b8a4', '#a4c4e0'])]) };
 }
 
+const WORDS = 290; // how much room the menu under it takes, with the name of the game
 export function createSky(canvas, light = false) {
-  const g = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, S = invent(); let W = 0, H = 0, drawn = 0, img = null;
+  const g = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, S = invent(); let W = 0, H = 0, drawn = 0, img = null, under = '';
   const size = () => { const w = Math.max(80, Math.round(canvas.clientWidth / 2)), h = Math.max(60, Math.round(canvas.clientHeight / 2)); if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; } };
   // A ball, one pixel at a time, lit from where the star is.
   function ball(x, y, R, [dark, mid, pale, kind], L, seed, t) {
@@ -34,9 +35,13 @@ export function createSky(canvas, light = false) {
     const gl = g.createRadialGradient(x, y, R * 0.7, x, y, R * 4.2); gl.addColorStop(0, mid + 'a0'); gl.addColorStop(0.25, edge + '55'); gl.addColorStop(1, edge + '00'); g.fillStyle = gl; g.fillRect(x - R * 4.3, y - R * 4.3, R * 8.6, R * 8.6);
     for (let j = -Math.ceil(R); j <= R; j++) for (let i = -Math.ceil(R); i <= R; i++) { const q = (i * i + j * j) / (R * R); if (q > 1) continue; const m = hash(Math.floor((i + t * 2) / 2), Math.floor(j / 2), 3) * 0.3; g.fillStyle = q + m > 0.98 ? edge : q + m > 0.62 ? mid : hot; g.fillRect(Math.round(x + i), Math.round(y + j), 1, 1); }
   }
+  // How far below the star anything ever gets, before it is made to fit the screen: the lowest point of every orbit, and half of what is on it.
+  const reach = (sin, cos, cr, sr) => { const low = (r, size) => { let m = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, z = Math.sin(a) * r, near = 1 + z * cos / 420; m = Math.max(m, (Math.cos(a) * r * sr + z * sin * cr + size) * near); } return m; }; return Math.max(S.star[3] * S.k * 1.4, ...S.worlds.map((w) => low(w.r, w.size * Math.max(1, w.ring * 0.6, ...w.moons.map((m) => m.r * 0.6)) + 1)), ...S.belts.map((b) => low(b.r + 5.5, 2))); };
   return {
     draw(now) {
-      if (now - drawn < (light ? 90 : 33)) return; drawn = now; size(); const t = (still ? 0 : now / 1000) + 40, top = H / 2, k = Math.min(W / 236, top / 140), cx = W / 2, cy = top * 0.56, sin = Math.sin(S.tilt), cos = Math.cos(S.tilt), cr = Math.cos(S.roll), sr = Math.sin(S.roll);
+      if (now - drawn < (light ? 90 : 33)) return; drawn = now; size(); const t = (still ? 0 : now / 1000) + 40, sin = Math.sin(S.tilt), cos = Math.cos(S.tilt), cr = Math.cos(S.roll), sr = Math.sin(S.roll);
+      // The words begin under the lowest thing that ever goes round: half way down, or farther. If that leaves them too little room, everything up here is smaller.
+      const most = Math.max(30, H - WORDS / 2), top = Math.min(H / 2, most), cx = W / 2, cy = top * 0.56, deep = reach(sin, cos, cr, sr), k = Math.min(W / 236, top / 140, (most - cy - 4) / deep), low = `${Math.round(Math.max(top, cy + deep * k + 4) * 2)}px`; if (low !== under) canvas.parentElement?.style.setProperty('--low', under = low);
       // From the plane of the system to the screen. What is nearer is a little larger and further apart.
       const to = (x, z, h = 0) => { const y = z * sin - h * cos, near = 1 + z * cos / 420, X = x * near, Y = y * near; return { x: cx + (X * cr - Y * sr) * k, y: cy + (X * sr + Y * cr) * k, near, z }; };
       g.fillStyle = '#0e0912'; g.fillRect(0, 0, W, H);

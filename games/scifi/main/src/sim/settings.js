@@ -1,6 +1,6 @@
 // How hard the voyage is. Chosen on the settings page, kept with the voyage, and changed at any time.
 // Three sliders of five steps, with 2 in the middle, and whether quests may have a time limit.
-import { clamp } from './util.js?v=6c415b09ab';
+import { clamp } from './util.js?v=69adc47630';
 
 export const LEVELS = ['Very gentle', 'Gentle', 'Medium', 'Hard', 'Very hard'];
 export const SLIDERS = {

@@ -1,25 +1,25 @@
 // Space, drawn on the same canvas as the ship. Three distances: the few stars nearest, one whole system seen
 // from above or from one side, and one place in it: a planet with its moons, a belt, a comet or a star. Distances are squeezed (a fractional power for orbits,
 // logarithm for moons) so that everything fits; sizes are too. Reads the data; changes nothing.
-import { oahColour } from './bridgepage.js?v=6c415b09ab';
-import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=6c415b09ab';
-import { flights } from '../sim/missions.js?v=6c415b09ab';
-import { cap } from '../sim/util.js?v=6c415b09ab';
-import { craftData } from '../sim/missions.js?v=6c415b09ab';
-import { underway, stepOf } from '../sim/quests.js?v=6c415b09ab';
-import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=6c415b09ab';
-import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=6c415b09ab';
-import { posted, sure, presence } from '../sim/foe.js?v=6c415b09ab';
-import { scanned, scanPart } from '../sim/scans.js?v=6c415b09ab';
-import { sitesAt } from '../sim/digs.js?v=6c415b09ab';
-import { hueOf, fromSpace, nameFor } from './icons.js?v=6c415b09ab';
-import { shade } from './sprites.js?v=6c415b09ab';
-import { called, moonCalled, starCalled } from './names.js?v=6c415b09ab';
-import { course } from './arcs.js?v=6c415b09ab';
-import { shipPos } from '../sim/orbit.js?v=6c415b09ab';
-import { coloniesAt, peopleAt, soulsAt, LAMPS } from '../data/colonies.js?v=6c415b09ab';
-import { createTraffic } from './traffic.js?v=6c415b09ab';
-import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=6c415b09ab';
+import { oahColour } from './bridgepage.js?v=69adc47630';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeOf, placeById, chartMoon, habitable, lightYears } from '../data/starsystem.js?v=69adc47630';
+import { flights } from '../sim/missions.js?v=69adc47630';
+import { cap } from '../sim/util.js?v=69adc47630';
+import { craftData } from '../sim/missions.js?v=69adc47630';
+import { underway, stepOf } from '../sim/quests.js?v=69adc47630';
+import { depositsAt, isKnown, signalAt } from '../sim/probes.js?v=69adc47630';
+import { progress, spoolPart, spoolLeft } from '../sim/travel.js?v=69adc47630';
+import { posted, sure, presence } from '../sim/foe.js?v=69adc47630';
+import { scanned, scanPart } from '../sim/scans.js?v=69adc47630';
+import { sitesAt } from '../sim/digs.js?v=69adc47630';
+import { hueOf, fromSpace, nameFor } from './icons.js?v=69adc47630';
+import { shade } from './sprites.js?v=69adc47630';
+import { called, moonCalled, starCalled } from './names.js?v=69adc47630';
+import { course } from './arcs.js?v=69adc47630';
+import { shipPos } from '../sim/orbit.js?v=69adc47630';
+import { coloniesAt, peopleAt, soulsAt, LAMPS } from '../data/colonies.js?v=69adc47630';
+import { createTraffic } from './traffic.js?v=69adc47630';
+import { TAU, noise, ringed, isComet, painters } from './orbs.js?v=69adc47630';
 
 const squeeze = (au) => au ** 0.4 * 15.2; // AU to map units
 const bodyR = (b) => 0.55 + Math.sqrt(b.radius) * 0.62; // map units

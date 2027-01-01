@@ -5,21 +5,21 @@
 // the ship goes. If the reactor falters the count is held, and goes on from where it was.
 //   w.spool = { to, t, need, done, why } while it gets ready: how many hours, how many are done, and what it is held up by
 //   w.system: which one the ship is at   w.jump = { to, t, until } while it is between two of them
-import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=6c415b09ab';
-import { SCALE } from '../data/ship.js?v=6c415b09ab';
-import { FIRST_ROTA } from '../data/products.js?v=6c415b09ab';
-import { isOut } from './outside.js?v=6c415b09ab';
-import { use } from './systems.js?v=6c415b09ab';
-import { slower, thirstier, working } from './capacity.js?v=6c415b09ab';
-import { factor, better } from './boons.js?v=6c415b09ab';
-import { arrived, armsWhy } from './foe.js?v=6c415b09ab';
-import { engineWhy } from './engines.js?v=6c415b09ab';
-import { lookAhead } from './probes.js?v=6c415b09ab';
-import { scanned, learn } from './scans.js?v=6c415b09ab';
-import { note, openJobs, finish } from './jobs.js?v=6c415b09ab';
-import { holding, orbitState } from './orbit.js?v=6c415b09ab';
-import { notice, expose } from './phenomena.js?v=6c415b09ab';
-import { alive, chance, clamp, log, think } from './util.js?v=6c415b09ab';
+import { SYSTEMS, STAR_SYSTEM, lightYears, useSystem } from '../data/starsystem.js?v=69adc47630';
+import { SCALE } from '../data/ship.js?v=69adc47630';
+import { FIRST_ROTA } from '../data/products.js?v=69adc47630';
+import { isOut } from './outside.js?v=69adc47630';
+import { use } from './systems.js?v=69adc47630';
+import { slower, thirstier, working } from './capacity.js?v=69adc47630';
+import { factor, better } from './boons.js?v=69adc47630';
+import { arrived, armsWhy } from './foe.js?v=69adc47630';
+import { engineWhy } from './engines.js?v=69adc47630';
+import { lookAhead } from './probes.js?v=69adc47630';
+import { scanned, learn } from './scans.js?v=69adc47630';
+import { note, openJobs, finish } from './jobs.js?v=69adc47630';
+import { holding, orbitState } from './orbit.js?v=69adc47630';
+import { notice, expose } from './phenomena.js?v=69adc47630';
+import { alive, chance, clamp, log, think } from './util.js?v=69adc47630';
 
 const HOUR = 60;
 export const travelState = () => ({ system: 'theta', jump: null, spool: null, rotas: {}, visited: ['theta'] });

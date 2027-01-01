@@ -5,26 +5,26 @@
 //   deeds   { id: when }                           sleepers: who is still in the drawers
 // What there is to do is in data/restore.js. None of this exists on a ship that began whole, except that two sorts of
 // work are the same on any ship, and are kept in `w.digs`: fitting out the Xenoarchaeology wing, and what comes of it.
-import { note, finish, made } from './jobs.js?v=6c415b09ab';
-import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS, CARRIES } from '../data/restore.js?v=6c415b09ab';
-import { BETTER, WAKES, BENCHED, kindsOf } from '../data/improvements.js?v=6c415b09ab';
-import { WING as DIGS, OLD_WORKS, ANCIENTS, STEPS } from '../data/ancients.js?v=6c415b09ab';
-import { openLab, knows } from './digs.js?v=6c415b09ab';
-import { SHIP, AREAS } from '../data/ship.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
-import { TRADES, GRADES } from '../data/practice.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS, board, barred, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=6c415b09ab';
-import { use, add, setHazard } from './systems.js?v=6c415b09ab';
-import { replant } from './work.js?v=6c415b09ab';
-import { stow } from './stores.js?v=6c415b09ab';
-import { grade, bestAt } from './practice.js?v=6c415b09ab';
-import { notice } from './phenomena.js?v=6c415b09ab';
-import { woe } from './settings.js?v=6c415b09ab';
-import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=6c415b09ab';
+import { note, finish, made } from './jobs.js?v=69adc47630';
+import { WINGS_SHUT, WRECKS, UPGRADES, FROZEN, LOCKED, WITH_WING, DEEDS, DREADS, CARRIES } from '../data/restore.js?v=69adc47630';
+import { BETTER, WAKES, BENCHED, kindsOf } from '../data/improvements.js?v=69adc47630';
+import { WING as DIGS, OLD_WORKS, ANCIENTS, STEPS } from '../data/ancients.js?v=69adc47630';
+import { openLab, knows } from './digs.js?v=69adc47630';
+import { SHIP, AREAS } from '../data/ship.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { SPECIMENS, ARTIFACTS } from '../data/beliefs.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { PRODUCTS } from '../data/products.js?v=69adc47630';
+import { TRADES, GRADES } from '../data/practice.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS, board, barred, shut, lit, unsealed, wingAt, walkable, roomDistance } from './map.js?v=69adc47630';
+import { use, add, setHazard } from './systems.js?v=69adc47630';
+import { replant } from './work.js?v=69adc47630';
+import { stow } from './stores.js?v=69adc47630';
+import { grade, bestAt } from './practice.js?v=69adc47630';
+import { notice } from './phenomena.js?v=69adc47630';
+import { woe } from './settings.js?v=69adc47630';
+import { cap, chance, clamp, int, log, pick, range, show, think, alive, DAY } from './util.js?v=69adc47630';
 
 const EYES_ = ['Scavenging', 'Mechanical Engineering', 'Electrical Engineering'], lower = (s) => s.replace(/^The /, 'the ');
 export const PROJECTS = {};

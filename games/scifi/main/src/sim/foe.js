@@ -7,27 +7,27 @@
 //     up: whether the shields are, charge: 0 to 100, scramble: until when, rest: when it can be done again, fire: whether the lasers are to, lock: lockdown, shot: for the picture }
 //     call: what the bridge has called people for, and not had yet: see “the emergency buttons” below }
 //   w.heard = { site: hours of listening }   w.sightNext
-import { FOE, PRESENCE, DANGER, ARMS, RAIDERS, HYMNS, HITS, AWAKE, SIGHTS } from '../data/foe.js?v=6c415b09ab';
-import { LENGTHS } from '../data/sizes.js?v=6c415b09ab';
-import { STAR_SYSTEM, SYSTEMS, placesIn, placeById, systemOf } from '../data/starsystem.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS, shut, lit, outdoors, roomDistance } from './map.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { add, gain, use, hurt, setHazard, equipName } from './systems.js?v=6c415b09ab';
-import { working } from './capacity.js?v=6c415b09ab';
-import { better, factor, extra } from './boons.js?v=6c415b09ab';
-import { woe } from './settings.js?v=6c415b09ab';
-import { riches } from './probes.js?v=6c415b09ab';
-import { callHome, placeName } from './missions.js?v=6c415b09ab';
-import { recall } from './digs.js?v=6c415b09ab';
-import { send } from './attention.js?v=6c415b09ab';
-import { bestSkill } from './crew.js?v=6c415b09ab';
-import { engineWhy } from './engines.js?v=6c415b09ab';
-import { notice, expose } from './phenomena.js?v=6c415b09ab';
-import { setOrbit, canOrbit, canMove, orbitHours, orbitChecks, orbitName } from './orbit.js?v=6c415b09ab';
-import { traderOf, plainly } from './trade.js?v=6c415b09ab';
-import { isOut } from './outside.js?v=6c415b09ab';
-import { alive, cap, chance, clamp, log, pick, range, show, think, DAY } from './util.js?v=6c415b09ab';
+import { FOE, PRESENCE, DANGER, ARMS, RAIDERS, HYMNS, HITS, AWAKE, SIGHTS } from '../data/foe.js?v=69adc47630';
+import { LENGTHS } from '../data/sizes.js?v=69adc47630';
+import { STAR_SYSTEM, SYSTEMS, placesIn, placeById, systemOf } from '../data/starsystem.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS, shut, lit, outdoors, roomDistance } from './map.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { add, gain, use, hurt, setHazard, equipName } from './systems.js?v=69adc47630';
+import { working } from './capacity.js?v=69adc47630';
+import { better, factor, extra } from './boons.js?v=69adc47630';
+import { woe } from './settings.js?v=69adc47630';
+import { riches } from './probes.js?v=69adc47630';
+import { callHome, placeName } from './missions.js?v=69adc47630';
+import { recall } from './digs.js?v=69adc47630';
+import { send } from './attention.js?v=69adc47630';
+import { bestSkill } from './crew.js?v=69adc47630';
+import { engineWhy } from './engines.js?v=69adc47630';
+import { notice, expose } from './phenomena.js?v=69adc47630';
+import { setOrbit, canOrbit, canMove, orbitHours, orbitChecks, orbitName } from './orbit.js?v=69adc47630';
+import { traderOf, plainly } from './trade.js?v=69adc47630';
+import { isOut } from './outside.js?v=69adc47630';
+import { alive, cap, chance, clamp, log, pick, range, show, think, DAY } from './util.js?v=69adc47630';
 
 const HOUR = 60, NEED = 5, LEAST = 80, FLOOR = 22, LINGER = 0.62; // LINGER: how much they notice in an hour, of a ship that is only there
 export const foeState = () => ({ foe: { awake: false, notice: 0, raid: null, calm: 0, beaten: 0, seen: [], up: false, charge: 100, scramble: 0, rest: 0, fire: true, lock: false, shot: 0, call: {} }, heard: {}, sightNext: 360 + 1.5 * DAY });

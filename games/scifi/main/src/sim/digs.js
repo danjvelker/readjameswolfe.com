@@ -10,24 +10,24 @@
 //     party: { site, who, phase: out, dig, meet or back, t, until, out, hours, stay, got, log, left } or null,
 //     relics: [{ id, of, kind, i, at, t, read: 0 to 1 }], known: { people: [steps] }, now: { 'people/step': 0 to 1 },
 //     met: { people: what came of it }, meetNext, focus: which people to work on, or null, no, trips }
-import { ANCIENTS, ANCIENT_IDS, LIVED, OLD_WORKS, PLACES, PLACE_IDS, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS } from '../data/ancients.js?v=6c415b09ab';
-import { BETTER } from '../data/improvements.js?v=6c415b09ab';
-import { AREAS } from '../data/ship.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { TRIPS } from '../data/missions.js?v=6c415b09ab';
-import { placeById, systemOf } from '../data/starsystem.js?v=6c415b09ab';
-import { soulsAt } from '../data/colonies.js?v=6c415b09ab';
-import { ROOM, board, lit, shut, barred } from './map.js?v=6c415b09ab';
-import { call, settled } from './growth.js?v=6c415b09ab';
-import { skill, gainXp } from './crew.js?v=6c415b09ab';
-import { grounded, placeName } from './missions.js?v=6c415b09ab';
-import { inOrbit, legOf } from './orbit.js?v=6c415b09ab';
-import { isKnown } from './probes.js?v=6c415b09ab';
-import { hurt, add } from './systems.js?v=6c415b09ab';
-import { factor, drips } from './boons.js?v=6c415b09ab';
-import { note, finish, made } from './jobs.js?v=6c415b09ab';
-import { alive, byId, cap, chance, clamp, log, pick, range, remember, show, think, weighted, DAY } from './util.js?v=6c415b09ab';
+import { ANCIENTS, ANCIENT_IDS, LIVED, OLD_WORKS, PLACES, PLACE_IDS, SCANS, STEPS, STEP_IDS, TRACES, TRACE_IDS } from '../data/ancients.js?v=69adc47630';
+import { BETTER } from '../data/improvements.js?v=69adc47630';
+import { AREAS } from '../data/ship.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { TRIPS } from '../data/missions.js?v=69adc47630';
+import { placeById, systemOf } from '../data/starsystem.js?v=69adc47630';
+import { soulsAt } from '../data/colonies.js?v=69adc47630';
+import { ROOM, board, lit, shut, barred } from './map.js?v=69adc47630';
+import { call, settled } from './growth.js?v=69adc47630';
+import { skill, gainXp } from './crew.js?v=69adc47630';
+import { grounded, placeName } from './missions.js?v=69adc47630';
+import { inOrbit, legOf } from './orbit.js?v=69adc47630';
+import { isKnown } from './probes.js?v=69adc47630';
+import { hurt, add } from './systems.js?v=69adc47630';
+import { factor, drips } from './boons.js?v=69adc47630';
+import { note, finish, made } from './jobs.js?v=69adc47630';
+import { alive, byId, cap, chance, clamp, log, pick, range, remember, show, think, weighted, DAY } from './util.js?v=69adc47630';
 
 const HOUR = 60, MOST = 3, LEAST_ABOARD = 3, PARTY = 4, FIRST_MEET = 6 * DAY;
 export const LAB = 'xenoarch', TEAM = PARTY, SITES = MOST;

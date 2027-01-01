@@ -1,10 +1,10 @@
 // What says that somebody lives at a place: the lamps of towns on the dark side of a world, ships going round
 // it, and whatever is moored there. Who they are is in data/colonies.js. The star map draws these, and so
 // does the sky behind the ship. Everything here depends only on the time, so nothing of it is kept.
-import { coloniesAt, peopleAt, quarrelAt, trafficAt, LAMPS } from '../data/colonies.js?v=6c415b09ab';
-import { STATIONS } from '../data/trade.js?v=6c415b09ab';
-import { hullURL, hullSize } from './icons.js?v=6c415b09ab';
-import { noise, TAU } from './orbs.js?v=6c415b09ab';
+import { coloniesAt, peopleAt, quarrelAt, trafficAt, LAMPS } from '../data/colonies.js?v=69adc47630';
+import { STATIONS } from '../data/trade.js?v=69adc47630';
+import { hullURL, hullSize } from './icons.js?v=69adc47630';
+import { noise, TAU } from './orbs.js?v=69adc47630';
 
 const pics = {}, pic = (hull) => { let i = pics[hull]; if (!i) { i = pics[hull] = new Image(); i.decoding = 'async'; i.src = hullURL(hull); } return i.complete && i.naturalWidth ? i : null; };
 const rad = (d) => d / 180 * Math.PI, seedOf = (b) => [...b.id].reduce((s, k) => (s * 31 + k.charCodeAt(0)) % 997, 5);

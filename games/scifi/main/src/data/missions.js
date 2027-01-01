@@ -1,6 +1,6 @@
 // The small craft, the places they can go, and what they meet there.
 // See sim/missions.js for how a flight is flown.
-import { MORE, LOOPS } from './veins.js?v=6c415b09ab';
+import { MORE, LOOPS } from './veins.js?v=69adc47630';
 // How many of each there are belongs to the ship (see data/ship-*.js). Shuttles are slow and roomy;
 // rigs are quick, and hold less. `load` is how much room there is for people and their things on the way out
 // (see data/gear.js). `speed` is against a shuttle's, `hold` is what one can carry home,

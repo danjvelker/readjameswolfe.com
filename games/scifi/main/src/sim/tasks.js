@@ -1,30 +1,30 @@
 // Work is never created by the player. Every few minutes the state of the ship is
 // read and turned into a list of things that plainly need doing. Tasks are plain
 // objects with a stable key, so crew can hold on to one while the list is rebuilt.
-import { WORK } from '../data/work.js?v=6c415b09ab';
-import { SCALE, SHIP } from '../data/ship.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=6c415b09ab';
-import { restoreTasks } from './restore.js?v=6c415b09ab';
-import { digTasks } from './digs.js?v=6c415b09ab';
-import { equipName, CAPS } from './systems.js?v=6c415b09ab';
-import { clamp } from './util.js?v=6c415b09ab';
-import { urgent } from './foe.js?v=6c415b09ab';
-import { duty, dutyTasks } from './duties.js?v=6c415b09ab';
-import { handTasks } from './hands.js?v=6c415b09ab';
-import { questTasks } from './quests.js?v=6c415b09ab';
-import { storeTasks } from './stores.js?v=6c415b09ab';
-import { queueStep, queueTasks } from './queue.js?v=6c415b09ab';
-import { larder } from './table.js?v=6c415b09ab';
-import { healthTasks } from './health.js?v=6c415b09ab';
-import { tradeTasks } from './trade.js?v=6c415b09ab';
-import { pull } from './priority.js?v=6c415b09ab';
-import { pointed, GAUGED } from './attention.js?v=6c415b09ab';
-import { tidiers } from './roles.js?v=6c415b09ab';
-import { drain, dueRound, unwell } from './reactor.js?v=6c415b09ab';
-import { weightOf } from './triage.js?v=6c415b09ab';
-import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=6c415b09ab';
+import { WORK } from '../data/work.js?v=69adc47630';
+import { SCALE, SHIP } from '../data/ship.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, shut, lit, unsealed } from './map.js?v=69adc47630';
+import { restoreTasks } from './restore.js?v=69adc47630';
+import { digTasks } from './digs.js?v=69adc47630';
+import { equipName, CAPS } from './systems.js?v=69adc47630';
+import { clamp } from './util.js?v=69adc47630';
+import { urgent } from './foe.js?v=69adc47630';
+import { duty, dutyTasks } from './duties.js?v=69adc47630';
+import { handTasks } from './hands.js?v=69adc47630';
+import { questTasks } from './quests.js?v=69adc47630';
+import { storeTasks } from './stores.js?v=69adc47630';
+import { queueStep, queueTasks } from './queue.js?v=69adc47630';
+import { larder } from './table.js?v=69adc47630';
+import { healthTasks } from './health.js?v=69adc47630';
+import { tradeTasks } from './trade.js?v=69adc47630';
+import { pull } from './priority.js?v=69adc47630';
+import { pointed, GAUGED } from './attention.js?v=69adc47630';
+import { tidiers } from './roles.js?v=69adc47630';
+import { drain, dueRound, unwell } from './reactor.js?v=69adc47630';
+import { weightOf } from './triage.js?v=69adc47630';
+import { places, repairMins, repairSlots, stepsOf } from './capacity.js?v=69adc47630';
 
 // Who looks after the machines in each room. Everywhere else belongs to the engineers,
 // who also step in when a specialist cannot.

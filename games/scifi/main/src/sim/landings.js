@@ -3,13 +3,13 @@
 // whether anybody is looking. The scenes are in data/landings.js, and the flight they belong to is
 // in sim/missions.js, which works out the chances and what comes of it.
 //   f.tale = { plan: [ids still to come], n, of, log: [{title, text, choice, who, ok, result, got}], over }
-import { LANDINGS } from '../data/landings.js?v=6c415b09ab';
-import { ENCOUNTERS } from '../data/missions.js?v=6c415b09ab';
-import { GEAR, PERSON, TRAINED } from '../data/gear.js?v=6c415b09ab';
-import { MODELS } from '../data/missions.js?v=6c415b09ab';
-import { bestSkill } from './crew.js?v=6c415b09ab';
-import { have } from './stores.js?v=6c415b09ab';
-import { byId, chance, pick, DAY } from './util.js?v=6c415b09ab';
+import { LANDINGS } from '../data/landings.js?v=69adc47630';
+import { ENCOUNTERS } from '../data/missions.js?v=69adc47630';
+import { GEAR, PERSON, TRAINED } from '../data/gear.js?v=69adc47630';
+import { MODELS } from '../data/missions.js?v=69adc47630';
+import { bestSkill } from './crew.js?v=69adc47630';
+import { have } from './stores.js?v=69adc47630';
+import { byId, chance, pick, DAY } from './util.js?v=69adc47630';
 
 export const sceneById = (id) => LANDINGS.find((x) => x.id === id) || ENCOUNTERS.find((x) => x.id === id) || null;
 const fresh = (w, l) => { const f = l.filter((e) => !(w.sceneSeen['e:' + e.id] > w.t - 12 * DAY)); return f.length ? f : l; };

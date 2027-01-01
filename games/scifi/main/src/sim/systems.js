@@ -1,24 +1,24 @@
 // Ship systems. Runs every STEP minutes. Everything here is a consequence of
 // equipment condition, power, stock levels and whether anyone turned up to work.
-import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=6c415b09ab';
-import { factor, better, extra, strong, lasts, selfmade } from './boons.js?v=6c415b09ab';
-import { WAKES, BENCHED } from '../data/improvements.js?v=6c415b09ab';
-import { usage, woe } from './settings.js?v=6c415b09ab';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
-import { ROOMS, SHIP, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=6c415b09ab';
-import { dark } from './dark.js?v=6c415b09ab';
-import { soundness } from './outside.js?v=6c415b09ab';
-import { strain } from './capacity.js?v=6c415b09ab';
-import { fester, quelled, ruin } from './alarms.js?v=6c415b09ab';
-import { duty, dutiesStep, foreseen } from './duties.js?v=6c415b09ab';
-import { show, clamp, chance, range, log, alive, think } from './util.js?v=6c415b09ab';
-import { notice } from './phenomena.js?v=6c415b09ab';
-import { STARTING, wornPart, faultText } from './stores.js?v=6c415b09ab';
-import { supply as draw } from './queue.js?v=6c415b09ab';
-import { afflict, shock } from './health.js?v=6c415b09ab';
-import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=6c415b09ab';
+import { cooling, coreOf, drain, WATCHED } from './reactor.js?v=69adc47630';
+import { factor, better, extra, strong, lasts, selfmade } from './boons.js?v=69adc47630';
+import { WAKES, BENCHED } from '../data/improvements.js?v=69adc47630';
+import { usage, woe } from './settings.js?v=69adc47630';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=69adc47630';
+import { ROOMS, SHIP, POWER_GROUPS, CAPS, REACTOR_MAX, SOLAR, SCALE } from '../data/ship.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { EQUIP_SPOTS, ROOM, alike, baseOf, OUTSIDE, lit, shut, barred } from './map.js?v=69adc47630';
+import { dark } from './dark.js?v=69adc47630';
+import { soundness } from './outside.js?v=69adc47630';
+import { strain } from './capacity.js?v=69adc47630';
+import { fester, quelled, ruin } from './alarms.js?v=69adc47630';
+import { duty, dutiesStep, foreseen } from './duties.js?v=69adc47630';
+import { show, clamp, chance, range, log, alive, think } from './util.js?v=69adc47630';
+import { notice } from './phenomena.js?v=69adc47630';
+import { STARTING, wornPart, faultText } from './stores.js?v=69adc47630';
+import { supply as draw } from './queue.js?v=69adc47630';
+import { afflict, shock } from './health.js?v=69adc47630';
+import { COMPONENTS, RES_NAMES } from '../data/materials.js?v=69adc47630';
 
 const PUSH = new Set(['mainengine', 'drive']); // these wear on a journey, and hardly at all in between
 export const STEP = 5;

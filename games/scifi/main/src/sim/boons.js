@@ -1,9 +1,9 @@
 // Benefits that last, won in quests. `factor` is how much is left of something, or how much more
 // of it there is, once everything that has been won is taken into account. Usually it is 1.
-import { BOONS } from '../data/quests.js?v=6c415b09ab';
-import { UPGRADES } from '../data/restore.js?v=6c415b09ab';
-import { OLD_WORKS } from '../data/ancients.js?v=6c415b09ab';
-import { BETTER, kindsOf } from '../data/improvements.js?v=6c415b09ab';
+import { BOONS } from '../data/quests.js?v=69adc47630';
+import { UPGRADES } from '../data/restore.js?v=69adc47630';
+import { OLD_WORKS } from '../data/ancients.js?v=69adc47630';
+import { BETTER, kindsOf } from '../data/improvements.js?v=69adc47630';
 
 export const boonsState = () => ({ boons: [] });
 export const hasBoon = (w, id) => w.boons.some((b) => b.id === id);

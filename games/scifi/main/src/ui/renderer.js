@@ -1,23 +1,23 @@
 // Draws the ship. Reads the world; never changes it.
-import { createFights } from './fights.js?v=6c415b09ab';
-import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=6c415b09ab';
-import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable, closed as closedOf } from '../sim/map.js?v=6c415b09ab';
-import { PROJECTS } from '../sim/restore.js?v=6c415b09ab';
-import { active, share } from '../sim/restore.js?v=6c415b09ab';
-import { DEPARTMENTS } from '../data/jobs.js?v=6c415b09ab';
-import { craftData } from '../sim/missions.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=6c415b09ab';
-import { cropSprite } from './art.js?v=6c415b09ab';
-import { drawShip } from './tiles.js?v=6c415b09ab';
-import { S } from './brush.js?v=6c415b09ab';
-import { createShows, flightPose, parkedAngle } from './shows.js?v=6c415b09ab';
-import { sceneStep } from '../sim/scenes.js?v=6c415b09ab';
-import { equipName } from '../sim/systems.js?v=6c415b09ab';
-import { areaOf } from '../sim/troubles.js?v=6c415b09ab';
-import { wingShape, trim } from './wingshape.js?v=6c415b09ab';
-import { createBackdrop } from './backdrop.js?v=6c415b09ab';
-import { createFloaters } from './floaters.js?v=6c415b09ab';
+import { createFights } from './fights.js?v=69adc47630';
+import { MAP_W, MAP_H, ROOMS, AREAS, CORRIDORS, wingName, WINGS, BELLS, HUB, SHIP } from '../data/ship.js?v=69adc47630';
+import { idx, grid, T, EQUIP_SPOTS, PROP_SPOTS, ROOM, roomIdAt, roomGrid, doorAt, outdoors, shut, shutHall, wingAt, walkable, closed as closedOf } from '../sim/map.js?v=69adc47630';
+import { PROJECTS } from '../sim/restore.js?v=69adc47630';
+import { active, share } from '../sim/restore.js?v=69adc47630';
+import { DEPARTMENTS } from '../data/jobs.js?v=69adc47630';
+import { craftData } from '../sim/missions.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { crewSpriteLarge, drawCreature, drawHand, shade } from './sprites.js?v=69adc47630';
+import { cropSprite } from './art.js?v=69adc47630';
+import { drawShip } from './tiles.js?v=69adc47630';
+import { S } from './brush.js?v=69adc47630';
+import { createShows, flightPose, parkedAngle } from './shows.js?v=69adc47630';
+import { sceneStep } from '../sim/scenes.js?v=69adc47630';
+import { equipName } from '../sim/systems.js?v=69adc47630';
+import { areaOf } from '../sim/troubles.js?v=69adc47630';
+import { wingShape, trim } from './wingshape.js?v=69adc47630';
+import { createBackdrop } from './backdrop.js?v=69adc47630';
+import { createFloaters } from './floaters.js?v=69adc47630';
 
 const U = S / 16; // crew, bubbles and creatures are designed on a 16-pixel tile
 

@@ -1,12 +1,12 @@
 // The tech tree, under Command: see sim/tree.js for what is on it, and where. It can be dragged about, and made a little larger
 // or smaller. Nothing is bought here. Whatever is tapped says what it is, and has a button that goes to where it is done.
-import { PROJECTS, nameOf, needsOf, whyNot, active, done, share, stageOf } from '../sim/restore.js?v=6c415b09ab';
-import { treeOf, after, heldBy, nextUp } from '../sim/tree.js?v=6c415b09ab';
-import { ROOM } from '../sim/map.js?v=6c415b09ab';
-import { cap } from '../sim/util.js?v=6c415b09ab';
-import { esc } from './tips.js?v=6c415b09ab';
-import { mark } from './icons.js?v=6c415b09ab';
-import { lead } from './links.js?v=6c415b09ab';
+import { PROJECTS, nameOf, needsOf, whyNot, active, done, share, stageOf } from '../sim/restore.js?v=69adc47630';
+import { treeOf, after, heldBy, nextUp } from '../sim/tree.js?v=69adc47630';
+import { ROOM } from '../sim/map.js?v=69adc47630';
+import { cap } from '../sim/util.js?v=69adc47630';
+import { esc } from './tips.js?v=69adc47630';
+import { mark } from './icons.js?v=69adc47630';
+import { lead } from './links.js?v=69adc47630';
 
 const W = 128, H = 58, GX = 26, GY = 40, EDGE = 30, CW = W + GX, CH = H + GY, LEAST = 0.6, MOST = 1.5;
 const ERAS = ['Early', 'Middle', 'Late'], x0 = (n) => EDGE + n.col * CW, y0 = (n) => EDGE + n.row * CH;

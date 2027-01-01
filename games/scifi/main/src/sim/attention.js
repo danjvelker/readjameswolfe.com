@@ -4,20 +4,20 @@
 // can be struck out. People who are free are sent to it, so that it does get done: one thing within
 // hours, a whole room within a day or two. Only so much is on at once (`on`); the rest wait their turn, and
 // whatever cannot be got on with for want of parts is passed over (`stuck`), and looked at again every few minutes.
-import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=6c415b09ab';
-import { equipName } from './systems.js?v=6c415b09ab';
-import { buildTasks } from './tasks.js?v=6c415b09ab';
-import { note, finish, made } from './jobs.js?v=6c415b09ab';
-import { partsFor } from './stores.js?v=6c415b09ab';
-import { isMachine, stepsOf } from './capacity.js?v=6c415b09ab';
-import { bestSkill } from './crew.js?v=6c415b09ab';
-import { DUTIES } from '../data/duties.js?v=6c415b09ab';
-import { dutiesIn } from './duties.js?v=6c415b09ab';
-import { mayGo, staffed, STRICT } from './roles.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { begin } from './activities.js?v=6c415b09ab';
-import { dueRound } from './reactor.js?v=6c415b09ab';
-import { alive, log, clamp } from './util.js?v=6c415b09ab';
+import { ROOM, EQUIP_SPOTS, OUTSIDE, shut, outdoors, roomDistance } from './map.js?v=69adc47630';
+import { equipName } from './systems.js?v=69adc47630';
+import { buildTasks } from './tasks.js?v=69adc47630';
+import { note, finish, made } from './jobs.js?v=69adc47630';
+import { partsFor } from './stores.js?v=69adc47630';
+import { isMachine, stepsOf } from './capacity.js?v=69adc47630';
+import { bestSkill } from './crew.js?v=69adc47630';
+import { DUTIES } from '../data/duties.js?v=69adc47630';
+import { dutiesIn } from './duties.js?v=69adc47630';
+import { mayGo, staffed, STRICT } from './roles.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { begin } from './activities.js?v=69adc47630';
+import { dueRound } from './reactor.js?v=69adc47630';
+import { alive, log, clamp } from './util.js?v=69adc47630';
 
 // A whole room is only seen to where it is below this, out of 100. One thing by itself is seen to whatever its state.
 export const MARK = 60;

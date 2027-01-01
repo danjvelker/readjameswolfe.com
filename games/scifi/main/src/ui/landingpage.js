@@ -1,12 +1,12 @@
 // A landing party, told as a story, on the whole screen, with everything else stopped. HTML only:
 // the scenes, the chances and what comes of it are in sim/landings.js and sim/missions.js.
-import { placeById } from '../data/starsystem.js?v=6c415b09ab';
-import { GEAR } from '../data/gear.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { askOf, askOptions, askText, chartName, haulText, telling } from '../sim/missions.js?v=6c415b09ab';
-import { cap } from '../sim/util.js?v=6c415b09ab';
-import { esc, link } from './tips.js?v=6c415b09ab';
-import { faceURL } from './sprites.js?v=6c415b09ab';
+import { placeById } from '../data/starsystem.js?v=69adc47630';
+import { GEAR } from '../data/gear.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { askOf, askOptions, askText, chartName, haulText, telling } from '../sim/missions.js?v=69adc47630';
+import { cap } from '../sim/util.js?v=69adc47630';
+import { esc, link } from './tips.js?v=69adc47630';
+import { faceURL } from './sprites.js?v=69adc47630';
 
 const face = (c) => `<img class="face" width="12" height="16" alt="" src="${faceURL(c)}">`;
 const look = (site) => placeById(site)?.look?.c || ['#241826', '#4a3654', '#6b4d78', '#b9a5b8'];

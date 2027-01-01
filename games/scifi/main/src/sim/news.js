@@ -1,10 +1,10 @@
 // What is heard from the people who live round this star (data/colonies.js): a line over the radio now and
 // then, and a word of welcome. None of it is anything that the ship has to answer. Which line, and when, goes
 // by the voyage and the day alone, so nothing has to be kept.
-import { coloniesAt, peopleAt, soulsAt, tieOf, NEWS, quarrelAt } from '../data/colonies.js?v=6c415b09ab';
-import { SPECIES } from '../data/species.js?v=6c415b09ab';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
-import { alive, cap, log, think, DAY } from './util.js?v=6c415b09ab';
+import { coloniesAt, peopleAt, soulsAt, tieOf, NEWS, quarrelAt } from '../data/colonies.js?v=69adc47630';
+import { SPECIES } from '../data/species.js?v=69adc47630';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=69adc47630';
+import { alive, cap, log, think, DAY } from './util.js?v=69adc47630';
 
 const dice = (...l) => { let n = 2166136261; for (const x of l) { n = Math.imul(n ^ (x | 0), 16777619); n ^= n >>> 13; n = Math.imul(n, 1540483477); n ^= n >>> 15; } return (n >>> 0) / 4294967296; };
 const places = () => STAR_SYSTEM.bodies.flatMap((b) => coloniesAt(b.id)), low = (s) => s.toLowerCase();

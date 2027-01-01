@@ -1,9 +1,9 @@
 // The OAH, close to: nearer than the planet, and farther off than the hull. And the shields, the lasers, and the red lamps on
 // the bridge when the ship is locked down. Everything here is read from w.foe (sim/foe.js); only how far something has faded is kept.
-import { MAP_W, MAP_H } from '../data/ship.js?v=6c415b09ab';
-import { RAIDERS } from '../data/foe.js?v=6c415b09ab';
-import { ROOM } from '../sim/map.js?v=6c415b09ab';
-import { S } from './brush.js?v=6c415b09ab';
+import { MAP_W, MAP_H } from '../data/ship.js?v=69adc47630';
+import { RAIDERS } from '../data/foe.js?v=69adc47630';
+import { ROOM } from '../sim/map.js?v=69adc47630';
+import { S } from './brush.js?v=69adc47630';
 const TAU = Math.PI * 2, clamp = (v) => Math.max(0, Math.min(1, v));
 
 export function createFights(g, light = false) {

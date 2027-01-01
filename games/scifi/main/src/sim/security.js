@@ -1,11 +1,11 @@
 // Rule-breaking is recorded whether or not anyone sees it. Officers only act on
 // what has been witnessed, reported or spotted on a monitor - and only if they feel like it.
-import { duty } from './duties.js?v=6c415b09ab';
-import { skill } from './crew.js?v=6c415b09ab';
-import { begin } from './activities.js?v=6c415b09ab';
-import { hurt } from './systems.js?v=6c415b09ab';
-import { precedent } from './strain.js?v=6c415b09ab';
-import { clamp, chance, int, gauss, log, remember, think, alive, byId } from './util.js?v=6c415b09ab';
+import { duty } from './duties.js?v=69adc47630';
+import { skill } from './crew.js?v=69adc47630';
+import { begin } from './activities.js?v=69adc47630';
+import { hurt } from './systems.js?v=69adc47630';
+import { precedent } from './strain.js?v=69adc47630';
+import { clamp, chance, int, gauss, log, remember, think, alive, byId } from './util.js?v=69adc47630';
 
 const SEVERITY = { curfew: 1, misuse: 1, contraband: 1, trespass: 2, gathering: 2, theft: 2, brawl: 3, sabotage: 4, mutiny: 3, murder: 24, arson: 5, tamper: 4, experiment: 3 };
 export const CASE = { theft: 'the missing supplies', arson: 'the fire', tamper: 'the wrecked machine', sabotage: 'the open vessels' };

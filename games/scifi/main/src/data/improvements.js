@@ -9,8 +9,8 @@
 //   unlock   what can be made once it is there               drips   { what it makes by itself, in a day }
 //   anything else is read by name where it is wanted: shields, guns, scan, early, spool, and so on
 // How early in a voyage something can be built is not written down. It is worked out from what it is made of: see `ageOf`.
-import { LENGTHS } from './sizes.js?v=6c415b09ab';
-import { SHIP } from './ship.js?v=6c415b09ab';
+import { LENGTHS } from './sizes.js?v=69adc47630';
+import { SHIP } from './ship.js?v=69adc47630';
 const MAKE = ['Fabrication', 'Machining', 'Welding'], WIRE = ['Electrical Engineering', 'Electronics'], HOT = ['Nuclear Engineering', 'Thermodynamics', 'Nuclear Physics'], MIND = ['Data Analysis', 'Electronics', 'Robotics'], HULL = ['EVA', 'Welding', 'Aerospace Engineering'], GLASS = ['Chemical Engineering', 'Machining', 'Fabrication'], WARD = ['Warding', 'Arcanotechnology', 'Enchantment', 'Ritualism'];
 const I = (room, name, say, gives, does, stages, needs = []) => ({ room, name, say, gives: [].concat(gives), needs, stages, ...does });
 const after = (id) => [['built', id]];

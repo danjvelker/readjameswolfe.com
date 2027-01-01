@@ -10,9 +10,9 @@
 // `ring` is a long curved passage, from one angle to another. `sealed` are the areas that begin behind a door.
 // `late`: numbered after everything else aboard, so that a voyage from before the room was there keeps its count.
 // `crew` changes how many of each job come aboard, and `craft` how many small craft there are.
-import medium from './ship-medium.js?v=6c415b09ab';
-import large from './ship-large.js?v=6c415b09ab';
-import lantern from './ship-lantern.js?v=6c415b09ab';
+import medium from './ship-medium.js?v=69adc47630';
+import large from './ship-large.js?v=69adc47630';
+import lantern from './ship-lantern.js?v=69adc47630';
 
 export const SHIPS = { medium, large, lantern };
 const FIELDS = ['id', 'name', 'dept', 'group', 'x', 'y', 'w', 'h', 'doors', 'power', 'floor', 'fit', 'props', 'desc', 'shape', 'like', 'late'];

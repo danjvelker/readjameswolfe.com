@@ -1,18 +1,18 @@
 // Building an android, putting it to work, and what happens on the rare day that one goes wrong.
 // The pieces and the words are in data/androids.js. How it walks, charges and is taught is in sim/hands.js.
-import { woe } from './settings.js?v=6c415b09ab';
-import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=6c415b09ab';
-import { PRODUCTS } from '../data/products.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { add, use, hurt, equipName, whereIs } from './systems.js?v=6c415b09ab';
-import { batch, itemOf, lacking, setOrder } from './queue.js?v=6c415b09ab';
-import { fit, partsFor, renew } from './stores.js?v=6c415b09ab';
-import { mended } from './capacity.js?v=6c415b09ab';
-import { quelled } from './alarms.js?v=6c415b09ab';
-import { make, handsOf, roomFor } from './hands.js?v=6c415b09ab';
-import { duty } from './duties.js?v=6c415b09ab';
-import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=6c415b09ab';
+import { woe } from './settings.js?v=69adc47630';
+import { PIECES, POSTS, NEEDS_SENSE, STAGES, CURES } from '../data/androids.js?v=69adc47630';
+import { PRODUCTS } from '../data/products.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS, nextStep, roomIdAt, shut, unsealed } from './map.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { add, use, hurt, equipName, whereIs } from './systems.js?v=69adc47630';
+import { batch, itemOf, lacking, setOrder } from './queue.js?v=69adc47630';
+import { fit, partsFor, renew } from './stores.js?v=69adc47630';
+import { mended } from './capacity.js?v=69adc47630';
+import { quelled } from './alarms.js?v=69adc47630';
+import { make, handsOf, roomFor } from './hands.js?v=69adc47630';
+import { duty } from './duties.js?v=69adc47630';
+import { alive, chance, clamp, log, pick, range, think, DAY } from './util.js?v=69adc47630';
 
 export const androidsState = () => ({ project: { began: null, pace: 1, auto: true, pieces: {} } });
 const LAB = 'androids', KEYS = Object.keys(PIECES);

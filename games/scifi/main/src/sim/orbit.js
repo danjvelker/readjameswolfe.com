@@ -3,17 +3,17 @@
 // near by is quick to get to, and so is the star if the planet is one of the inner ones.
 //   w.orbit = { at: null or a planet, going: null or { to, from, t, until }, wait: null or { to, t } }
 // Nobody is left behind: with a craft out, it waits until they are all home, and nothing else leaves.
-import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=6c415b09ab';
-import { SCALE } from '../data/ship.js?v=6c415b09ab';
-import { use } from './systems.js?v=6c415b09ab';
-import { hailed } from './news.js?v=6c415b09ab';
-import { winch } from './missions.js?v=6c415b09ab';
-import { slower, thirstier, working } from './capacity.js?v=6c415b09ab';
-import { better } from './boons.js?v=6c415b09ab';
-import { moved } from './foe.js?v=6c415b09ab';
-import { note, finish } from './jobs.js?v=6c415b09ab';
-import { engineWhy } from './engines.js?v=6c415b09ab';
-import { alive, clamp, log, think } from './util.js?v=6c415b09ab';
+import { STAR_SYSTEM, placeById, placeOf, shipAt } from '../data/starsystem.js?v=69adc47630';
+import { SCALE } from '../data/ship.js?v=69adc47630';
+import { use } from './systems.js?v=69adc47630';
+import { hailed } from './news.js?v=69adc47630';
+import { winch } from './missions.js?v=69adc47630';
+import { slower, thirstier, working } from './capacity.js?v=69adc47630';
+import { better } from './boons.js?v=69adc47630';
+import { moved } from './foe.js?v=69adc47630';
+import { note, finish } from './jobs.js?v=69adc47630';
+import { engineWhy } from './engines.js?v=69adc47630';
+import { alive, clamp, log, think } from './util.js?v=69adc47630';
 
 const HOUR = 60, HOME = 'star'; // the usual orbit, round the star
 export const orbitState = () => ({ orbit: { at: null, going: null, wait: null } });

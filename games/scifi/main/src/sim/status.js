@@ -1,19 +1,19 @@
 // Read-only summaries for the interface and for the tools: the systems the ship cannot
 // do without, and everything small that is currently wrong. Changes nothing.
-import { isFest } from './festivals.js?v=6c415b09ab';
-import { SCALE, SHIP } from '../data/ship.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS, OUTSIDE, baseOf, lit, shut } from './map.js?v=6c415b09ab';
-import { equipName, TRAYS } from './systems.js?v=6c415b09ab';
-import { goneWrong, stageOf } from './androids.js?v=6c415b09ab';
-import { STAGES } from '../data/androids.js?v=6c415b09ab';
-import { plates } from './table.js?v=6c415b09ab';
-import { isMajor } from './alarms.js?v=6c415b09ab';
-import { holding, trend } from './reactor.js?v=6c415b09ab';
-import { wants } from './attention.js?v=6c415b09ab';
-import { capacityOf } from './capacity.js?v=6c415b09ab';
-import { rankMachine } from './triage.js?v=6c415b09ab';
-import { alive, clamp, clock } from './util.js?v=6c415b09ab';
+import { isFest } from './festivals.js?v=69adc47630';
+import { SCALE, SHIP } from '../data/ship.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS, OUTSIDE, baseOf, lit, shut } from './map.js?v=69adc47630';
+import { equipName, TRAYS } from './systems.js?v=69adc47630';
+import { goneWrong, stageOf } from './androids.js?v=69adc47630';
+import { STAGES } from '../data/androids.js?v=69adc47630';
+import { plates } from './table.js?v=69adc47630';
+import { isMajor } from './alarms.js?v=69adc47630';
+import { holding, trend } from './reactor.js?v=69adc47630';
+import { wants } from './attention.js?v=69adc47630';
+import { capacityOf } from './capacity.js?v=69adc47630';
+import { rankMachine } from './triage.js?v=69adc47630';
+import { alive, clamp, clock } from './util.js?v=69adc47630';
 
 // On a ship that began without a mechanic of some sort, the engineers count.
 const by = (occ) => (c) => c.occ === occ || c.fields?.includes(occ) || (!(SHIP.crew?.[occ] ?? 1) && c.occ === 'engineer');

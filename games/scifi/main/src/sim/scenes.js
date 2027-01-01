@@ -2,23 +2,23 @@
 // get up to things by themselves, though at any moment most rooms are quiet. The rows are in
 // data/scenes.js. A scene moves on every half hour or so, ends one of several ways, and
 // touches the ordinary systems lightly. What needs somebody’s attention is in troubles.js.
-import { SCENES } from '../data/scenes.js?v=6c415b09ab';
-import { TROUBLES } from '../data/troubles.js?v=6c415b09ab';
-import { STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
-import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { ROOM, baseOf, shut } from './map.js?v=6c415b09ab';
-import { skill, gainXp } from './crew.js?v=6c415b09ab';
-import { setHazard, hurt, die, use, add } from './systems.js?v=6c415b09ab';
-import { begin } from './activities.js?v=6c415b09ab';
-import { precedent } from './strain.js?v=6c415b09ab';
-import { expose, notice } from './phenomena.js?v=6c415b09ab';
-import { onShift, movementOf } from './decide.js?v=6c415b09ab';
-import { wingAt, wingOf } from './wings.js?v=6c415b09ab';
-import { arrest } from './security.js?v=6c415b09ab';
-import { AREAS } from '../data/ship.js?v=6c415b09ab';
-import { troubleOptions, interveneTrouble } from './troubles.js?v=6c415b09ab';
-import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=6c415b09ab';
+import { SCENES } from '../data/scenes.js?v=69adc47630';
+import { TROUBLES } from '../data/troubles.js?v=69adc47630';
+import { STAR_SYSTEM } from '../data/starsystem.js?v=69adc47630';
+import { ARTIFACTS, PLANTS } from '../data/beliefs.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { ROOM, baseOf, shut } from './map.js?v=69adc47630';
+import { skill, gainXp } from './crew.js?v=69adc47630';
+import { setHazard, hurt, die, use, add } from './systems.js?v=69adc47630';
+import { begin } from './activities.js?v=69adc47630';
+import { precedent } from './strain.js?v=69adc47630';
+import { expose, notice } from './phenomena.js?v=69adc47630';
+import { onShift, movementOf } from './decide.js?v=69adc47630';
+import { wingAt, wingOf } from './wings.js?v=69adc47630';
+import { arrest } from './security.js?v=69adc47630';
+import { AREAS } from '../data/ship.js?v=69adc47630';
+import { troubleOptions, interveneTrouble } from './troubles.js?v=69adc47630';
+import { clamp, chance, int, pick, weighted, shuffle, log, think, alive, byId, lower, DAY } from './util.js?v=69adc47630';
 
 const BY_ID = Object.fromEntries([...SCENES, ...TROUBLES].map((s) => [s.id, s]));
 export const sceneData = (s) => BY_ID[s.kind];

@@ -1,6 +1,6 @@
 // The geometry of the ship in use, built from its data. Nothing in here is saved.
-import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=6c415b09ab';
-import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=6c415b09ab';
+import { MAP_W, MAP_H, CORRIDORS, HUB, ROOMS, SHIP, AREAS, choose } from '../data/ship.js?v=69adc47630';
+import { EQUIPMENT, PROPS, WALK_OVER } from '../data/equipment.js?v=69adc47630';
 
 export const T = { VOID: 0, WALL: 1, CORRIDOR: 2, FLOOR: 3, DOOR: 4, HATCH: 5 };
 export const idx = (x, y) => y * MAP_W + x;

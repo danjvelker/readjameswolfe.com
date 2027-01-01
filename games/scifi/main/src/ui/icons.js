@@ -1,8 +1,8 @@
 // A picture for everything that can be counted, and for the handful of things that buttons do. Small
 // SVGs, drawn on a 16-unit square. An element is a tile with its symbol on it; everything else is a shape.
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { esc } from './tips.js?v=6c415b09ab';
-import { SIZES } from '../../assets/hulls/index.js?v=6c415b09ab';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { esc } from './tips.js?v=69adc47630';
+import { SIZES } from '../../assets/hulls/index.js?v=69adc47630';
 
 const ELEMENTS = {
   iron: ['Fe', '#a8876e'], copper: ['Cu', '#d9824a'], silicon: ['Si', '#8a93b8'], titanium: ['Ti', '#9fb4bc'], silver: ['Ag', '#d6dbe4'], platinum: ['Pt', '#b9c6c0'], diamond: ['C*', '#c4f2ff'], carbon: ['C', '#7d7880'], rare: ['Nd', '#c48ad0'], lithium: ['Li', '#e08aa0'],
@@ -55,7 +55,7 @@ export function icon(k) {
   const s = SHAPES[k] || SHAPES.crates; return `<svg class="ic" viewBox="0 0 16 16" fill="currentColor" style="color:${s[0]}" aria-hidden="true">${s[1]}</svg>`;
 }
 export const hullSize = (hull) => SIZES[hull];
-export const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=6c415b09ab`, import.meta.url).href;
+export const hullURL = (name) => new URL(`../../assets/hulls/${name}.webp?v=69adc47630`, import.meta.url).href;
 // What a ship or a station looks like, going by: its plan, seen from above like our own. The small ones are
 // shown smaller, though not by as much as they really are.
 export const shipPic = (hull) => { const [w, h, long] = SIZES[hull]; return `<span class="hull" style="--s:${Math.sqrt(long / 72).toFixed(2)}"><img src="${hullURL(hull)}" width="${w}" height="${h}" alt="" decoding="async"></span>`; };

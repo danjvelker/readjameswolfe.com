@@ -2,13 +2,13 @@
 // It decides nothing. What can be begun is up to sim/restore.js, and this only draws it out. It reads from top to bottom, in three
 // bands: early, middle and late. Each part of the ship has a strip of its own, with the engines in the middle and the rest on both sides.
 //   node   { id, age, strip, needs: [ids], up: the one that it hangs from, col, row, mark: whether it is a milestone }
-import { SHIP, AREAS } from '../data/ship.js?v=6c415b09ab';
-import { UPGRADES } from '../data/restore.js?v=6c415b09ab';
-import { BETTER, WAKES, ageOf, kindsOf } from '../data/improvements.js?v=6c415b09ab';
-import { OLD_WORKS } from '../data/ancients.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS } from './map.js?v=6c415b09ab';
-import { PROJECTS, whyNot, active, carries, carried, nextFeed } from './restore.js?v=6c415b09ab';
-import { knows } from './digs.js?v=6c415b09ab';
+import { SHIP, AREAS } from '../data/ship.js?v=69adc47630';
+import { UPGRADES } from '../data/restore.js?v=69adc47630';
+import { BETTER, WAKES, ageOf, kindsOf } from '../data/improvements.js?v=69adc47630';
+import { OLD_WORKS } from '../data/ancients.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS } from './map.js?v=69adc47630';
+import { PROJECTS, whyNot, active, carries, carried, nextFeed } from './restore.js?v=69adc47630';
+import { knows } from './digs.js?v=69adc47630';
 
 // From left to right. What is not in any of them goes on the far left.
 const STRIPS = [

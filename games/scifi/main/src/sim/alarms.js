@@ -5,18 +5,18 @@
 // more are sent until there are enough. Coming quickly is rewarded, and not coming is paid for in machines.
 //   a hazard is { type, sev, since }, and then: called (when you called), came (when the first person got there),
 //   lost (machines it has broken), leapt (it has spread already, or came from somewhere that had)
-import { RAIDERS } from '../data/foe.js?v=6c415b09ab';
-import { ROOM, outdoors, roomDistance, unsealed, lit } from './map.js?v=6c415b09ab';
-import { AREAS } from '../data/ship.js?v=6c415b09ab';
-import { bestSkill } from './crew.js?v=6c415b09ab';
-import { troubles, areaOf, slacken } from './troubles.js?v=6c415b09ab';
-import { sceneTitle } from './scenes.js?v=6c415b09ab';
-import { goneWrong, stageOf } from './androids.js?v=6c415b09ab';
-import { equipName, setHazard, use } from './systems.js?v=6c415b09ab';
-import { afflict } from './health.js?v=6c415b09ab';
-import { isMachine } from './capacity.js?v=6c415b09ab';
-import { send } from './attention.js?v=6c415b09ab';
-import { alive, chance, clamp, log, pick, range, think } from './util.js?v=6c415b09ab';
+import { RAIDERS } from '../data/foe.js?v=69adc47630';
+import { ROOM, outdoors, roomDistance, unsealed, lit } from './map.js?v=69adc47630';
+import { AREAS } from '../data/ship.js?v=69adc47630';
+import { bestSkill } from './crew.js?v=69adc47630';
+import { troubles, areaOf, slacken } from './troubles.js?v=69adc47630';
+import { sceneTitle } from './scenes.js?v=69adc47630';
+import { goneWrong, stageOf } from './androids.js?v=69adc47630';
+import { equipName, setHazard, use } from './systems.js?v=69adc47630';
+import { afflict } from './health.js?v=69adc47630';
+import { isMachine } from './capacity.js?v=69adc47630';
+import { send } from './attention.js?v=69adc47630';
+import { alive, chance, clamp, log, pick, range, think } from './util.js?v=69adc47630';
 
 export const GRACE = 90; // minutes: anything put out within this was dealt with promptly
 const MAJOR = { fire: 'Fire', breach: 'Hull breach', toxin: 'Contamination' };

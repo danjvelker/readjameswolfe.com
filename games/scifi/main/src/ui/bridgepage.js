@@ -1,23 +1,23 @@
 // The bridge: what it can do about the OAH, and who is at which station. And the quiet watch, which is in the signal room.
 // HTML only; no state lives here. See sim/foe.js.
-import { ears, contacts, presence, noticed, shieldWhy, shieldHours, hasShields, hasLasers, scrambled, scrambleWhy, scrambleHours, fleeWhy, away, abroad, posted, sure, heardPart, answered, braceWhy, nearest, share, danger, gleam, nextHeard } from '../sim/foe.js?v=6c415b09ab';
-import { FOE, RAIDERS } from '../data/foe.js?v=6c415b09ab';
-import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placeOf, systemOf } from '../data/starsystem.js?v=6c415b09ab';
-import { ROOM } from '../sim/map.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { working } from '../sim/capacity.js?v=6c415b09ab';
-import { scanPart } from '../sim/scans.js?v=6c415b09ab';
-import { shipPos, orbitName } from '../sim/orbit.js?v=6c415b09ab';
-import { wantsOf } from '../sim/restore.js?v=6c415b09ab';
-import { engineWhy } from '../sim/engines.js?v=6c415b09ab';
-import { placeName } from '../sim/missions.js?v=6c415b09ab';
-import { alive, cap } from '../sim/util.js?v=6c415b09ab';
-import { esc, tip } from './tips.js?v=6c415b09ab';
-import { icon, mark, fromSpace, nameFor } from './icons.js?v=6c415b09ab';
-import { cmd, meter } from './tradepage.js?v=6c415b09ab';
-import { called, starCalled } from './names.js?v=6c415b09ab';
-import { picks } from './tabs.js?v=6c415b09ab';
-import { faceURL } from './sprites.js?v=6c415b09ab';
+import { ears, contacts, presence, noticed, shieldWhy, shieldHours, hasShields, hasLasers, scrambled, scrambleWhy, scrambleHours, fleeWhy, away, abroad, posted, sure, heardPart, answered, braceWhy, nearest, share, danger, gleam, nextHeard } from '../sim/foe.js?v=69adc47630';
+import { FOE, RAIDERS } from '../data/foe.js?v=69adc47630';
+import { STAR_SYSTEM as SYS, SYSTEMS, placeById, placeOf, systemOf } from '../data/starsystem.js?v=69adc47630';
+import { ROOM } from '../sim/map.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { working } from '../sim/capacity.js?v=69adc47630';
+import { scanPart } from '../sim/scans.js?v=69adc47630';
+import { shipPos, orbitName } from '../sim/orbit.js?v=69adc47630';
+import { wantsOf } from '../sim/restore.js?v=69adc47630';
+import { engineWhy } from '../sim/engines.js?v=69adc47630';
+import { placeName } from '../sim/missions.js?v=69adc47630';
+import { alive, cap } from '../sim/util.js?v=69adc47630';
+import { esc, tip } from './tips.js?v=69adc47630';
+import { icon, mark, fromSpace, nameFor } from './icons.js?v=69adc47630';
+import { cmd, meter } from './tradepage.js?v=69adc47630';
+import { called, starCalled } from './names.js?v=69adc47630';
+import { picks } from './tabs.js?v=69adc47630';
+import { faceURL } from './sprites.js?v=69adc47630';
 
 const hrs = (h) => `${h < 1 ? Math.max(1, Math.round(h * 60)) : Math.round(h)}\u00a0${h < 1 ? 'min' : 'h'}`, FOE_RED = '#ff6b5e', BLUE = '#7fd4ff';
 const order = (act, more = {}) => cmd('bridge', { act, ...more });
@@ -79,7 +79,7 @@ function sonar(w, l, on) {
 }
 export function watchTab(w) {
   const e = ears(w), l = contacts(w), b = e.on && nextHeard(w), s = w.scan.on;
-  return `<div class="modes" role="group" aria-label="What the signal room is doing"><button ${s ? cmd('scanStop', {}) : 'disabled'} aria-pressed="${e.on}">${mark('signal')}<b>Listening</b><em>To what is near us</em></button><button data-a="spaceview:cluster" aria-pressed="${!!e.busy}">${mark('eye')}<b>Looking away</b><em>${s ? `${Math.round(scanPart(w, s) * 100)}% of ${esc(starCalled(placeSys(s)))}` : 'At another star'}</em></button></div>
+  return `<div class="watching" role="group" aria-label="What the signal room is doing"><button ${s ? cmd('scanStop', {}) : 'disabled'} aria-pressed="${e.on}">${mark('signal')}<b>Listening</b><em>To what is near us</em></button><button data-a="spaceview:cluster" aria-pressed="${!!e.busy}">${mark('eye')}<b>Looking away</b><em>${s ? `${Math.round(scanPart(w, s) * 100)}% of ${esc(starCalled(placeSys(s)))}` : 'At another star'}</em></button></div>
   ${sonar(w, l, e.on)}<p class="${e.on ? 'sub' : 'warn'}">${esc(e.why)}</p>${b ? `<div class="row"><div>${esc(called(b))}<em>Being listened to</em></div><span>${Math.round(heardPart(w, b.id) * 100)}%</span></div>` : ''}
   ${l.length ? `<h3>Near us</h3>${l.map((c) => `<${c.go ? `button data-a="${c.go}"` : 'div'} class="row"><i class="dot" style="--c:${HUE[c.kind]}"></i><div>${esc(c.name)}<em>${esc(c.note)}</em></div></${c.go ? 'button' : 'div'}>`).join('')}` : ''}`;
 }

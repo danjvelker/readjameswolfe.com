@@ -1,16 +1,16 @@
 // Long acquaintances: see data/sagas.js. `w.sagas` is { next, list }, and each of the list is
 //   { id, step: 'met', 'hailed', 'done' or 'over', at: when the next thing happens, who: a whole person, not aboard yet }
-import { SAGAS } from '../data/sagas.js?v=6c415b09ab';
-import { SPECIES } from '../data/species.js?v=6c415b09ab';
-import { candidate, join, berths, gains } from './hires.js?v=6c415b09ab';
-import { teach, openIncident } from './incidents.js?v=6c415b09ab';
-import { open as openQuest, guests } from './quests.js?v=6c415b09ab';
-import { exalt } from './crew.js?v=6c415b09ab';
-import { use } from './systems.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { alive, log, pick, range, think, DAY } from './util.js?v=6c415b09ab';
-import { shut } from './map.js?v=6c415b09ab';
+import { SAGAS } from '../data/sagas.js?v=69adc47630';
+import { SPECIES } from '../data/species.js?v=69adc47630';
+import { candidate, join, berths, gains } from './hires.js?v=69adc47630';
+import { teach, openIncident } from './incidents.js?v=69adc47630';
+import { open as openQuest, guests } from './quests.js?v=69adc47630';
+import { exalt } from './crew.js?v=69adc47630';
+import { use } from './systems.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { alive, log, pick, range, think, DAY } from './util.js?v=69adc47630';
+import { shut } from './map.js?v=69adc47630';
 
 export const sagasState = () => ({ sagas: { next: 360 + 5 * DAY, list: [] } });
 guests.make = (w, g) => exalt(candidate(w, g.occ, { level: g.rarity === 'legendary' ? 11 : 9, rarity: g.rarity, species: g.species, also: g.also }), g.rarity, g.also);

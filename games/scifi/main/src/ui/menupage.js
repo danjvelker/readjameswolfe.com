@@ -1,10 +1,10 @@
 // The main menu, choosing a ship, and the settings. HTML only.
-import { SHIPS } from '../data/ship.js?v=6c415b09ab';
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=6c415b09ab';
-import { esc } from './tips.js?v=6c415b09ab';
-import { LOUDEST } from './music.js?v=6c415b09ab';
-import { VERSION } from '../data/version.js?v=6c415b09ab';
+import { SHIPS } from '../data/ship.js?v=69adc47630';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { SLIDERS, LEVELS, DEFAULTS } from '../sim/settings.js?v=69adc47630';
+import { esc } from './tips.js?v=69adc47630';
+import { LOUDEST } from './music.js?v=69adc47630';
+import { VERSION } from '../data/version.js?v=69adc47630';
 
 // Settings of this device rather than of a voyage. They are kept with the others.
 export const OURS = { large: false, news: true, stop: true, slow: true, light: false, names: false, flat: false, music: true, volume: 4 };
@@ -35,5 +35,5 @@ export function homeView(page, { conf, saved, confirming }) {
   if (page === 'new') return `${top('New game')}<div class="modes">${Object.entries(MODES).map(([k, [name, about]]) => `<button class="playway" data-a="home:${k}"><span class="pics">${inMode(k).map((s) => `<img alt="" src="assets/${picOf(s)}/small.webp">`).join('')}</span><b>${name}</b><span>${about}</span><em>${inMode(k).map((s) => esc(s.name)).join(', ')}</em></button>`).join('')}</div>`;
   if (MODES[page]) return `${top(MODES[page][0], 'new')}${shipCards(confirming, saved, inMode(page))}`;
   if (page === 'settings') return `${top('Settings')}<p class="edition">Version ${VERSION}</p>${settingsBox(conf)}`;
-  return `<div class="titles"><button data-a="home:new"><span>New game</span></button><button data-a="load"${saved ? '' : ' disabled'}><span>Load game</span></button><button data-a="home:settings"><span>Settings</span></button></div>`;
+  return `<h1 class="game-name">Orion’s Run</h1><div class="titles"><button data-a="home:new"><span>New game</span></button><button data-a="load"${saved ? '' : ' disabled'}><span>Load game</span></button><button data-a="home:settings"><span>Settings</span></button></div><span class="build">v${VERSION}</span>`;
 }

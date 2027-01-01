@@ -1,17 +1,17 @@
 // The queues. Every room that makes things has one, with two sorts of line in it: loops, which come
 // round again every so many days (`w.queue`), and one-time orders, which are done first and then
 // leave (`w.extra`). The crew take their work from here. What is made of what is in data/products.js.
-import { PRODUCTS, CHEMICALS, CONTROL, HELD, EVERY, MISHAPS } from '../data/products.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { WORK } from '../data/work.js?v=6c415b09ab';
-import { SCALE } from '../data/ship.js?v=6c415b09ab';
-import { ROOM, alike, baseOf, shut, barred } from './map.js?v=6c415b09ab';
-import { add, use, CAPS } from './systems.js?v=6c415b09ab';
-import { factor, better, yields } from './boons.js?v=6c415b09ab';
-import { woe } from './settings.js?v=6c415b09ab';
-import { afflict } from './health.js?v=6c415b09ab';
-import { note, finish, made } from './jobs.js?v=6c415b09ab';
-import { cap, chance, clamp, log, pick, range, DAY } from './util.js?v=6c415b09ab';
+import { PRODUCTS, CHEMICALS, CONTROL, HELD, EVERY, MISHAPS } from '../data/products.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { WORK } from '../data/work.js?v=69adc47630';
+import { SCALE } from '../data/ship.js?v=69adc47630';
+import { ROOM, alike, baseOf, shut, barred } from './map.js?v=69adc47630';
+import { add, use, CAPS } from './systems.js?v=69adc47630';
+import { factor, better, yields } from './boons.js?v=69adc47630';
+import { woe } from './settings.js?v=69adc47630';
+import { afflict } from './health.js?v=69adc47630';
+import { note, finish, made } from './jobs.js?v=69adc47630';
+import { cap, chance, clamp, log, pick, range, DAY } from './util.js?v=69adc47630';
 
 const ITEMS = Object.keys(PRODUCTS);
 const scaled = (k, v) => Math.max(1, Math.round(v * (k === 'oxygen' ? 1 : SCALE)));

@@ -1,18 +1,18 @@
 // What one person does when something in them gives. Two routes: stress past their
 // limit (a snap), or long boredom (a whim). Snaps that break rules are done quietly:
 // the log reports the damage, never the culprit, unless somebody saw.
-import { OCCUPATIONS } from '../data/jobs.js?v=6c415b09ab';
-import { INTERESTS } from '../data/interests.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { HYBRIDS, GRAFTS } from '../data/beliefs.js?v=6c415b09ab';
-import { ROOM, shut } from './map.js?v=6c415b09ab';
-import { skill } from './crew.js?v=6c415b09ab';
-import { begin } from './activities.js?v=6c415b09ab';
-import { setHazard, equipName, hurt, use, add } from './systems.js?v=6c415b09ab';
-import { recordViolation } from './security.js?v=6c415b09ab';
-import { notice, expose } from './phenomena.js?v=6c415b09ab';
-import { limit, reputation, emptyRooms, DAY } from './strain.js?v=6c415b09ab';
-import { clamp, chance, range, int, pick, weighted, log, think, remember, alive, byId } from './util.js?v=6c415b09ab';
+import { OCCUPATIONS } from '../data/jobs.js?v=69adc47630';
+import { INTERESTS } from '../data/interests.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { HYBRIDS, GRAFTS } from '../data/beliefs.js?v=69adc47630';
+import { ROOM, shut } from './map.js?v=69adc47630';
+import { skill } from './crew.js?v=69adc47630';
+import { begin } from './activities.js?v=69adc47630';
+import { setHazard, equipName, hurt, use, add } from './systems.js?v=69adc47630';
+import { recordViolation } from './security.js?v=69adc47630';
+import { notice, expose } from './phenomena.js?v=69adc47630';
+import { limit, reputation, emptyRooms, DAY } from './strain.js?v=69adc47630';
+import { clamp, chance, range, int, pick, weighted, log, think, remember, alive, byId } from './util.js?v=69adc47630';
 
 const fondest = (w, c) => w.phenomena.filter((p) => p.type === 'specimen' && !w.specimens[p.creature].gone && (c.awe[p.id] || 0) > 35).sort((a, b) => c.awe[b.id] - c.awe[a.id])[0];
 const machineRooms = (w) => emptyRooms(w).filter((r) => ROOM[r].equip.some((e) => EQUIPMENT[e.type].machine && e.type !== 'core' && !w.equip[e.id].broken && !w.equip[e.id].off));

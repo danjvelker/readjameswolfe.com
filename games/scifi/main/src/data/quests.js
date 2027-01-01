@@ -20,10 +20,10 @@
 //   choose   `options`, each with a `label`, a `hint` and where it leads `to`. With `skills` it can go
 //            wrong, and then leads to `or`. `least`: what somebody has to know before it can be tried. `ok` and `no` are what is said, and what is gained.
 // Gains are listed in `grant` in sim/quests.js. {who} is the person who brought it up.
-import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=6c415b09ab';
-import { SAGA_QUESTS } from './sagas.js?v=6c415b09ab';
-import { ERRANDS } from './errands.js?v=6c415b09ab';
-import { OPENINGS, GUESTS } from './callers.js?v=6c415b09ab';
+import { STORY, EMERGENCIES, ANOMALIES } from './story.js?v=69adc47630';
+import { SAGA_QUESTS } from './sagas.js?v=69adc47630';
+import { ERRANDS } from './errands.js?v=69adc47630';
+import { OPENINGS, GUESTS } from './callers.js?v=69adc47630';
 
 export const QUEST_KINDS = { story: 'Main story', urgent: 'Emergency', anomaly: 'Anomaly', voyage: 'Expedition', project: 'Project', barter: 'Hail', envoy: 'Between peoples', saga: 'Old friend', guest: 'Somebody remarkable' };
 

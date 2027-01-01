@@ -1,17 +1,17 @@
 // Conversation is the engine of society: friendships, feuds, romance, gossip and
 // contagion of belief all pass through it. People talk to whoever is in the room.
-import { TEMPER } from '../data/festivals.js?v=6c415b09ab';
-import { SPECIES, wariness } from '../data/species.js?v=6c415b09ab';
-import { INTERESTS } from '../data/interests.js?v=6c415b09ab';
-import { skill } from './crew.js?v=6c415b09ab';
-import { converse, spreadGrievance } from './beliefs.js?v=6c415b09ab';
-import { movementOf, fx } from './decide.js?v=6c415b09ab';
-import { expose } from './phenomena.js?v=6c415b09ab';
-import { hurt } from './systems.js?v=6c415b09ab';
-import { recordViolation } from './security.js?v=6c415b09ab';
-import { raise } from './incidents.js?v=6c415b09ab';
-import { learned, stage, snub } from './wings.js?v=6c415b09ab';
-import { clamp, rnd, chance, gauss, weighted, int, log, think, remember, alive, pick } from './util.js?v=6c415b09ab';
+import { TEMPER } from '../data/festivals.js?v=69adc47630';
+import { SPECIES, wariness } from '../data/species.js?v=69adc47630';
+import { INTERESTS } from '../data/interests.js?v=69adc47630';
+import { skill } from './crew.js?v=69adc47630';
+import { converse, spreadGrievance } from './beliefs.js?v=69adc47630';
+import { movementOf, fx } from './decide.js?v=69adc47630';
+import { expose } from './phenomena.js?v=69adc47630';
+import { hurt } from './systems.js?v=69adc47630';
+import { recordViolation } from './security.js?v=69adc47630';
+import { raise } from './incidents.js?v=69adc47630';
+import { learned, stage, snub } from './wings.js?v=69adc47630';
+import { clamp, rnd, chance, gauss, weighted, int, log, think, remember, alive, pick } from './util.js?v=69adc47630';
 
 const CHATTY = { eat: 1.6, lunch: 1.7, attend: 1, party: 2.6, mingle: 2.4, relax: 1.8, visit: 3, hobby: 0.8, work: 0.55, patient: 0.6, gaze: 0.6, ritual: 0.7, wander: 1.2, drink: 1, detained: 0.4, preach: 1, clown: 3, assist: 1.3 };
 const spark = (a, b) => ((a.id * 31 + b.id * 31 + a.id * b.id * 7) % 10) / 10 + (SPECIES[a.species].charm || 0) + (SPECIES[b.species].charm || 0); // fixed, symmetric chemistry

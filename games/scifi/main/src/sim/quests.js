@@ -1,26 +1,26 @@
 // Quests: long jobs with steps, choices and an ending. The rows are in data/quests.js, and nothing
 // in here knows about any one of them. A quest leans on what is there already: flights home from a
 // place, work that people pick up like any other, stores handed over, and the state of the ship.
-import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=6c415b09ab';
-import { SCALE, ROOMS } from '../data/ship.js?v=6c415b09ab';
-import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=6c415b09ab';
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { skill, bestSkill } from './crew.js?v=6c415b09ab';
-import { add, use, hurt, setHazard, CAPS } from './systems.js?v=6c415b09ab';
-import { find, chartName } from './missions.js?v=6c415b09ab';
-import { hasBoon } from './boons.js?v=6c415b09ab';
-import { slacken } from './troubles.js?v=6c415b09ab';
-import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=6c415b09ab';
-import { woe } from './settings.js?v=6c415b09ab';
-import { GEAR } from '../data/gear.js?v=6c415b09ab';
-import { RES_NAMES } from '../data/materials.js?v=6c415b09ab';
-import { stow } from './stores.js?v=6c415b09ab';
-import { outbreak, afflict, patients, illsOf } from './health.js?v=6c415b09ab';
-import { inOrbit } from './orbit.js?v=6c415b09ab';
-import { scanned } from './scans.js?v=6c415b09ab';
-import { met, knows } from './digs.js?v=6c415b09ab';
-import { ANCIENT_IDS, OLD_WORKS } from '../data/ancients.js?v=6c415b09ab';
-import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=6c415b09ab';
+import { QUESTS, QUEST, BOONS } from '../data/quests.js?v=69adc47630';
+import { SCALE, ROOMS } from '../data/ship.js?v=69adc47630';
+import { ROOM, EQUIP_SPOTS, lit, shut } from './map.js?v=69adc47630';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { skill, bestSkill } from './crew.js?v=69adc47630';
+import { add, use, hurt, setHazard, CAPS } from './systems.js?v=69adc47630';
+import { find, chartName } from './missions.js?v=69adc47630';
+import { hasBoon } from './boons.js?v=69adc47630';
+import { slacken } from './troubles.js?v=69adc47630';
+import { systemOf, STAR_SYSTEM } from '../data/starsystem.js?v=69adc47630';
+import { woe } from './settings.js?v=69adc47630';
+import { GEAR } from '../data/gear.js?v=69adc47630';
+import { RES_NAMES } from '../data/materials.js?v=69adc47630';
+import { stow } from './stores.js?v=69adc47630';
+import { outbreak, afflict, patients, illsOf } from './health.js?v=69adc47630';
+import { inOrbit } from './orbit.js?v=69adc47630';
+import { scanned } from './scans.js?v=69adc47630';
+import { met, knows } from './digs.js?v=69adc47630';
+import { ANCIENT_IDS, OLD_WORKS } from '../data/ancients.js?v=69adc47630';
+import { clamp, chance, range, int, pick, shuffle, weighted, log, think, alive, byId, cap, dayOf, DAY } from './util.js?v=69adc47630';
 
 const HOUR = 60;
 export const MOST = 4; // under way at once, not counting anything urgent

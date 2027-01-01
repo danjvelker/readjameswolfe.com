@@ -1,20 +1,20 @@
 // Graphs and charts for nerds. Every chart is a string of HTML: the lines are an SVG that
 // stretches, and the words are ordinary text laid over it, so they stay sharp at any width.
 // Moving over a chart reads it off (see `readout`), and every one has a table underneath.
-import { wantedBy } from './stationpage.js?v=6c415b09ab';
-import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=6c415b09ab';
-import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=6c415b09ab';
-import { cap, clock, dayOf, DAY } from '../sim/util.js?v=6c415b09ab';
-import { SCALE } from '../data/ship.js?v=6c415b09ab';
-import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=6c415b09ab';
-import { COMPONENTS, METALS } from '../data/materials.js?v=6c415b09ab';
-import { placeOf, loopOf, below } from '../sim/queue.js?v=6c415b09ab';
-import { ROOM } from '../sim/map.js?v=6c415b09ab';
-import { cmd } from './tradepage.js?v=6c415b09ab';
-import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=6c415b09ab';
-import { esc, link, maybe, tip } from './tips.js?v=6c415b09ab';
-import { icon, mark, hasIcon } from './icons.js?v=6c415b09ab';
-import { myPage } from './mygraph.js?v=6c415b09ab';
+import { wantedBy } from './stationpage.js?v=69adc47630';
+import { REACTOR_MAX, SOLAR, CAPS } from '../sim/systems.js?v=69adc47630';
+import { rates, outlook, stock, full, busyWith, partsOf, inUse, moving, STOCKS } from '../sim/forecast.js?v=69adc47630';
+import { cap, clock, dayOf, DAY } from '../sim/util.js?v=69adc47630';
+import { SCALE } from '../data/ship.js?v=69adc47630';
+import { PRODUCTS, CHEMICALS, DISHES } from '../data/products.js?v=69adc47630';
+import { COMPONENTS, METALS } from '../data/materials.js?v=69adc47630';
+import { placeOf, loopOf, below } from '../sim/queue.js?v=69adc47630';
+import { ROOM } from '../sim/map.js?v=69adc47630';
+import { cmd } from './tradepage.js?v=69adc47630';
+import { lined, givenBy, rebalanceButton, hasBalance } from './queuepage.js?v=69adc47630';
+import { esc, link, maybe, tip } from './tips.js?v=69adc47630';
+import { icon, mark, hasIcon } from './icons.js?v=69adc47630';
+import { myPage } from './mygraph.js?v=69adc47630';
 
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 

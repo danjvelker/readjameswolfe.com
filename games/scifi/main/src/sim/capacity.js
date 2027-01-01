@@ -1,10 +1,10 @@
 // What the ship can still do with the machines that are working. Most things aboard are there two or
 // three times over: with one stove out of three gone people still cook, on the two that are left.
 // Everything here is worked out from the condition of the machines, and changes nothing.
-import { EQUIPMENT } from '../data/equipment.js?v=6c415b09ab';
-import { EQUIP_SPOTS, shut } from './map.js?v=6c415b09ab';
-import { clamp } from './util.js?v=6c415b09ab';
-import { strong, quick } from './boons.js?v=6c415b09ab';
+import { EQUIPMENT } from '../data/equipment.js?v=69adc47630';
+import { EQUIP_SPOTS, shut } from './map.js?v=69adc47630';
+import { clamp } from './util.js?v=69adc47630';
+import { strong, quick } from './boons.js?v=69adc47630';
 
 // machine: the work that is done with it, and what to call that.
 export const POWERS = {

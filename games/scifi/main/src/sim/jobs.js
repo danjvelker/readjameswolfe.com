@@ -4,7 +4,7 @@
 //   { id, kind, ref, t, end: null, 'done', 'failed' or 'dropped', at, note, ...what it is about }
 // And what has just been made, and where, so that it can be shown over the room: `w.made`.
 //   { no, t, room, k, n, mine } or { no, t, room, text, mine }, with `equip` or `craft` for one thing in the room
-import { DAY } from './util.js?v=6c415b09ab';
+import { DAY } from './util.js?v=69adc47630';
 
 export const jobsState = () => ({ jobs: [], jobNo: 0, made: [], madeNo: 0 });
 const KEPT = 30, FRESH = 0.75 * DAY;
