@@ -1037,6 +1037,7 @@ button:focus-visible {
 
 .subscribe-form input {
   flex: 1;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
@@ -1170,7 +1171,7 @@ button:focus-visible {
   .card-image { height: 220px; }
   .card-title { font-size: 30px; }
   .brand-name { font-size: 28px; }
-  .footer-toolbar { grid-template-columns: 1fr; }
+  .footer-toolbar { grid-template-columns: minmax(0, 1fr); }
   .sidebar { flex-direction: column; }
 }
 
@@ -1216,14 +1217,6 @@ button:focus-visible {
   letter-spacing: 0.06em;
   color: var(--text);
 }
-.games-aside {
-  margin-top: 40px;
-  font-size: 0.9rem;
-  color: var(--text-faint);
-  font-family: var(--font-body);
-}
-.games-aside a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
-.games-aside a:hover { color: var(--accent-bright); }
 
 @media (max-width: 720px) {
   .games-grid { flex-direction: column; align-items: center; gap: 24px; }
